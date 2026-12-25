@@ -14,34 +14,87 @@
     <a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FolioCraft</a>
     <nav>
       <a href="index.html">Home</a>
-      <a href="builder.html" aria-current="page">Builder</a>
-      <a href="preview.html">Preview</a>
+      <a href="#builder-form" aria-current="page">Builder</a>
     </nav>
   </header>
 
-  <main class="workspace">
-    <p class="eyebrow">Builder</p>
-    <h1>Tell your story.</h1>
-    <p class="lead">All four fields are required. Save to see your portfolio.</p>
-    <form>
-      <label>Full name
-        <input name="name" required maxlength="80" placeholder="Mira Kapoor" autocomplete="name">
-      </label>
-      <label>Profession
-        <input name="profession" required maxlength="100" placeholder="Product Designer">
-      </label>
-      <label class="wide">Introduction
-        <textarea name="intro" required rows="4" maxlength="600" placeholder="What do you do and what inspires you?"></textarea>
-      </label>
-      <label class="wide">Education
-        <textarea name="education" required rows="2" maxlength="300" placeholder="Degree, institution and graduation year"></textarea>
-      </label>
-      <div class="wide">
-        <p id="error" role="alert"></p>
-        <button class="button">Save &amp; preview <span aria-hidden="true">→</span></button>
-        <p class="note">Saving replaces the previous portfolio in this browser.</p>
+  <main class="builder-page">
+    <div class="builder-toolbar">
+      <div>
+        <p class="eyebrow">Portfolio editor</p>
+        <h1>Build your story.</h1>
       </div>
-    </form>
+      <a class="back-link" href="index.html">← Back to Home</a>
+    </div>
+
+    <div class="builder-layout">
+      <section class="editor-panel" aria-labelledby="editor-title">
+        <div class="panel-heading">
+          <div>
+            <p class="step-label">1 · Your details</p>
+            <h2 id="editor-title">Personal information</h2>
+          </div>
+          <span id="draft-status" class="draft-status">Saved portfolio protected</span>
+        </div>
+
+        <form id="builder-form" novalidate>
+          <div class="field">
+            <label for="name">Full Name</label>
+            <input id="name" name="name" required maxlength="80" placeholder="Mira Kapoor" autocomplete="name" aria-describedby="name-error">
+            <div class="field-meta"><span>Required</span><small id="name-count">0 / 80</small></div>
+            <p class="field-error" id="name-error"></p>
+          </div>
+          <div class="field">
+            <label for="profession">Profession / Job Title</label>
+            <input id="profession" name="profession" required maxlength="100" placeholder="Product Designer" aria-describedby="profession-error">
+            <div class="field-meta"><span>Required</span><small id="profession-count">0 / 100</small></div>
+            <p class="field-error" id="profession-error"></p>
+          </div>
+          <div class="field wide">
+            <label for="intro">Introduction / About Me</label>
+            <textarea id="intro" name="intro" required rows="5" maxlength="600" placeholder="Tell recruiters what you do and what inspires you." aria-describedby="intro-error"></textarea>
+            <div class="field-meta"><span>Required</span><small id="intro-count">0 / 600</small></div>
+            <p class="field-error" id="intro-error"></p>
+          </div>
+          <div class="field wide">
+            <label for="education">Education</label>
+            <textarea id="education" name="education" required rows="3" maxlength="300" placeholder="B.Des. in Interaction Design · National Institute · 2026" aria-describedby="education-error"></textarea>
+            <div class="field-meta"><span>Required</span><small id="education-count">0 / 300</small></div>
+            <p class="field-error" id="education-error"></p>
+          </div>
+          <p id="error" class="form-error" role="alert"></p>
+          <div class="form-actions wide">
+            <button type="submit" class="button">Save &amp; Preview <span aria-hidden="true">→</span></button>
+            <button type="button" id="discard" class="secondary-button">Discard Changes</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="preview-panel" aria-labelledby="preview-title">
+        <div class="preview-heading">
+          <div>
+            <p class="step-label">2 · Live preview</p>
+            <h2 id="preview-title">Your portfolio</h2>
+          </div>
+          <span class="live-badge"><i></i> Live</span>
+        </div>
+        <article class="portfolio live-card">
+          <div class="cover"></div>
+          <div class="details">
+            <h3 id="preview-name">Mira Kapoor</h3>
+            <p id="preview-profession" class="profession">Product Designer</p>
+            <div class="preview-section">
+              <h4>About me</h4>
+              <p id="preview-intro">I design simple, thoughtful digital experiences that make everyday tasks easier.</p>
+            </div>
+            <div class="preview-section education-card">
+              <h4>Education</h4>
+              <p id="preview-education">B.Des. in Interaction Design · 2026</p>
+            </div>
+          </div>
+        </article>
+      </section>
+    </div>
   </main>
 
   <footer class="wrap">
