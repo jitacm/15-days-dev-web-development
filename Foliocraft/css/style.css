@@ -7,7 +7,14 @@
   --serif: Georgia, 'Times New Roman', serif;
 }
 
-* { box-sizing: border-box; }
+* { box-sizing: border-box; }/* Dark Mode Theme */
+body.dark-mode {
+  --paper: #172e29;
+  --ink: #faf8f2;
+  --muted: #c5cec8;
+  --accent: #ff805c;
+  --line: #40564f;
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -162,4 +169,12 @@ input, textarea {
   form { grid-template-columns: minmax(0, 1fr); }
   .stack { transform: none; }
   .stack::before { transform: rotate(-5deg); }
+}
+/* Dark Mode Theme */
+body.dark-mode {
+  --paper: #172e29;
+  --ink: #faf8f2;
+  --muted: #c5cec8;
+  --accent: #ff805c;
+  --line: #40564f;
 }

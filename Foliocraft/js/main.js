@@ -35,3 +35,40 @@ function showPreview() {
 }
 
 if (document.querySelector('#edit')) showPreview();
+// Dark and Light Mode Toggle
+document.addEventListener('DOMContentLoaded', () => {
+  const savedTheme = localStorage.getItem('theme');
+
+  if (savedTheme === 'dark') {
+    document.body.classList.add('dark-mode');
+  }
+
+  const themeButton = document.createElement('button');
+  themeButton.textContent = savedTheme === 'dark' ? '☀️ Light Mode' : '🌙 Dark Mode';
+  themeButton.setAttribute('aria-label', 'Toggle dark and light mode');
+
+  themeButton.style.cssText = `
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 9999;
+    padding: 10px 16px;
+    border-radius: 25px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    cursor: pointer;
+  `;
+
+  document.body.appendChild(themeButton);
+
+  themeButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark-mode');
+
+    const isDark = document.body.classList.contains('dark-mode');
+
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+    themeButton.textContent = isDark ? '☀️ Light Mode' : '🌙 Dark Mode';
+  });
+});
