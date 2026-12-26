@@ -65,3 +65,18 @@ function setupRegistration(title) {
 
 if (document.querySelector('#events')) renderHome();
 if (document.querySelector('#details')) renderDetails();
+// Share Event functionality
+const shareButton = document.getElementById("share-event");
+
+if (shareButton) {
+  shareButton.addEventListener("click", async () => {
+    const eventUrl = window.location.href;
+
+    try {
+      await navigator.clipboard.writeText(eventUrl);
+      shareButton.textContent = "Link Copied!";
+    } catch (error) {
+      alert("Unable to copy the event link.");
+    }
+  });
+}
