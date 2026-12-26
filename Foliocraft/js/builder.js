@@ -5,10 +5,13 @@ function fillForm() {
   try {
     const profile = readProfile();
     if (!profile) return;
-
+form.elements.namedItem('accent').value =
+  profile.accent || '#bf3e15';
     for (const key of fields) {
       form.elements.namedItem(key).value = profile[key];
     }
+    form.elements.namedItem('accent').value =
+  profile.accent || '#bf3e15';
   } catch {
     error.textContent = 'Could not load saved details. You can still fill out the form.';
   }
@@ -27,6 +30,7 @@ function saveProfile(event) {
       input.reportValidity();
       return;
     }
+    profile.accent = form.elements.namedItem('accent').value;
     profile[key] = value;
   }
 
