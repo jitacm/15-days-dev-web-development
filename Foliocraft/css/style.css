@@ -163,3 +163,60 @@ input, textarea {
   .stack { transform: none; }
   .stack::before { transform: rotate(-5deg); }
 }
+/* Dynamic Project Management */
+.project-manager {
+  margin-top: 35px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+}
+
+.project-manager h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+#project-form {
+  margin-top: 20px;
+}
+
+#project-error:not(:empty) {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.project-item {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+
+.project-item h3 {
+  margin-top: 0;
+  letter-spacing: normal;
+}
+
+.project-item p {
+  margin-top: 8px;
+  white-space: pre-wrap;
+  color: var(--muted);
+}
+
+.project-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.project-actions button {
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+  background: var(--ink);
+  color: white;
+}

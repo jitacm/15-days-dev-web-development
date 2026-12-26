@@ -35,3 +35,51 @@ function showPreview() {
 }
 
 if (document.querySelector('#edit')) showPreview();
+
+// Display saved projects on portfolio preview
+function showProjects() {
+  const projectList = document.querySelector('#preview-project-list');
+  if (!projectList) return;
+
+  try {
+    const saved = localStorage.getItem('foliocraft.projects.v1');
+    const projects = saved ? JSON.parse(saved) : [];
+
+    if (!Array.isArray(projects)) {
+      throw new Error('Invalid project data');
+    }
+
+    projectList.replaceChildren();
+
+    if (projects.length === 0) {
+      const message = document.createElement('p');
+      message.textContent = 'No projects added yet.';
+      projectList.append(message);
+      return;
+    }
+
+    projects.forEach(project => {
+      if (
+        !project ||
+        typeof project.title !== 'string' ||
+        typeof project.description !== 'string'
+      ) return;
+
+      const card = document.createElement('article');
+      card.className = 'project-item';
+
+      const title = document.createElement('h3');
+      title.textContent = project.title;
+
+      const description = document.createElement('p');
+      description.textContent = project.description;
+
+      card.append(title, description);
+      projectList.append(card);
+    });
+  } catch {
+    projectList.textContent = 'Could not load saved projects.';
+  }
+}
+
+showProjects();

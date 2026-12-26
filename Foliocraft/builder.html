@@ -42,8 +42,31 @@
         <p class="note">Saving replaces the previous portfolio in this browser.</p>
       </div>
     </form>
-  </main>
+      <section class="project-manager wide" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Manage Projects</h2>
+      <p class="note">Add your academic, personal or internship projects.</p>
+      <form id="project-form">
+        <label class="wide">Project title
+          <input id="project-title" name="projectTitle" required maxlength="100"
+            placeholder="Enter project title">
+        </label>
 
+        <label class="wide">Project description
+          <textarea id="project-description" name="projectDescription"
+            required maxlength="500" rows="3"
+            placeholder="Describe your project"></textarea>
+        </label>
+
+        <div class="wide">
+          <p id="project-error" role="alert"></p>
+          <button class="button" type="submit" id="project-submit">Add Project</button>
+        </div>
+      </form>
+
+      <div id="project-list" aria-live="polite"></div>
+    </section>
+
+  </main>
   <footer class="wrap">
     <span>© 2026 FolioCraft</span>
     <span>JIT ACM · 15 Days Dev Challenge 2026</span>

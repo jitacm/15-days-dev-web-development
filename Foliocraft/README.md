@@ -78,3 +78,23 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Dynamic Project Management
+
+FolioCraft now supports managing multiple portfolio projects.
+
+### Features
+- Add multiple projects with a title and description.
+- Edit existing projects.
+- Delete projects.
+- Save projects in browser LocalStorage.
+- Keep projects available after refreshing the page.
+- Validate empty and spaces-only entries.
+- Display saved projects on the portfolio preview.
+- Safely display user input using `textContent`.
+
+### Testing
+- Tested adding, editing and deleting projects.
+- Tested project persistence after refresh.
+- Tested project display on the preview page.
+- Tested HTML/script-like text as plain text.
