@@ -155,3 +155,214 @@ footer small { width: 100%; color: var(--violet); }
   .hero p:not(.label) { font-size: 16px; }
   #schedule { padding-block: 36px; }
 }
+/* Event discovery controls */
+.event-controls {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  align-items: end;
+  gap: 14px;
+  margin-top: 28px;
+  padding: 22px;
+  background: #eee7ff;
+  border: var(--line);
+  border-radius: 20px;
+}
+
+.event-controls label {
+  display: block;
+  margin: 0 0 7px;
+  font-size: 14px;
+}
+
+.event-controls input,
+.event-controls select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 11px 13px;
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+.event-controls input:focus,
+.event-controls select:focus {
+  outline: 3px solid #8a6be0;
+  outline-offset: 3px;
+}
+
+#clear-filters {
+  margin: 0;
+  min-height: 48px;
+  padding: 10px 17px;
+  white-space: nowrap;
+}
+
+#event-count {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #62419d;
+}
+
+#events:empty {
+  min-height: 50px;
+}
+
+@media (max-width: 900px) {
+  .event-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .event-controls {
+    grid-template-columns: 1fr;
+    padding: 17px;
+  }
+
+  #clear-filters {
+    width: 100%;
+  }
+}
+/* EventSphere Blue Background + Premium Cards */
+
+body {
+  background:
+    radial-gradient(ellipse at top left, #147bb4 0%, transparent 45%),
+    linear-gradient(135deg, #064675, #075B96, #086ba5);
+  color: #ffffff;
+}
+
+/* Premium pearl-white event cards */
+#events .card {
+  background: linear-gradient(145deg, #f7faff, #e8f0f8);
+  color: #172b45;
+  border: 1px solid rgba(255,255,255,0.75);
+  box-shadow: 0 12px 28px rgba(0,25,55,0.22);
+}
+
+#events .card h3,
+#events .card p,
+#events .card .time,
+#events .card .venue {
+  color: #172b45;
+}
+
+#events .card .category {
+  color: #075B96;
+}
+/* Registration Form - Refined Original Design */
+
+form {
+  background: #ad96df;
+  color: #20182f;
+  border: 2px solid #20182f;
+  border-radius: 20px;
+}
+
+form h2,
+form p,
+form label {
+  color: #20182f;
+}
+
+form select {
+  background: #ffffff;
+  color: #20182f;
+  border: 2px solid #20182f;
+  font-weight: 600;
+}
+
+form select option {
+  background: #ffffff;
+  color: #20182f;
+}
+
+/* Dark and clearly visible registration button */
+
+form .button {
+  background: #20182f;
+  color: #ffffff;
+  border: 2px solid #20182f;
+}
+
+form .button:hover {
+  background: #39216e;
+  color: #ffffff;
+}
+
+/* Restore original Search and Filter panel */
+
+.event-controls {
+  background: #eee7ff;
+  color: #20182f;
+  border: 2px solid #20182f;
+}
+
+.event-controls label {
+  color: #20182f;
+}
+
+.event-controls input,
+.event-controls select {
+  background: #ffffff;
+  color: #20182f;
+  border: 2px solid #20182f;
+}
+
+.event-controls select option {
+  background: #ffffff;
+  color: #20182f;
+}
+
+#event-count {
+  color: #e6e4ff;
+}
+/* Restore original Clear Filters button */
+
+#clear-filters {
+  background: #20182f;
+  color: #ffffff;
+  border: 2px solid #20182f;
+  border-radius: 40px;
+}
+
+#clear-filters:hover {
+  background: #e0ff64;
+  color: #20182f;
+  transform: translateY(-3px);
+}
+/* Transparent Navigation Bar */
+
+header {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+/* Restore Purple-Blue Footer */
+footer {
+  background: linear-gradient(110deg, #39216e, #293e80, #155b82);
+  color: #ffffff;
+  border-top: 1px solid rgba(190, 180, 255, 0.2);
+}
+
+footer p,
+footer a {
+  color: #ffffff;
+}
+/* Restore Previous Hero Card Design */
+.hero {
+  background: linear-gradient(115deg, #30205f, #214779, #25346d);
+  color: #ffffff;
+  border: 1px solid rgba(190, 180, 255, 0.2);
+  border-radius: 22px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.2);
+}
+
+.hero h1,
+.hero p {
+  color: #ffffff;
+}
