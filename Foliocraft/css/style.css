@@ -163,3 +163,304 @@ input, textarea {
   .stack { transform: none; }
   .stack::before { transform: rotate(-5deg); }
 }
+
+
+/* Live Portfolio Builder */
+.builder-workspace {
+  width: min(92%, 1180px);
+  margin: 54px auto 70px;
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.form-panel,
+.live-panel {
+  min-width: 0;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #172e290b;
+}
+
+.panel-title {
+  margin: 0;
+  font: bold 20px/1.3 Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.form-panel form {
+  margin-top: 24px;
+}
+
+.live-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.live-indicator {
+  color: #247747;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.live-portfolio {
+  margin-top: 22px;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.live-portfolio .details {
+  padding: 24px;
+}
+
+.live-portfolio h2 {
+  font-size: clamp(30px, 3vw, 42px);
+  overflow-wrap: anywhere;
+}
+
+.live-portfolio #live-profession {
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.live-portfolio h3 {
+  margin-top: 22px;
+}
+
+.live-portfolio p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.preview-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .builder-workspace {
+    margin-block: 36px 48px;
+  }
+
+  .form-panel,
+  .live-panel {
+    padding: 18px;
+  }
+}
+
+
+/* Live Portfolio Builder */
+.builder-workspace {
+  width: min(92%, 1180px);
+  margin: 54px auto 70px;
+}
+
+.builder-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 32px;
+  margin-top: 36px;
+}
+
+.form-panel,
+.live-panel {
+  min-width: 0;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px #172e290b;
+}
+
+.panel-title {
+  margin: 0;
+  font: bold 20px/1.3 Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+.form-panel form {
+  margin-top: 24px;
+}
+
+.live-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.live-indicator {
+  color: #247747;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.live-portfolio {
+  margin-top: 22px;
+  box-shadow: none;
+  border: 1px solid var(--line);
+}
+
+.live-portfolio .details {
+  padding: 24px;
+}
+
+.live-portfolio h2 {
+  font-size: clamp(30px, 3vw, 42px);
+  overflow-wrap: anywhere;
+}
+
+.live-portfolio #live-profession {
+  margin-top: 6px;
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.live-portfolio h3 {
+  margin-top: 22px;
+}
+
+.live-portfolio p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.preview-note {
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .builder-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .builder-workspace {
+    margin-block: 36px 48px;
+  }
+
+  .form-panel,
+  .live-panel {
+    padding: 18px;
+  }
+}
+
+/* Premium Visitor Portfolio Design */
+.workspace {
+  width: min(90%, 900px);
+  margin: 64px auto 80px;
+}
+
+.workspace .toolbar {
+  margin-bottom: 30px;
+}
+
+.workspace .toolbar h1 {
+  font-size: clamp(34px, 5vw, 48px);
+  letter-spacing: -1.5px;
+}
+
+.workspace .portfolio {
+  border: 1px solid #e8e5dc;
+  border-radius: 24px;
+  box-shadow: 0 24px 70px #172e2912;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.workspace .portfolio:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 30px 80px #172e2920;
+}
+
+.workspace .cover {
+  height: clamp(190px, 27vw, 290px);
+  background-position: center;
+}
+
+.workspace .details {
+  padding: clamp(30px, 6vw, 64px);
+}
+
+.workspace .details h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(42px, 7vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -2px;
+  color: var(--ink);
+}
+
+.workspace .details #profession {
+  margin-top: 12px;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.workspace .details h3 {
+  margin-top: 38px;
+  margin-bottom: 12px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.workspace .details p {
+  font-size: 16px;
+  line-height: 1.85;
+  max-width: 680px;
+}
+
+.workspace .details #intro {
+  font-size: 17px;
+}
+
+.workspace #message {
+  line-height: 1.6;
+}
+
+@media (max-width: 560px) {
+  .workspace {
+    width: 90%;
+    margin-block: 36px 50px;
+  }
+
+  .workspace .cover {
+    height: 160px;
+  }
+
+  .workspace .details {
+    padding: 26px 22px;
+  }
+
+  .workspace .details h2 {
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+
+  .workspace .details h3 {
+    margin-top: 28px;
+  }
+}
