@@ -389,3 +389,13 @@ button {
 .hero {
     background: #f9e7c7
 }
+#filters + input[type="search"],
+#filters ~ input[type="search"] {
+    padding: 12px 16px;
+    width: 100%;
+    max-width: 400px;
+    margin: 16px 0;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
