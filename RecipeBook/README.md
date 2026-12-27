@@ -203,7 +203,15 @@ Multiple features, fixes, design improvements, performance changes and documenta
 - Open a drink with zero cooking time. Check its method and close with Escape.
 
 Repeat the workflow offline and at mobile, tablet and desktop widths. Check keyboard focus, readable text, local assets and the browser console.
+### Quick Testing Checklist
 
+Before submitting a pull request for RecipeBook, verify these basics:
+
+- **All 15 cards load:** Open `index.html` offline and confirm **Lemon poha** appears in the featured section with all **15** recipe cards under **All**.
+- **Category filtering & reset:** Click through each meal category (Breakfast, Lunch, Dinner, Snacks, Desserts, Beverages) to confirm the grid updates and **All** restores all 15 cards.
+- **Prep + cook totals:** Open **Lemon poha** and verify **5 min** prep + **10 min** cook (**15 min** total), then open a drink with zero cook time like **Mango lassi** (**5 min** total) to confirm `0` cook time displays cleanly.
+- **Dialog & Escape key:** Verify **View recipe** opens the native dialog with bulleted ingredients and numbered instructions, and closes with **Escape**.
+- **Responsive & console check:** Resize across mobile, tablet, and desktop widths to confirm local SVG assets load and the browser console shows no errors.
 ## Troubleshooting
 
 | Symptom | What to check |
