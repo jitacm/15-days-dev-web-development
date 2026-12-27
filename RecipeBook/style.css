@@ -389,3 +389,33 @@ button {
 .hero {
     background: #f9e7c7
 }
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.search-container input:focus {
+    outline: 2px solid #d99a45;
+    border-color: #d99a45;
+}
+
+.search-container button {
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .search-container {
+        flex-direction: column;
+    }
+}
