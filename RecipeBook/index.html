@@ -48,12 +48,75 @@
     </div>
     <img alt="Golden poha with toasted peanuts" src="assets/images/1.svg"/>
    </section>
+    <section class="companion-grid" aria-label="Cooking companion tools">
+     <article class="tool-card recipe-of-day" id="recipe-of-day"></article>
+     <article class="tool-card shopping-card">
+       <div class="section-heading">
+         <h2>Shopping List</h2>
+         <button class="soft small-button" id="clear-shopping" type="button">Clear</button>
+       </div>
+       <ul id="shopping-list" class="shopping-list"></ul>
+     </article>
+     <article class="tool-card timer-card">
+       <h2>Cooking Timer</h2>
+       <div class="timer-inputs">
+         <label>Minutes<input id="timer-minutes" type="number" min="0" max="999" value="10"></label>
+         <label>Seconds<input id="timer-seconds" type="number" min="0" max="59" value="0"></label>
+       </div>
+       <div id="timer-display" class="timer-display" role="timer" aria-live="polite">10:00</div>
+       <div class="timer-actions">
+         <button id="timer-start" type="button">Start</button>
+         <button class="soft" id="timer-pause" type="button" disabled>Pause</button>
+         <button class="soft" id="timer-reset" type="button">Reset</button>
+       </div>
+     </article>
+    </section>
+    <section class="recent-section">
+     <div class="section-heading">
+       <h2>Recently Viewed</h2>
+       <button class="soft small-button" id="clear-recent" type="button">Clear history</button>
+     </div>
+     <div class="recent-grid" id="recent-recipes"></div>
+    </section>
    <section id="browse">
     <h2>
      Explore recipes
     </h2>
-    <div class="row" id="filters">
+    <div class="controls" aria-label="Recipe filters">
+      <label class="search-control" for="recipe-search">
+        Search recipes
+        <div class="search-box">
+          <span aria-hidden="true">⌕</span>
+          <input id="recipe-search" type="search" placeholder="Search by dish name..." autocomplete="off">
+        </div>
+      </label>
+      <div class="filter-group" id="category-filters">
+        <span class="filter-label">Categories</span>
+        <div class="category-row" id="filters" role="group" aria-label="Filter by category"></div>
+      </div>
+      <fieldset class="filter-group" id="time-filters">
+        <legend class="filter-label">Cooking time</legend>
+        <label class="check-control"><input type="checkbox" value="under15"> Under 15 min</label>
+        <label class="check-control"><input type="checkbox" value="15-30"> 15–30 min</label>
+        <label class="check-control"><input type="checkbox" value="30-45"> 30–45 min</label>
+        <label class="check-control"><input type="checkbox" value="above45"> Above 45 min</label>
+      </fieldset>
+      <div class="filter-actions">
+        <label for="sort-recipes">Sort by
+          <select id="sort-recipes">
+            <option value="default">Default order</option>
+            <option value="fastest">Fastest first</option>
+            <option value="longest">Longest first</option>
+            <option value="az">Alphabetical A–Z</option>
+            <option value="za">Alphabetical Z–A</option>
+          </select>
+        </label>
+        <button class="soft" id="favourites-only" type="button" aria-pressed="false" aria-label="Show favourite recipes only">♡ Favourites</button>
+        <button class="soft" id="clear-filters" type="button">Clear all filters</button>
+      </div>
     </div>
+    <p id="active-filters" class="active-filters" aria-live="polite"></p>
+    <p id="results-status" role="status" aria-live="polite"></p>
     <div class="grid" id="cards">
     </div>
    </section>
