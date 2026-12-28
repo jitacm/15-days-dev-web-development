@@ -216,6 +216,15 @@ Multiple features, fixes, design improvements, performance changes and documenta
 - Try starting another rental on the third day. Expect a conflict. Starting on the fourth day should work.
 
 Repeat the workflow offline and at mobile, tablet and desktop widths. Check keyboard focus, readable text, local assets and the browser console.
+### Quick Testing Checklist
+
+Before submitting a pull request for VenueBook, verify these basics:
+
+- **All 12 venues load:** Open `index.html` offline and confirm **Ivory Court** is featured with all **12** venues visible under **All**.
+- **Capacity validation:** Select **Ivory Court** (capacity **350**) and try entering **351** guests to confirm the booking is rejected.
+- **Quote calculation & reload:** Book **3 days** for **100** guests at **Ivory Court** (₹85,000/day) and verify the total is **₹2,55,000** and persists in **Booking history** after reloading.
+- **Date conflict detection:** Against a 3-day booking starting on **10 Nov 2035**, verify starting another booking on **12 Nov** (the 3rd day) is rejected while **13 Nov** (the 4th day) is allowed.
+- **Responsive & console check:** Repeat the flow on mobile, tablet, and desktop widths to confirm local SVG assets load and the browser console shows no errors.
 
 ## Troubleshooting
 
