@@ -418,3 +418,11 @@ button {
 .split .split {
     gap: 0 16px
 }
+#city-filter {
+    padding: 10px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 10px 0;
+    cursor: pointer;
+}
