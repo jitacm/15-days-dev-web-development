@@ -1,210 +1,281 @@
-"use strict";
-const byId = id => document.getElementById(id);
 
-function element(tag, text = '') {
+"use strict";
+
+const byId = id => document.getElementById(id);
+const dayMs = 86400000;
+const key = "venuebook.bookings.v2";
+
+const picker = byId("place");
+const plan = byId("plan");
+const result = byId("result");
+
+function element(tag, text = "") {
     const node = document.createElement(tag);
     node.textContent = text;
-    return node
+    return node;
 }
 
-const start = byId('date')
-const dayMs = 86400000
+function money(value) {
+    return "₹" + Number(value).toLocaleString("en-IN");
+}
 
 function today() {
-    const now = new Date()
-    return new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10)
+    const now = new Date();
+    return new Date(
+        now.getTime() - now.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
 }
-start.min = today()
 
-function subtitle(item) {
-    return item.location + ' · ' + item.category
+byId("date").min = today();
+
+// Load venues
+for (const item of venues) {
+    picker.add(new Option(item.name, item.id));
+}
+
+function selected() {
+    return venues.find(
+        item => item.id === Number(picker.value)
+    );
 }
 
 function summary(item) {
-    return money(item.dailyPrice) + ' / day · ' + item.capacity + ' guests'
+    return money(item.dailyPrice) +
+        " / day · " + item.capacity + " guests";
 }
 
-function extraDetails(item) {
-    list('Facilities', item.facilities);
-    planButton(item)
-}
-// Use UTC calendar days so daylight saving cannot change rental length.
-function endDate(date, days) {
-    return Date.parse(date) + days * dayMs
-}
+// Search venues
+function searchVenues() {
+    const search = byId("search").value.toLowerCase();
+    const category = byId("category").value;
 
-function validRecord(record) {
-    const item = venues.find(entry => entry.id === record.id)
-    return item && typeof record.customer === 'string' && record.customer.trim() && typeof record.event === 'string' && record.event && positive(record.guests) && record.guests <= item.capacity && positive(record.days) && record.total === record.days * item.dailyPrice && typeof record.date === 'string' && new Date(record.date).toISOString().slice(0, 10) === record.date && endDate(record.date, record.days) <= Date.parse('+010000-01-01')
-}
+    const grid = byId("cards");
+    grid.replaceChildren();
 
-function recordText(r) {
-    return r.customer + ' · ' + r.event + ' · ' + r.guests + ' guests\n' + r.date + ' through ' + new Date(endDate(r.date, r.days - 1)).toISOString().slice(0, 10)
-}
+    const filtered = venues.filter(item => {
+        const matchesSearch =
+            item.name.toLowerCase().includes(search) ||
+            item.location.toLowerCase().includes(search);
 
-function updateEstimate() {
-    result.textContent = ''
-    const item = selected(),
-        days = byId('days').valueAsNumber
-    byId('guests').max = item.capacity
-    byId('customer').setCustomValidity('')
-    byId('quote').textContent = 'Capacity ' + item.capacity + ' · ' + money(item.dailyPrice) + ' / day' + (positive(days * item.dailyPrice) && positive(days) ? ' · Total ' + money(days * item.dailyPrice) : '')
-}
+        const matchesCategory =
+            category === "All" || item.category === category;
 
-const key = 'venuebook.bookings.v1'
-const picker = byId('place')
-const plan = byId('plan')
-const result = byId('result')
+        return matchesSearch && matchesCategory;
+    });
 
-function money(value) {
-    return '₹' + value.toLocaleString('en-IN')
-}
-for (const item of venues) picker.add(new Option(item.name, item.id))
-
-function selected() {
-    return venues.find(item => item.id === Number(picker.value))
-}
-
-function planButton(item) {
-    const button = element('button', 'Book venue')
-    button.onclick = () => {
-        picker.value = item.id
-        updateEstimate()
-        byId('details').close()
-        byId('planner').scrollIntoView()
-        picker.focus({
-            preventScroll: true
-        })
+    if (!filtered.length) {
+        grid.append(element("p", "No venues found."));
+        return;
     }
-    byId('content').append(button)
+
+    filtered.forEach(item => {
+        const card = element("article");
+        card.className = "card";
+
+        const image = element("img");
+        image.src = item.image;
+        image.alt = item.name;
+
+        const title = element("h3", item.name);
+        const location = element("p", item.location);
+        const price = element("strong", summary(item));
+
+        const button = element("button", "Book Now");
+        button.onclick = () => {
+            picker.value = item.id;
+            updateEstimate();
+            byId("planner").scrollIntoView({
+                behavior: "smooth"
+            });
+        };
+
+        card.append(image, title, location, price, button);
+        grid.append(card);
+    });
 }
-// Re-read before each save so recent records from other tabs are included.
+
+// Update price estimate
+function updateEstimate() {
+    const item = selected();
+    if (!item) return;
+
+    const days = byId("days").valueAsNumber;
+    const guests = byId("guests");
+
+    guests.max = item.capacity;
+
+    let message =
+        "Capacity: " + item.capacity +
+        " guests · " + summary(item);
+
+    if (Number.isSafeInteger(days) && days > 0) {
+        message += " · Total: " +
+            money(days * item.dailyPrice);
+    }
+
+    byId("quote").textContent = message;
+}
+
+// Booking storage
 function readRecords() {
     try {
-        const records = JSON.parse(localStorage.getItem(key) ?? '[]')
-        if (!Array.isArray(records) || !records.every(validRecord)) throw Error('Invalid records')
-        return records
+        const records = JSON.parse(
+            localStorage.getItem(key) || "[]"
+        );
+
+        return Array.isArray(records) ? records : [];
     } catch {
-        byId('warning').textContent = 'Saved records are unavailable or damaged. Check browser storage. Saving is paused to protect existing records.'
-        return null
+        return [];
     }
 }
 
-function positive(value) {
-    return Number.isSafeInteger(value) && value > 0
-}
+// Display booking history
+function displayBookings() {
+    const saved = byId("saved");
+    saved.replaceChildren();
 
-function display(records) {
-    const saved = byId('saved')
-    saved.replaceChildren()
-    if (!records) return
-    if (!records.length) saved.append(element('p', 'No records yet. Your saved plans will appear here.'))
-    for (const record of records) {
-        const item = venues.find(entry => entry.id === record.id)
-        const row = element('article')
-        row.append(element('strong', item.name + ' · ' + money(record.total)), element('p', recordText(record)))
-        saved.append(row)
+    const records = readRecords();
+
+    if (!records.length) {
+        saved.append(
+            element("p", "No bookings available.")
+        );
+        return;
     }
+
+    records.forEach((record, index) => {
+        const item = venues.find(
+            venue => venue.id === record.id
+        );
+
+        if (!item) return;
+
+        const card = element("article");
+        card.className = "booking-card";
+
+        card.append(
+            element("h3", item.name),
+            element("p", "Customer: " + record.customer),
+            element("p", "Event: " + record.event),
+            element("p", "Date: " + record.date),
+            element("p", "Guests: " + record.guests),
+            element("strong", "Total: " + money(record.total))
+        );
+
+        const cancel = element("button", "Cancel Booking");
+
+        cancel.onclick = () => {
+            if (!confirm("Cancel this booking?")) return;
+
+            const updated = readRecords();
+            updated.splice(index, 1);
+
+            localStorage.setItem(
+                key,
+                JSON.stringify(updated)
+            );
+
+            displayBookings();
+        };
+
+        card.append(cancel);
+        saved.append(card);
+    });
 }
 
-function save(record, records) {
-    try {
-        const next = [record, ...records]
-        localStorage.setItem(key, JSON.stringify(next))
-        display(next)
-        byId('warning').textContent = ''
-        return true
-    } catch {
-        byId('warning').textContent = 'Could not save. Check storage access and free space.'
-        return false
+// Submit booking
+plan.onsubmit = function(event) {
+    event.preventDefault();
+
+    const item = selected();
+    const customer = byId("customer").value.trim();
+    const date = byId("date").value;
+    const days = byId("days").valueAsNumber;
+    const guests = byId("guests").valueAsNumber;
+    const eventName = byId("event").value;
+
+    if (!item || !customer || !date ||
+        !Number.isSafeInteger(days) || days <= 0 ||
+        !Number.isSafeInteger(guests) ||
+        guests <= 0 || guests > item.capacity ||
+        date < today()) {
+
+        result.textContent = "Please check all booking details.";
+        return;
     }
-}
-plan.oninput = updateEstimate
-window.addEventListener('storage', () => display(readRecords()))
-display(readRecords())
-updateEstimate()
 
-function photo(item) {
-    const image = element('img')
-    image.src = item.image
-    image.alt = item.name + ' illustration'
-    return image
-}
+    const startDate = Date.parse(date);
+    const endDate = startDate + days * dayMs;
 
-function list(title, entries, ordered = false) {
-    const items = element(ordered ? 'ol' : 'ul')
-    for (const entry of entries) items.append(element('li', entry))
-    byId('content').append(element('h3', title), items)
-}
+    const records = readRecords();
 
-function describe(item) {
-    const content = byId('content')
-    content.replaceChildren(element('h2', item.name), photo(item), element('small', subtitle(item)), element('p', item.description), element('strong', summary(item)))
-    extraDetails(item)
-    byId('details').showModal()
-}
+    const conflict = records.some(record => {
+        if (record.id !== item.id) return false;
 
-function filter(category) {
-    for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
-    const grid = byId('cards')
-    grid.replaceChildren()
-    for (const item of venues) {
-        if (category !== 'All' && item.category !== category) continue
-        const card = element('article')
-        card.className = 'card'
-        const body = element('div')
-        const tag = element('span', subtitle(item))
-        tag.className = 'tag'
-        const info = element('p', summary(item))
-        info.className = 'price'
-        const button = element('button', 'View venue →')
-        button.setAttribute('aria-label', 'View venue → · ' + item.name)
-        button.onclick = () => describe(item)
-        body.append(tag, element('h3', item.name), element('p', item.description), info, button)
-        card.append(photo(item), body)
-        grid.append(card)
+        const oldStart = Date.parse(record.date);
+        const oldEnd = oldStart + record.days * dayMs;
+
+        return startDate < oldEnd && oldStart < endDate;
+    });
+
+    if (conflict) {
+        result.textContent =
+            "Venue already booked. Select another date.";
+        return;
     }
-}
-for (const category of new Set(['All', ...venues.map(item => item.category)])) {
-    const button = element('button', category)
-    button.onclick = () => filter(category)
-    byId('filters').append(button)
-}
-byId('close').onclick = () => byId('details').close()
-filter('All')
 
-byId('open').onclick = () => describe(venues[0])
-plan.onsubmit = e => {
-    e.preventDefault()
-    const item = selected(),
-        customer = byId('customer').value.trim()
-    if (!customer) {
-        byId('customer').setCustomValidity('Enter a customer name.');
-        byId('customer').reportValidity();
-        return
-    }
-    const date = start.value,
-        days = byId('days').valueAsNumber
-    const record = {
+    const booking = {
         id: item.id,
         customer,
-        event: byId('event').value,
+        event: eventName,
         date,
         days,
-        guests: byId('guests').valueAsNumber,
-        total: item.dailyPrice * days
+        guests,
+        total: days * item.dailyPrice
+    };
+
+    try {
+        records.unshift(booking);
+
+        localStorage.setItem(
+            key,
+            JSON.stringify(records)
+        );
+
+        result.textContent =
+            "Booking Confirmed! Total: " +
+            money(booking.total);
+
+        plan.reset();
+        byId("date").min = today();
+
+        updateEstimate();
+        displayBookings();
+
+    } catch {
+        result.textContent = "Unable to save booking.";
     }
-    if (date < today() || !validRecord(record)) {
-        result.textContent = 'Check your date and rental duration. Use dates through year 9999.';
-        return
-    }
-    const records = readRecords()
-    if (!records) return
-    // End dates are exclusive. Adjacent reservations are allowed.
-    const conflict = records.some(r => r.id === item.id && Date.parse(date) < endDate(r.date, r.days) && Date.parse(r.date) < endDate(date, days))
-    if (conflict) {
-        result.textContent = 'This venue is already booked for part of that period. Change the dates or venue.';
-        return
-    }
-    if (save(record, records)) result.textContent = 'Booking confirmed · ' + item.name + ' · ' + money(record.total) + '\n' + recordText(record)
-}
+};
+
+// Event listeners
+picker.onchange = updateEstimate;
+plan.oninput = updateEstimate;
+
+byId("search").addEventListener(
+    "input",
+    searchVenues
+);
+
+byId("category").addEventListener(
+    "change",
+    searchVenues
+);
+
+window.addEventListener("storage", () => {
+    displayBookings();
+});
+
+// Initial setup
+searchVenues();
+displayBookings();
+updateEstimate();
