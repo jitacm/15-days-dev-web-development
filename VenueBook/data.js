@@ -9,10 +9,11 @@ const venues = [
     "dailyPrice": 85000,
     "description": "An airy hall with arched windows and a garden entrance.",
     "facilities": [
-      "Bridal suite",
-      "Stage",
-      "Parking"
-    ]
+  "Bridal suite",
+  "Stage",
+  "Parking",
+  "Catering"
+]
   },
   {
     "id": 2,
