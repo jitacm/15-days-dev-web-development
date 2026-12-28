@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -19,29 +20,71 @@
     </nav>
   </header>
 
-  <main class="workspace">
+  <main class="builder-workspace">
     <p class="eyebrow">Builder</p>
     <h1>Tell your story.</h1>
-    <p class="lead">All four fields are required. Save to see your portfolio.</p>
-    <form>
-      <label>Full name
-        <input name="name" required maxlength="80" placeholder="Mira Kapoor" autocomplete="name">
-      </label>
-      <label>Profession
-        <input name="profession" required maxlength="100" placeholder="Product Designer">
-      </label>
-      <label class="wide">Introduction
-        <textarea name="intro" required rows="4" maxlength="600" placeholder="What do you do and what inspires you?"></textarea>
-      </label>
-      <label class="wide">Education
-        <textarea name="education" required rows="2" maxlength="300" placeholder="Degree, institution and graduation year"></textarea>
-      </label>
-      <div class="wide">
-        <p id="error" role="alert"></p>
-        <button class="button">Save &amp; preview <span aria-hidden="true">→</span></button>
-        <p class="note">Saving replaces the previous portfolio in this browser.</p>
-      </div>
-    </form>
+    <p class="lead">Your portfolio comes to life as you type.</p>
+
+    <div class="builder-layout">
+      <section class="form-panel">
+        <h2 class="panel-title">Your details</h2>
+
+        <form>
+          <label>Full name
+            <input name="name" required maxlength="80"
+              placeholder="Mira Kapoor" autocomplete="name">
+          </label>
+
+          <label>Profession
+            <input name="profession" required maxlength="100"
+              placeholder="Product Designer">
+          </label>
+
+          <label class="wide">Introduction
+            <textarea name="intro" required rows="4" maxlength="600"
+              placeholder="What do you do and what inspires you?"></textarea>
+          </label>
+
+          <label class="wide">Education
+            <textarea name="education" required rows="2" maxlength="300"
+              placeholder="Degree, institution and graduation year"></textarea>
+          </label>
+
+          <div class="wide">
+            <p id="error" role="alert"></p>
+            <button class="button" type="submit">
+              Save &amp; preview <span aria-hidden="true">→</span>
+            </button>
+            <p class="note">Saving replaces the previous portfolio in this browser.</p>
+          </div>
+        </form>
+      </section>
+
+      <section class="live-panel" aria-label="Live portfolio preview">
+        <div class="live-heading">
+          <h2 class="panel-title">Live preview</h2>
+          <span class="live-indicator">● Live</span>
+        </div>
+
+        <article class="portfolio live-portfolio">
+          <div class="cover"></div>
+          <div class="details">
+            <h2 id="live-name">Your Name</h2>
+            <p id="live-profession">Your Profession</p>
+
+            <h3>About Me</h3>
+            <p id="live-intro">Your introduction will appear here as you type.</p>
+
+            <h3>Education</h3>
+            <p id="live-education">Your education details will appear here.</p>
+          </div>
+        </article>
+
+        <p class="preview-note">
+          This preview shows your current edits. Save to update your portfolio.
+        </p>
+      </section>
+    </div>
   </main>
 
   <footer class="wrap">
