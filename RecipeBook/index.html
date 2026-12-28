@@ -1,69 +1,80 @@
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   RecipeBook
-  </title>
-  <link href="assets/favicon.svg" rel="icon"/>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="data.js">
-  </script>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <header>
-   <div class="wrap">
-    <strong>
-     <img alt="" height="34" src="assets/favicon.svg" width="34"/>
-     RecipeBook
-    </strong>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RecipeBook | Discover Recipes</title>
+  <link href="assets/favicon.svg" rel="icon">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap navbar">
+    <strong>🍲 RecipeBook</strong>
     <nav>
-     <a href="#feature">
-      Featured
-     </a>
-     <a href="#browse">
-      Recipes
-     </a>
+      <a href="#feature">Home</a>
+      <a href="#browse">Recipes</a>
+      <a href="#favorites">Favorites ❤️</a>
     </nav>
-   </div>
-  </header>
-  <main class="wrap">
-   <section class="hero" id="feature">
+    <button id="themeToggle">🌙</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero" id="feature">
     <div>
-     <span class="tag">
-      Featured recipe · India
-     </span>
-     <h1>
-      Lemon poha
-     </h1>
-     <p>
-      Peanuts, turmeric and a squeeze of lemon. A warm breakfast for two in 15 minutes.
-     </p>
-     <button id="open">
-      View recipe →
-     </button>
+      <span class="tag">Featured Recipe · India</span>
+      <h1>Lemon Poha 🍋</h1>
+      <p>Healthy, tasty and easy breakfast ready in just 15 minutes.</p>
+      <button id="open">View Recipe →</button>
     </div>
-    <img alt="Golden poha with toasted peanuts" src="assets/images/1.svg"/>
-   </section>
-   <section id="browse">
-    <h2>
-     Explore recipes
-    </h2>
-    <div class="row" id="filters">
-    </div>
-    <div class="grid" id="cards">
-    </div>
-   </section>
-   <dialog id="details">
-    <button class="soft" id="close">
-     Close
-    </button>
-    <div id="content">
-    </div>
-   </dialog>
-  </main>
- </body>
+    <img src="assets/images/1.svg" alt="Lemon Poha">
+  </section>
+
+  <section id="browse">
+    <h2>Explore Recipes 🍽️</h2>
+
+    <input type="search" id="search"
+      placeholder="🔍 Search recipes...">
+
+    <div class="row" id="filters"></div>
+
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="favorites">
+    <h2>My Favorite Recipes ❤️</h2>
+    <div class="grid" id="favoriteCards"></div>
+  </section>
+
+  <section class="add-section">
+    <h2>➕ Add Your Recipe</h2>
+    <form id="recipeForm">
+      <input id="recipeName" placeholder="Recipe name" required>
+      <input id="recipeCategory" placeholder="Category" required>
+      <input id="recipeTime" type="number"
+        placeholder="Cooking time (minutes)" required>
+      <textarea id="recipeDescription"
+        placeholder="Recipe description" required></textarea>
+      <button type="submit">Add Recipe</button>
+    </form>
+  </section>
+
+  <dialog id="details">
+    <button class="soft" id="close">✖ Close</button>
+    <div id="content"></div>
+  </dialog>
+
+</main>
+
+<footer>
+  <p>Made with ❤️ | RecipeBook 2026</p>
+</footer>
+
+</body>
 </html>
+   
