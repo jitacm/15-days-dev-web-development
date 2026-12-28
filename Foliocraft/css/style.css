@@ -163,3 +163,39 @@ input, textarea {
   .stack { transform: none; }
   .stack::before { transform: rotate(-5deg); }
 }
+/* Print and PDF export styles */
+@media print {
+  header,
+  nav,
+  footer,
+  .no-print,
+  button,
+  .btn {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0;
+    padding: 16px;
+    font-size: 12pt;
+    line-height: 1.5;
+  }
+
+  main,
+  .container,
+  .portfolio-preview {
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  h1, h2, h3, p, section {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}
