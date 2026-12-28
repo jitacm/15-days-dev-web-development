@@ -22,11 +22,13 @@ function saveProfile(event) {
   for (const key of fields) {
     const input = form.elements.namedItem(key);
     const value = input.value.trim();
-    if (!value) {
+        if (!value) {
       input.setCustomValidity('Please enter more than spaces.');
+      input.focus();
       input.reportValidity();
       return;
     }
+
     profile[key] = value;
   }
 
@@ -40,5 +42,13 @@ function saveProfile(event) {
 }
 
 fillForm();
-form.addEventListener('input', event => event.target.setCustomValidity(''));
+form.addEventListener('input', event => {
+  event.target.setCustomValidity('');
+  error.textContent = '';
+});
+form.addEventListener('input', event => {
+  event.target.setCustomValidity('');
+  error.textContent = '';
+});
+
 form.addEventListener('submit', saveProfile);
