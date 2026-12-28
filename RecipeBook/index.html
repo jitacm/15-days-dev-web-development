@@ -1,69 +1,145 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   RecipeBook
-  </title>
-  <link href="assets/favicon.svg" rel="icon"/>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="data.js">
-  </script>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <header>
-   <div class="wrap">
-    <strong>
-     <img alt="" height="34" src="assets/favicon.svg" width="34"/>
-     RecipeBook
-    </strong>
-    <nav>
-     <a href="#feature">
-      Featured
-     </a>
-     <a href="#browse">
-      Recipes
-     </a>
-    </nav>
-   </div>
-  </header>
-  <main class="wrap">
-   <section class="hero" id="feature">
-    <div>
-     <span class="tag">
-      Featured recipe · India
-     </span>
-     <h1>
-      Lemon poha
-     </h1>
-     <p>
-      Peanuts, turmeric and a squeeze of lemon. A warm breakfast for two in 15 minutes.
-     </p>
-     <button id="open">
-      View recipe →
-     </button>
-    </div>
-    <img alt="Golden poha with toasted peanuts" src="assets/images/1.svg"/>
-   </section>
-   <section id="browse">
-    <h2>
-     Explore recipes
-    </h2>
-    <div class="row" id="filters">
-    </div>
-    <div class="grid" id="cards">
-    </div>
-   </section>
-   <dialog id="details">
-    <button class="soft" id="close">
-     Close
-    </button>
-    <div id="content">
-    </div>
-   </dialog>
-  </main>
- </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeBook</title>
+
+    <link href="assets/favicon.svg" rel="icon">
+    <link href="style.css" rel="stylesheet">
+
+    <script defer src="data.js"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap">
+            <strong>
+                <img alt="" height="34" src="assets/favicon.svg" width="34">
+                RecipeBook
+            </strong>
+
+            <nav>
+                <a href="#feature">Featured</a>
+                <a href="#browse">Recipes</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Featured Recipe -->
+        <section class="hero" id="feature">
+            <div>
+                <span class="tag">Featured recipe · India</span>
+
+                <h1>Lemon poha</h1>
+
+                <p>
+                    Peanuts, turmeric and a squeeze of lemon.
+                    A warm breakfast for two in 15 minutes.
+                </p>
+
+                <button id="open">View recipe →</button>
+            </div>
+
+            <img
+                alt="Golden poha with toasted peanuts"
+                src="assets/images/1.svg"
+            >
+        </section>
+
+        <!-- Recipe Finder -->
+        <section id="browse">
+
+            <h2>Explore recipes</h2>
+
+            <p>Discover something delicious for your next meal.</p>
+
+            <!-- Category Filters -->
+            <div
+                class="row"
+                id="filters"
+                aria-label="Filter by category"
+            ></div>
+
+            <!-- Smart Search and Filters -->
+            <div class="finder">
+
+                <div class="search-control">
+                    <label for="search">Search recipes</label>
+
+                    <input
+                        type="search"
+                        id="search"
+                        placeholder="Search by recipe name or description..."
+                    >
+                </div>
+
+                <div class="filter-control">
+                    <label for="cuisine">Cuisine</label>
+
+                    <select id="cuisine">
+                        <option value="all">All cuisines</option>
+                    </select>
+                </div>
+
+                <div class="filter-control">
+                    <label for="time">Cooking time</label>
+
+                    <select id="time">
+                        <option value="all">Any duration</option>
+                        <option value="15">Under 15 minutes</option>
+                        <option value="30">Under 30 minutes</option>
+                        <option value="45">Under 45 minutes</option>
+                    </select>
+                </div>
+
+                <div class="filter-control">
+                    <label for="sort">Sort recipes</label>
+
+                    <select id="sort">
+                        <option value="default">Default order</option>
+                        <option value="asc">Fastest first</option>
+                        <option value="desc">Longest first</option>
+                    </select>
+                </div>
+
+                <button class="soft" id="clear" type="button">
+                    Clear filters
+                </button>
+
+            </div>
+
+            <!-- Results -->
+            <p id="result-count" role="status" aria-live="polite"></p>
+
+            <div class="grid" id="cards"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" hidden>
+                <h3>No recipes found!</h3>
+                <p>Try changing your search or filters.</p>
+            </div>
+
+        </section>
+
+        <!-- Recipe Details Dialog -->
+        <dialog id="details">
+
+            <button class="soft" id="close" type="button">
+                Close
+            </button>
+
+            <div id="content"></div>
+
+        </dialog>
+
+    </main>
+
+</body>
 </html>
+```
