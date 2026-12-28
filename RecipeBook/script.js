@@ -35,8 +35,8 @@ function filter(category) {
         if (category !== 'All' && item.category !== category) continue
         const card = element('article')
         card.className = 'card'
-        const body = element('div')
-        const tag = element('span', subtitle(item))
+        const button = element('button', 'Explore recipe →')
+        button.setAttribute('aria-label', 'Explore recipe → · ' + item.name)
         tag.className = 'tag'
         const info = element('p', summary(item))
         info.className = 'price'
