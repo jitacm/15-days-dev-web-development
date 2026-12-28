@@ -32,6 +32,14 @@ Try the registration form with a fictional student and year of study. Both selec
 | [assets](assets/) | Original SVG festival artwork and posters |
 
 Each event has a unique ID. The ID determines both the details link and the matching poster filename. The first event appears in the hero.
+## Contribution Guidelines
+
+Contributions are welcome! To keep pull requests easy to review:
+
+- **Link your issue:** Mention the related issue in your PR description (for example, `Fixes #<issue-number>`).
+- **Keep it dependency-free:** Use plain HTML5, CSS3, and vanilla JavaScript so the site continues to work offline without a build step.
+- **Accessibility first:** Preserve semantic elements, `aria-label` attributes, and keyboard navigation when updating pages or forms.
+- **Use fictional data:** Never include real student names, emails, or personal details in examples or screenshots.
 
 ## MIT License
 
