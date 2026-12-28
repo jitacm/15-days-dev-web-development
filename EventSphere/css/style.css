@@ -8,7 +8,7 @@
 * { box-sizing: border-box; }
 body {
   margin: 0;
-  background: var(--paper);
+  background: #fff0f5;
   color: var(--ink);
   font: 16px/1.55 Arial, sans-serif;
   min-height: 100vh;
@@ -70,7 +70,7 @@ em { font-family: Georgia, serif; }
   font: bold 16px/1.4 Arial, sans-serif;
   transition: transform .2s, background .2s;
 }
-.button:hover, #featured:hover { background: var(--lime); color: var(--ink); transform: translateY(-3px); }
+.button:hover, #featured:hover { background: #ff98c2; color: var(--ink); transform: translateY(-3px); }
 .feature { text-align: center; }
 #featured { margin-top: 4px; background-color: var(--paper); color: var(--ink); padding: 7px 18px; }
 
@@ -86,7 +86,7 @@ em { font-family: Georgia, serif; }
   position: relative;
   overflow: hidden;
   background: white;
-  border: var(--line);
+  border-radius: 24px;
   border-radius: 18px;
   transition: transform .2s, box-shadow .2s;
 }
