@@ -7,7 +7,7 @@
   <g stroke="#ff98c2" stroke-width="2" fill="none">
    <circle cx="240" cy="110" r="83"/><circle cx="240" cy="110" r="73"/><circle cx="240" cy="110" r="63"/>
   </g>
-  <circle cx="240" cy="110" r="45"/><circle cx="240" cy="110" r="7" fill="#20182f"/>
+  <circle cx="240" cy="110" r="45" fill="#fffaf0"/><circle cx="240" cy="110" r="7" fill="#20182f"/>
  </g>
  <path fill="#fffaf0" stroke="#20182f" stroke-width="3" d="M376 23q2 30 32 32-30 2-32 32-2-30-32-32 30-2 32-32zM111 135q2 22 24 24-22 2-24 24-2-22-24-24 22-2 24-24z"/>
 </svg>
