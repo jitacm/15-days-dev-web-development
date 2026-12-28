@@ -20,7 +20,8 @@
      <img alt="" height="34" src="assets/favicon.svg" width="34"/>
      VenueBook
     </strong>
-    <nav>
+        <nav aria-label="Primary navigation">
+
      <a href="#browse">
       Venues
      </a>
@@ -60,10 +61,11 @@
     <div class="grid" id="cards">
     </div>
    </section>
-   <dialog id="details">
-    <button class="soft" id="close">
+      <dialog aria-label="Venue details" id="details">
+    <button aria-label="Close venue details dialog" class="soft" id="close">
      Close
     </button>
+
     <div id="content">
     </div>
    </dialog>
@@ -81,10 +83,11 @@
        <select id="place" required="">
        </select>
       </label>
-      <label>
+            <label>
        Customer name
-       <input id="customer" required=""/>
+       <input id="customer" placeholder="e.g. Mira Kale" required=""/>
       </label>
+
       <label>
        Event type
        <select id="event" required="">
