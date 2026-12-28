@@ -172,7 +172,12 @@ for (const category of new Set(['All', ...venues.map(item => item.category)])) {
 }
 byId('close').onclick = () => byId('details').close()
 filter('All')
+byId('city-filter').onchange = function () {
+    const categoryButton = [...byId('filters').children]
+        .find(button => button.getAttribute('aria-pressed') === 'true');
 
+    filter(categoryButton ? categoryButton.textContent : 'All', this.value);
+};
 byId('open').onclick = () => describe(venues[0])
 plan.onsubmit = e => {
     e.preventDefault()
