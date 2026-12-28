@@ -32,6 +32,15 @@ Try the registration form with a fictional student and year of study. Both selec
 | [assets](assets/) | Original SVG festival artwork and posters |
 
 Each event has a unique ID. The ID determines both the details link and the matching poster filename. The first event appears in the hero.
+## Quick Testing Checklist
+
+Before submitting a pull request for EventSphere, verify these basics:
+
+- **Homepage & hero event:** Open `index.html` and confirm the featured event (**Soundwave**) appears in the hero section and all six events from **12–14 February 2027** render in schedule order.
+- **Event details navigation:** Select any event card to confirm `event.html` loads its matching poster, description, date, time, and venue based on the event ID, then use **All events** to return to the programme.
+- **Form validation:** Try submitting the registration form on `event.html` with either the student name or year of study blank to confirm both fields are required.
+- **Demo registration confirmation:** Submit the form with a fictional student and year of study and verify the inline demo message appears without saving or sending data.
+- **Responsive layout:** Check the homepage, cards, and registration form on both wide and narrow screens to confirm styles and transitions remain readable and usable.
 
 ## MIT License
 
