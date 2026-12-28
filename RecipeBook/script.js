@@ -26,13 +26,14 @@ function describe(item) {
     extraDetails(item)
     byId('details').showModal()
 }
-
+let searchTerm = '';
 function filter(category) {
     for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
     const grid = byId('cards')
     grid.replaceChildren()
     for (const item of recipes) {
         if (category !== 'All' && item.category !== category) continue
+if (!item.name.toLowerCase().includes(searchTerm.toLowerCase())) continue
         const card = element('article')
         card.className = 'card'
         const body = element('div')
@@ -70,3 +71,17 @@ function extraDetails(item) {
     list('Method', item.instructions, true)
 }
 byId('open').onclick = () => describe(recipes[0])
+const searchInput = element('input')
+searchInput.type = 'search'
+searchInput.placeholder = 'Search recipes...'
+searchInput.setAttribute('aria-label', 'Search recipes')
+
+byId('filters').before(searchInput)
+
+searchInput.addEventListener('input', () => {
+    searchTerm = searchInput.value.trim()
+    const activeButton = [...byId('filters').children]
+        .find(button => button.getAttribute('aria-pressed') === 'true')
+
+    filter(activeButton ? activeButton.textContent : 'All')
+})
