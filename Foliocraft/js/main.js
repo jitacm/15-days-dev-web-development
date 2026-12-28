@@ -23,7 +23,12 @@ function showPreview() {
       message.textContent = 'No saved portfolio yet. Here’s an example to get you started.';
       return;
     }
-
+const colours = ['#bf3e15', '#2457a7', '#6b3fa0'];
+if (colours.includes(profile.accent)) {
+  document.documentElement.style.setProperty(
+    '--accent', profile.accent
+  );
+}
     document.querySelector('#title').textContent = 'Your portfolio';
     document.querySelector('#edit').textContent = 'Edit details';
     for (const key of fields) {
