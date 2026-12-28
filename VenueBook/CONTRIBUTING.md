@@ -154,6 +154,7 @@ Mention VenueBook in the title. Summarize what changed, how it affects the reser
 - [ ] Screenshots accompany visual changes where useful.
 - [ ] No unnecessary files are committed.
 - [ ] No sensitive information is included.
+- [ ] Related issue is linked in the PR description (for example, `Fixes #<issue-number>`).
 
 ## Code quality standards
 
