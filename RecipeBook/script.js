@@ -22,10 +22,15 @@ function list(title, entries, ordered = false) {
 
 function describe(item) {
     const content = byId('content')
-    content.replaceChildren(element('h2', item.name), photo(item), element('small', subtitle(item)), element('p', item.description), element('strong', summary(item)))
+    const heading = element('h2', item.name)
+    heading.id = 'dialog-title'
+    content.replaceChildren(heading, photo(item), element('small', subtitle(item)), element('p', item.description), element('strong', summary(item)))
     extraDetails(item)
-    byId('details').showModal()
+    const dialog = byId('details')
+    dialog.setAttribute('aria-labelledby', 'dialog-title')
+    dialog.showModal()
 }
+
 
 function filter(category) {
     for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
