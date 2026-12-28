@@ -194,10 +194,16 @@ plan.onsubmit = e => {
         guests: byId('guests').valueAsNumber,
         total: item.dailyPrice * days
     }
+        if (!positive(record.guests) || record.guests > item.capacity) {
+        result.textContent = 'Enter a whole number of guests between 1 and ' + item.capacity + ' for ' + item.name + '.';
+        byId('guests').focus();
+        return
+    }
     if (date < today() || !validRecord(record)) {
         result.textContent = 'Check your date and rental duration. Use dates through year 9999.';
         return
     }
+
     const records = readRecords()
     if (!records) return
     // End dates are exclusive. Adjacent reservations are allowed.
