@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   VenueBook
+  </title>
+  <link href="assets/favicon.svg" rel="icon"/>
+  <link href="style.css" rel="stylesheet"/>
+  <script defer="" src="data.js">
+  </script>
+  <script defer="" src="script.js">
+  </script>
+ </head>
+ <body>
+  <header>
+   <div class="wrap">
+    <strong>
+     <img alt="" height="34" src="assets/favicon.svg" width="34"/>
+     VenueBook
+    </strong>
+    <nav>
+     <a href="#browse">
+      Venues
+     </a>
+     <a href="#planner">
+      Reserve
+     </a>
+     <a href="#history">
+      History
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main class="wrap">
+   <section class="hero">
+    <img alt="Arched windows in Ivory Court" src="assets/images/1.svg"/>
+    <div>
+     <span class="tag">
+      Featured venue · Jaipur
+     </span>
+     <h1>
+      Ivory Court
+     </h1>
+     <p>
+      Host up to 350 guests beneath sunlit arches.
+     </p>
+     <button id="open">
+      Discover the hall →
+     </button>
+    </div>
+   </section>
+   <section id="browse">
+    <h2>
+     Find a venue
+    </h2>
+    <div class="row" id="filters">
+    </div>
+    <div class="grid" id="cards">
+    </div>
+   </section>
+   <dialog id="details">
+    <button class="soft" id="close">
+     Close
+    </button>
+    <div id="content">
+    </div>
+   </dialog>
+   <div class="split">
+    <section class="box" id="planner">
+     <h2>
+      Reserve a venue
+     </h2>
+     <p>
+      Local simulation with sample prices. Use fictional details. Reservations stay in this browser.
+     </p>
+     <form id="plan">
+      <label>
+       Venue
+       <select id="place" required="">
+       </select>
+      </label>
+      <label>
+       Customer name
+       <input id="customer" required=""/>
+      </label>
+      <label>
+       Event type
+       <select id="event" required="">
+        <option value="">
+         Select event
+        </option>
+        <option>
+         Wedding
+        </option>
+        <option>
+         Conference
+        </option>
+        <option>
+         Seminar
+        </option>
+        <option>
+         Party
+        </option>
+        <option>
+         Meeting
+        </option>
+        <option>
+         Exhibition
+        </option>
+       </select>
+      </label>
+      <label>
+       Start date
+       <input id="date" max="9999-12-31" required="" type="date"/>
+      </label>
+      <div class="split">
+       <label>
+        Guests
+        <input id="guests" min="1" required="" type="number"/>
+       </label>
+       <label>
+        Rental days
+        <input id="days" min="1" required="" type="number" value="1"/>
+       </label>
+      </div>
+      <p class="price" id="quote">
+      </p>
+      <button>
+       Confirm booking
+      </button>
+      <p id="result" role="status">
+      </p>
+      <p id="warning" role="alert">
+      </p>
+     </form>
+    </section>
+    <section class="box" id="history">
+     <h2>
+      Booking history
+     </h2>
+     <div id="saved">
+     </div>
+    </section>
+   </div>
+  </main>
+ </body>
+</html>
