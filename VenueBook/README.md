@@ -217,6 +217,16 @@ Multiple features, fixes, design improvements, performance changes and documenta
 
 Repeat the workflow offline and at mobile, tablet and desktop widths. Check keyboard focus, readable text, local assets and the browser console.
 
+### Quick Testing Checklist
+Use this checklist to quickly verify PR submissions before review/merge:
+
+- [ ] **Venue Count:** Confirm all **12 venues** load correctly on the listing page without missing cards or images.
+- [ ] **Capacity Limits:** Test **Ivory Court** with **350 guests** (should be allowed) and **351 guests** (should show validation / prevent booking).
+- [ ] **Multi-Day Quote Calculation:** Select a **3-day booking** and verify the calculated quote displays **₹2,55,000** accurately.
+- [ ] **Date Conflict Overlap Rules:** Try booking the same venue on overlapping dates and verify conflicts are detected and blocked.
+- [ ] **Responsive Layout:** Check alignment and usability on both desktop and mobile viewports (no horizontal overflow or clipped buttons).
+- [ ] **Console Checks:** Open browser DevTools (`F12` → Console) and confirm **0 uncaught JavaScript errors**.
+
 ## Troubleshooting
 
 | Symptom | What to check |
