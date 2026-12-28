@@ -12,7 +12,8 @@
 <body>
   <header class="wrap">
     <a class="brand" href="index.html"><span aria-hidden="true">✳</span>EventSphere</a>
-    <nav>
+        <nav aria-label="Primary navigation">
+
       <a href="index.html">Home</a>
       <a href="index.html#schedule">Events</a>
       <a href="#contact">Contact</a>
@@ -24,7 +25,8 @@
     <p id="missing" hidden>Event unavailable. Choose an event from the programme.</p>
     <noscript>Enable JavaScript to view this event.</noscript>
     <div id="details" hidden>
-      <article>
+            <article aria-label="Event details">
+
         <img id="poster" alt="">
         <p class="category"></p>
         <h1></h1>
@@ -35,7 +37,8 @@
           <dt>Venue</dt><dd class="venue"></dd>
         </dl>
       </article>
-      <form autocomplete="off">
+            <form aria-label="Demo event registration form" autocomplete="off">
+
         <h2>Demo registration</h2>
         <p>Choose a fictional student to try the form. This demo does not reserve seats or save information.</p>
         <label for="participant">Sample student</label>
