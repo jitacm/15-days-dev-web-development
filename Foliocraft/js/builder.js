@@ -42,3 +42,24 @@ function saveProfile(event) {
 fillForm();
 form.addEventListener('input', event => event.target.setCustomValidity(''));
 form.addEventListener('submit', saveProfile);
+const pictureInput = document.querySelector('#profilePicture');
+const picturePreview = document.querySelector('#profilePreview');
+
+pictureInput.addEventListener('change', function () {
+  const file = this.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select an image.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function (event) {
+    picturePreview.src = event.target.result;
+  };
+
+  reader.readAsDataURL(file);
+});
