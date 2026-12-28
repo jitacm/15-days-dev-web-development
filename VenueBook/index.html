@@ -55,7 +55,29 @@
     <h2>
      Find a venue
     </h2>
+    <label for="search">Search venues</label>
+<input
+ id="search"
+ type="search"
+ placeholder="Search by venue name..."
+/>
     <div class="row" id="filters">
+    </div>
+    <div class="row" id="filters">
+     <input id="searchInput" placeholder="Search by name or city..." type="search"/>
+     <select id="cityFilter">
+      <option value="">All cities</option>
+     </select>
+     <select id="capacityFilter">
+      <option value="0">Any capacity</option>
+      <option value="100">100+ guests</option>
+      <option value="250">250+ guests</option>
+      <option value="500">500+ guests</option>
+     </select>
+     <input id="maxPriceFilter" min="0" placeholder="Max price / day" step="1000" type="number"/>
+     <button class="soft" id="resetFilters" type="button">
+      Reset
+     </button>
     </div>
     <div class="grid" id="cards">
     </div>

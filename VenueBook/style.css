@@ -418,3 +418,18 @@ button {
 .split .split {
     gap: 0 16px
 }
+/* Venue search styling */
+#search {
+    max-width: 500px;
+    margin: 18px auto 28px;
+    padding: 14px 18px;
+    border: 1px solid #225341;
+    border-radius: 6px;
+    font-size: 16px;
+    background: white;
+}
+
+#search:focus {
+    outline: 3px solid #eee5d1;
+    border-color: #183d32;
+}

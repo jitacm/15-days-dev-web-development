@@ -208,3 +208,105 @@ plan.onsubmit = e => {
     }
     if (save(record, records)) result.textContent = 'Booking confirmed · ' + item.name + ' · ' + money(record.total) + '\n' + recordText(record)
 }
+// Venue search feature
+const searchInput = document.getElementById('search');
+
+if (searchInput) {
+    searchInput.addEventListener('input', () => {
+        const query = searchInput.value.toLowerCase();
+
+        for (const card of byId('cards').children) {
+            card.hidden = !card.textContent.toLowerCase().includes(query);
+        }
+    });
+}
+(() => {
+  const cardsEl = document.getElementById("cards");
+  const searchEl = document.getElementById("searchInput");
+  const cityEl = document.getElementById("cityFilter");
+  const capacityEl = document.getElementById("capacityFilter");
+  const priceEl = document.getElementById("maxPriceFilter");
+  const resetEl = document.getElementById("resetFilters");
+
+  const venues = Array.isArray(window.VENUES)
+    ? window.VENUES
+    : Array.isArray(window.venues)
+      ? window.venues
+      : [];
+
+  if (!cardsEl || !venues.length) return;
+
+  const getCity = (v) => v.city || v.location || "";
+  const getPrice = (v) => Number(v.price ?? v.pricePerDay ?? v.rate ?? 0);
+  const getCapacity = (v) => Number(v.capacity ?? v.maxGuests ?? 0);
+
+  // City dropdown populate karo
+  if (cityEl) {
+    const cities = [...new Set(venues.map(getCity).filter(Boolean))].sort();
+    cities.forEach((city) => {
+      const opt = document.createElement("option");
+      opt.value = city;
+      opt.textContent = city;
+      cityEl.appendChild(opt);
+    });
+  }
+
+  function renderVenues(list) {
+    if (!list.length) {
+      cardsEl.innerHTML = `<p>No matching venues found.</p>`;
+      return;
+    }
+
+    cardsEl.innerHTML = list
+      .map((v, i) => {
+        const city = getCity(v);
+        const cap = getCapacity(v);
+        const price = getPrice(v);
+        const img = v.image || `assets/images/${(i % 6) + 1}.svg`;
+        return `
+          <article class="card">
+            <img src="${img}" alt="${v.name || "Venue"}" />
+            <h3>${v.name || "Untitled Venue"}</h3>
+            <p>${city}${cap ? ` · Up to ${cap} guests` : ""}</p>
+            ${price ? `<p class="price">₹${price.toLocaleString("en-IN")} / day</p>` : ""}
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function applyFilters() {
+    const q = (searchEl?.value || "").trim().toLowerCase();
+    const city = cityEl?.value || "";
+    const minCap = Number(capacityEl?.value || 0);
+    const maxPrice = Number(priceEl?.value || 0);
+
+    const filtered = venues.filter((v) => {
+      const name = (v.name || "").toLowerCase();
+      const vCity = getCity(v);
+      const matchesQuery =
+        !q || name.includes(q) || vCity.toLowerCase().includes(q);
+      const matchesCity = !city || vCity === city;
+      const matchesCap = !minCap || getCapacity(v) >= minCap;
+      const matchesPrice = !maxPrice || getPrice(v) <= maxPrice;
+      return matchesQuery && matchesCity && matchesCap && matchesPrice;
+    });
+
+    renderVenues(filtered);
+  }
+
+  [searchEl, cityEl, capacityEl, priceEl].forEach((el) => {
+    el?.addEventListener("input", applyFilters);
+    el?.addEventListener("change", applyFilters);
+  });
+
+  resetEl?.addEventListener("click", () => {
+    if (searchEl) searchEl.value = "";
+    if (cityEl) cityEl.value = "";
+    if (capacityEl) capacityEl.value = "0";
+    if (priceEl) priceEl.value = "";
+    applyFilters();
+  });
+
+  applyFilters();
+})();
