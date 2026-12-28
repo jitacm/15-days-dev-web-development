@@ -4,7 +4,8 @@
 2. Fork the event repository and clone your fork. Create a focused branch, for example `git switch -c feature/skip-link`.
 3. Follow the README setup. Keep the app dependency-free and use plain HTML, CSS and JavaScript. Render user text with textContent.
 4. Test your change using the checklist below. Update the README if behavior changes.
-5. Commit your changes, push your branch and open a pull request against the event repository. Explain what changed, how you tested it and any limitations. Attach screenshots for visual changes using fictional details.
+5. Commit your changes, push your branch and open a pull request against the event repository. Explain what changed, how you tested it and any limitations, and link the related issue (for example, `Fixes #<issue-number>`). Attach screenshots for visual changes using fictional details.
+
 
 ## Manual checks
 
