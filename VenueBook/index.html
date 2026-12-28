@@ -1,149 +1,244 @@
+
 <!DOCTYPE html>
 <html lang="en">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width,initial-scale=1" name="viewport"/>
-  <title>
-   VenueBook
-  </title>
-  <link href="assets/favicon.svg" rel="icon"/>
-  <link href="style.css" rel="stylesheet"/>
-  <script defer="" src="data.js">
-  </script>
-  <script defer="" src="script.js">
-  </script>
- </head>
- <body>
-  <header>
-   <div class="wrap">
-    <strong>
-     <img alt="" height="34" src="assets/favicon.svg" width="34"/>
-     VenueBook
-    </strong>
-    <nav>
-     <a href="#browse">
-      Venues
-     </a>
-     <a href="#planner">
-      Reserve
-     </a>
-     <a href="#history">
-      History
-     </a>
-    </nav>
-   </div>
-  </header>
-  <main class="wrap">
-   <section class="hero">
-    <img alt="Arched windows in Ivory Court" src="assets/images/1.svg"/>
-    <div>
-     <span class="tag">
-      Featured venue · Jaipur
-     </span>
-     <h1>
-      Ivory Court
-     </h1>
-     <p>
-      Host up to 350 guests beneath sunlit arches.
-     </p>
-     <button id="open">
-      Discover the hall →
-     </button>
-    </div>
-   </section>
-   <section id="browse">
-    <h2>
-     Find a venue
-    </h2>
-    <div class="row" id="filters">
-    </div>
-    <div class="grid" id="cards">
-    </div>
-   </section>
-   <dialog id="details">
-    <button class="soft" id="close">
-     Close
-    </button>
-    <div id="content">
-    </div>
-   </dialog>
-   <div class="split">
-    <section class="box" id="planner">
-     <h2>
-      Reserve a venue
-     </h2>
-     <p>
-      Local simulation with sample prices. Use fictional details. Reservations stay in this browser.
-     </p>
-     <form id="plan">
-      <label>
-       Venue
-       <select id="place" required="">
-       </select>
-      </label>
-      <label>
-       Customer name
-       <input id="customer" required=""/>
-      </label>
-      <label>
-       Event type
-       <select id="event" required="">
-        <option value="">
-         Select event
-        </option>
-        <option>
-         Wedding
-        </option>
-        <option>
-         Conference
-        </option>
-        <option>
-         Seminar
-        </option>
-        <option>
-         Party
-        </option>
-        <option>
-         Meeting
-        </option>
-        <option>
-         Exhibition
-        </option>
-       </select>
-      </label>
-      <label>
-       Start date
-       <input id="date" max="9999-12-31" required="" type="date"/>
-      </label>
-      <div class="split">
-       <label>
-        Guests
-        <input id="guests" min="1" required="" type="number"/>
-       </label>
-       <label>
-        Rental days
-        <input id="days" min="1" required="" type="number" value="1"/>
-       </label>
-      </div>
-      <p class="price" id="quote">
-      </p>
-      <button>
-       Confirm booking
-      </button>
-      <p id="result" role="status">
-      </p>
-      <p id="warning" role="alert">
-      </p>
-     </form>
-    </section>
-    <section class="box" id="history">
-     <h2>
-      Booking history
-     </h2>
-     <div id="saved">
-     </div>
-    </section>
-   </div>
-  </main>
- </body>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183d32">
+    <title>VenueBook | Find Your Perfect Venue</title>
+    <link rel="icon" href="assets/favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="data.js"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <header>
+        <div class="wrap">
+            <strong class="brand">
+                <img src="assets/favicon.svg" alt="" width="34" height="34">
+                VenueBook
+            </strong>
+
+            <nav aria-label="Main navigation">
+                <a href="#browse">Explore Venues</a>
+                <a href="#planner">Reserve</a>
+                <a href="#history">My Bookings</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Hero -->
+        <section class="hero">
+            <img src="assets/images/1.svg" alt="Ivory Court venue">
+
+            <div>
+                <span class="tag">DISCOVER YOUR PERFECT SPACE</span>
+                <h1>Make every occasion memorable.</h1>
+                <p>
+                    Discover beautiful venues across India.
+                    Find the perfect space for your next celebration,
+                    meeting or special event.
+                </p>
+                <a class="hero-link" href="#browse">Explore Venues →</a>
+            </div>
+        </section>
+
+        <!-- Venue Finder -->
+        <section id="browse">
+            <div class="section-heading">
+                <span class="tag">EXPLORE OUR COLLECTION</span>
+                <h2>Find your perfect venue</h2>
+                <p>
+                    Search, compare and discover spaces that match
+                    your event requirements.
+                </p>
+            </div>
+
+            <!-- Search and filters -->
+            <div class="finder">
+
+                <div class="search-box">
+                    <label for="venueSearch">Search venues</label>
+                    <div class="search-input">
+                        <span aria-hidden="true">⌕</span>
+                        <input
+                            type="search"
+                            id="venueSearch"
+                            placeholder="Search by venue name or description..."
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+
+                <div class="filter-controls">
+
+                    <label>
+                        City
+                        <select id="cityFilter">
+                            <option value="All">All cities</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Guest capacity
+                        <input
+                            type="number"
+                            id="capacityFilter"
+                            min="1"
+                            placeholder="Enter guests"
+                        >
+                    </label>
+
+                    <label>
+                        Sort by price
+                        <select id="sortFilter">
+                            <option value="default">Default order</option>
+                            <option value="low">Price: Low to High</option>
+                            <option value="high">Price: High to Low</option>
+                        </select>
+                    </label>
+                </div>
+
+                <div class="finder-footer">
+                    <p id="resultCount" aria-live="polite">
+                        Showing all venues
+                    </p>
+
+                    <button type="button" class="clear-btn" id="clearFilters">
+                        Clear filters ↺
+                    </button>
+                </div>
+            </div>
+
+            <!-- Category filters -->
+            <div class="category-section">
+                <h3>Browse by category</h3>
+                <div class="row" id="filters"></div>
+            </div>
+
+            <!-- Venue cards -->
+            <div class="grid" id="cards"></div>
+        </section>
+
+        <!-- Venue details dialog -->
+        <dialog id="details">
+            <button type="button" class="soft" id="close">
+                Close ✕
+            </button>
+            <div id="content"></div>
+        </dialog>
+
+        <!-- Booking and history -->
+        <div class="split">
+
+            <section class="box" id="planner">
+                <span class="tag">PLAN YOUR EVENT</span>
+                <h2>Reserve a venue</h2>
+
+                <p>
+                    Choose your venue and event details to receive
+                    an estimated rental quote.
+                </p>
+
+                <form id="plan">
+
+                    <label>
+                        Venue
+                        <select id="place" required></select>
+                    </label>
+
+                    <label>
+                        Customer name
+                        <input
+                            id="customer"
+                            type="text"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </label>
+
+                    <label>
+                        Event type
+                        <select id="event" required>
+                            <option value="">Select event</option>
+                            <option>Wedding</option>
+                            <option>Conference</option>
+                            <option>Seminar</option>
+                            <option>Party</option>
+                            <option>Meeting</option>
+                            <option>Exhibition</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Start date
+                        <input
+                            id="date"
+                            type="date"
+                            max="9999-12-31"
+                            required
+                        >
+                    </label>
+
+                    <div class="split">
+                        <label>
+                            Number of guests
+                            <input
+                                id="guests"
+                                type="number"
+                                min="1"
+                                placeholder="Guests"
+                                required
+                            >
+                        </label>
+
+                        <label>
+                            Rental days
+                            <input
+                                id="days"
+                                type="number"
+                                min="1"
+                                value="1"
+                                required
+                            >
+                        </label>
+                    </div>
+
+                    <div class="quote-box">
+                        <p class="price" id="quote"></p>
+                    </div>
+
+                    <button type="submit" class="booking-btn">
+                        Confirm booking →
+                    </button>
+
+                    <p id="result" role="status"></p>
+                    <p id="warning" role="alert"></p>
+                </form>
+            </section>
+
+            <section class="box" id="history">
+                <span class="tag">YOUR RESERVATIONS</span>
+                <h2>Booking history</h2>
+                <p>
+                    Your confirmed reservations will appear here.
+                </p>
+                <div id="saved"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <strong>VenueBook</strong>
+            <p>Find your space. Create your moments.</p>
+            <small>Offline venue booking experience · 2026</small>
+        </div>
+    </footer>
+
+</body>
 </html>
