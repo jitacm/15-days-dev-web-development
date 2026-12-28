@@ -56,6 +56,15 @@ Choose a focused improvement and test it on desktop and mobile. See the [contrib
 | Accessibility improvements | Add a skip link and an accessible validation summary. |
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and test checklist.
+## Quick Testing Checklist
+
+Before submitting a pull request for FolioCraft, verify these basics:
+
+- **Homepage & example preview:** Open `index.html` and click **View example** to confirm sample content loads without modifying any saved portfolio.
+- **Required field validation:** Open `builder.html` and try submitting with blank or whitespace-only fields to verify validation prevents saving.
+- **Save & preview flow:** Enter valid details for all four fields, click **Save & preview**, and confirm the preview page displays the saved portfolio after reloading.
+- **Edit details flow:** Click **Edit details** from `preview.html` and confirm the form loads your existing values so updates replace the previous saved version.
+- **Responsive & console check:** Repeat the flow on mobile and desktop widths and confirm the browser console shows no errors.
 
 ## MIT License
 
