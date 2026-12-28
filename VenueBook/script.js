@@ -102,7 +102,12 @@ function display(records) {
     for (const record of records) {
         const item = venues.find(entry => entry.id === record.id)
         const row = element('article')
-        row.append(element('strong', item.name + ' · ' + money(record.total)), element('p', recordText(record)))
+        const cancel = element('button', 'Cancel booking')
+        cancel.type = 'button'
+        cancel.className = 'soft'
+        cancel.setAttribute('aria-label', 'Cancel booking · ' + item.name + ' · ' + record.date)
+        cancel.onclick = () => cancelBooking(record, item)
+        row.append(element('strong', item.name + ' · ' + money(record.total)), element('p', recordText(record)), cancel)
         saved.append(row)
     }
 }
@@ -117,6 +122,26 @@ function save(record, records) {
     } catch {
         byId('warning').textContent = 'Could not save. Check storage access and free space.'
         return false
+    }
+}
+// Re-read so bookings saved in other tabs are not overwritten.
+function cancelBooking(record, item) {
+    if (!confirm('Cancel the booking for ' + item.name + ' starting ' + record.date + '?')) return
+    const records = readRecords()
+    if (!records) return
+    const index = records.findIndex(r => r.id === record.id && r.date === record.date && r.days === record.days && r.customer === record.customer)
+    if (index === -1) {
+        display(records)
+        return
+    }
+    records.splice(index, 1)
+    try {
+        localStorage.setItem(key, JSON.stringify(records))
+        display(records)
+        result.textContent = 'Booking cancelled · ' + item.name + ' · ' + record.date
+        byId('warning').textContent = ''
+    } catch {
+        byId('warning').textContent = 'Could not cancel. Check storage access and free space.'
     }
 }
 plan.oninput = updateEstimate
