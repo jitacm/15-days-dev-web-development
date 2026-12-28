@@ -163,3 +163,20 @@ input, textarea {
   .stack { transform: none; }
   .stack::before { transform: rotate(-5deg); }
 }
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .button {
+    transition: none;
+  }
+
+  .button:hover {
+    transform: none;
+  }
+}
