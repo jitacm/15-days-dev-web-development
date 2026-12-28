@@ -1,18 +1,18 @@
 // Fictional campus programme. Each unique id also identifies the details URL.
 const events = [
   {
-    id: 'soundwave', title: 'Soundwave', category: 'Music',
+    id: 'soundwave live', title: 'Soundwave live', category: 'Music',
     date: '12 Feb', time: '6:00 PM – 8:00 PM', venue: 'Amphitheatre',
     description: 'Take the outdoor stage for a five-minute acoustic set. Bring your own instrument or join the house band for the closing jam.'
   },
   {
     id: 'pixel-play', title: 'Pixel Play', category: 'Design',
-    date: '13 Feb', time: '10:00 AM – 12:00 PM', venue: 'Studio 4',
+    date: '13 Feb', time: '10:00 AM – 12:00 PM', venue: 'Creative Studio 4',
     description: 'Draw a campus landmark on a tiny pixel grid. Learn to work with a limited palette and see your design join a collective digital mural.'
   },
   {
     id: 'code-sprint', title: 'Code Sprint', category: 'Technology',
-    date: '13 Feb', time: '2:00 PM – 4:00 PM', venue: 'Computing Lab',
+    date: '13 Feb', time: '1:00 PM – 3:00 PM', venue: 'Computing Lab',
     description: 'Pair up to solve three programming puzzles of increasing difficulty. Bring a laptop with your favourite editor and explain your approach after the final round.'
   },
   {
