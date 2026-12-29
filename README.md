@@ -16,7 +16,7 @@ Each project has its own folder and README with the problem statement, current f
 | Project2 | 26 Dec 2026 |  EventSphere|
 | Project3 | 27 Dec 2026 | RecipeBook |
 | Project4 | 28 Dec 2026 | VenueBook |
-| Project5 | 29 Dec 2026 | To be announced |
+| Project5 | 29 Dec 2026 | RouteWise |
 | Project6 | 30 Dec 2026 | To be announced |
 | Project7 | 31 Dec 2026 | To be announced |
 | Project8 | 01 Jan 2027 | To be announced |

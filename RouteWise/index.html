@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RouteWise | Campus shuttle</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/routes.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="brand"><span aria-hidden="true">↗</span> RouteWise</a>
+    <span>Northstar College</span>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <small>Campus shuttle · Weekdays</small>
+        <h1>Find your ride.</h1>
+        <p>Choose a route and a pickup stop to see when you’ll reach campus.</p>
+      </div>
+      <img src="bus.svg" alt="">
+    </section>
+    <noscript>Enable JavaScript to view the timetable.</noscript>
+    <div class="layout">
+      <section>
+        <h2>Bus routes</h2>
+        <div id="routes"></div>
+      </section>
+      <section class="schedule" aria-label="Selected route">
+        <div class="heading"><span class="badge" id="code"></span><h2 id="title"></h2></div>
+        <label for="pickup">Your pickup stop</label>
+        <select id="pickup"></select>
+        <dl aria-live="polite">
+          <div><dt>Pickup</dt><dd id="start"></dd></div>
+          <div><dt>Arrival</dt><dd id="end"></dd></div>
+          <div><dt>Ride time</dt><dd id="duration"></dd></div>
+        </dl>
+        <h3>Full timetable <span>AM · IST</span></h3>
+        <ol id="stops"></ol>
+      </section>
+    </div>
+  </main>
+  <footer>RouteWise · JIT ACM 15 Days Dev Challenge 2026<br>All locations and times are fictional. This demo shows scheduled times only.</footer>
+</body>
+</html>

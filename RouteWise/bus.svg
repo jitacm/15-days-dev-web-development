@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 190">
+ <circle cx="300" cy="89" r="81" fill="#ffcb56"/>
+ <path fill="#78c9bb" d="M0 168v-44h35V67h33v39h43v-71h34v44h20v88h186V88h36v32h28v48z"/>
+ <g stroke="#132e43" stroke-width="5" stroke-linejoin="round">
+  <path fill="#ffb83d" d="M53 146V75q0-18 18-18h245q17 0 24 14l24 46v29q0 7-8 7H61q-8 0-8-7Z"/>
+  <path fill="#173f53" d="M66 72h207v42H66zm222 0h39l21 42h-60z"/>
+  <path stroke="#ffb83d" d="M117 69v48m52-48v48m52-48v48"/>
+  <path stroke="#8ed9ce" d="M76 101l16-17m91 17 16-17m97 17 16-17"/>
+  <path d="M53 132h311M19 170h392"/>
+  <g id="wheel"><circle cx="111" cy="149" r="21" fill="#132e43"/><circle cx="111" cy="149" r="11" fill="#f7fbf8"/></g>
+  <use href="#wheel" x="191"/>
+ </g>
+ <path fill="#fff" d="M63 18q0 15 15 15-15 0-15 15 0-15-15-15 15 0 15-15m315 19q0 13 13 13-13 0-13 13 0-13-13-13 13 0 13-13"/>
+</svg>
