@@ -9,37 +9,77 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <header class="wrap">
-    <a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FolioCraft</a>
-    <nav>
-      <a href="index.html">Home</a>
-      <a href="builder.html">Builder</a>
-      <a href="preview.html" aria-current="page">Preview</a>
-    </nav>
+  <header class="portfolio-nav">
+    <div class="portfolio-nav-inner">
+      <a class="portfolio-brand" href="index.html" aria-label="FolioCraft home">
+        <span id="brand-mark">FC</span>
+        <strong>FolioCraft</strong>
+      </a>
+      <nav class="portfolio-links" aria-label="Portfolio navigation">
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+      </nav>
+      <a class="portfolio-edit" href="builder.html" id="edit">Edit Details</a>
+    </div>
   </header>
 
-  <main class="workspace">
-    <div class="toolbar">
-      <h1 id="title">Example portfolio</h1>
-      <a class="button" href="builder.html" id="edit">Build my portfolio</a>
-    </div>
-    <p id="message" role="status"></p>
-    <article class="portfolio">
-      <div class="cover"></div>
-      <div class="details">
-        <h2 id="name">Mira Kapoor</h2>
-        <p id="profession">Product Designer</p>
-        <h3>About me</h3>
-        <p id="intro">I design simple, thoughtful digital experiences that make everyday tasks easier.</p>
-        <h3>Education</h3>
-        <p id="education">B.Des. in Interaction Design · 2026</p>
+  <main class="preview-page">
+    <section class="preview-hero" aria-labelledby="name">
+      <div class="preview-hero-content">
+        <p id="preview-kicker" class="preview-kicker"><span aria-hidden="true"></span> Saved Portfolio</p>
+        <h1 id="name">Mira Kapoor</h1>
+        <p id="profession" class="preview-profession">Product Designer</p>
+        <p id="intro-hero" class="preview-hero-intro">I design simple, thoughtful digital experiences that make everyday tasks easier.</p>
+        <p id="message" class="preview-message" role="status"></p>
+        <div class="availability"><i aria-hidden="true"></i> Open to opportunities</div>
+        <div class="preview-actions">
+          <a class="preview-primary" href="#about">Explore Portfolio <span aria-hidden="true">↓</span></a>
+          <a class="preview-secondary" href="index.html">Back to Home</a>
+        </div>
       </div>
-    </article>
+      <div class="preview-profile-mark" aria-label="Portfolio identity">
+        <span id="profile-initials">MK</span>
+      </div>
+    </section>
+
+    <section class="preview-content">
+      <article class="about-card" id="about">
+        <div class="section-marker"><span aria-hidden="true"></span> Introduction</div>
+        <div class="about-layout">
+          <h2>About Me</h2>
+          <p id="intro">I design simple, thoughtful digital experiences that make everyday tasks easier.</p>
+        </div>
+      </article>
+
+      <article class="education-card" id="education">
+        <div class="section-marker"><span aria-hidden="true"></span> Background</div>
+        <h2>Education</h2>
+        <div class="education-timeline">
+          <i aria-hidden="true"></i>
+          <p id="education">B.Des. in Interaction Design · 2026</p>
+        </div>
+      </article>
+    </section>
   </main>
 
-  <footer class="wrap">
-    <span>© 2026 FolioCraft</span>
-    <span>JIT ACM · 15 Days Dev Challenge 2026</span>
+  <footer class="portfolio-footer">
+    <div class="portfolio-footer-inner">
+      <div>
+        <a class="portfolio-brand footer-brand" href="index.html">
+          <span id="footer-mark">FC</span>
+          <strong>FolioCraft</strong>
+        </a>
+        <p>Thoughtfully created for a memorable first impression.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="builder.html" id="footer-edit">Edit Details</a>
+      </nav>
+      <p class="copyright">© 2026 FolioCraft · JIT ACM</p>
+    </div>
   </footer>
 </body>
 </html>

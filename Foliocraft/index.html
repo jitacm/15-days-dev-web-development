@@ -9,43 +9,95 @@
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <header class="wrap">
+  <header class="site-header">
+    <div class="wrap header-inner">
     <a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FolioCraft</a>
-    <nav>
+    <nav aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
-      <a href="builder.html">Builder</a>
-      <a href="preview.html">Preview</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="builder.html">Build My Portfolio</a>
     </nav>
+    </div>
   </header>
 
-  <main class="wrap hero">
-    <section>
-      <p class="eyebrow">Portfolio builder</p>
-      <h1>Your portfolio,<br><em>made simple.</em></h1>
-      <p class="lead">Introduce yourself, share your education and turn your story into a personal portfolio. No coding required.</p>
-      <div class="actions">
-        <a class="button" href="builder.html">Build my portfolio <span aria-hidden="true">→</span></a>
-        <a class="link" href="preview.html?example">View example</a>
+  <main>
+    <section class="wrap hero">
+      <div>
+        <p class="eyebrow">Interactive portfolio builder</p>
+        <h1>Your Story Deserves a <em>Beautiful Portfolio.</em></h1>
+        <p class="lead">Turn your ideas, education and achievements into a professional portfolio. No coding required. Just create, customize and share.</p>
+        <div class="actions">
+          <a class="button" href="builder.html">Build My Portfolio <span aria-hidden="true">→</span></a>
+          <a class="link" href="preview.html?example=1">View Example</a>
+        </div>
+      </div>
+      <div class="stack" aria-label="Example portfolio">
+        <article class="portfolio">
+          <div class="cover"></div>
+          <div class="details">
+            <h2>Mira Kapoor</h2>
+            <p class="profession">Product Designer</p>
+            <h3>About me</h3>
+            <p>I design simple, thoughtful digital experiences that make everyday tasks easier.</p>
+            <h3>Education</h3>
+            <p>B.Des. in Interaction Design · 2026</p>
+          </div>
+        </article>
       </div>
     </section>
-    <div class="stack">
-    <article class="portfolio">
-      <div class="cover"></div>
-      <div class="details">
-        <h2 id="name">Mira Kapoor</h2>
-        <p id="profession">Product Designer</p>
-        <h3>About me</h3>
-        <p id="intro">I design simple, thoughtful digital experiences that make everyday tasks easier.</p>
-        <h3>Education</h3>
-        <p id="education">B.Des. in Interaction Design · 2026</p>
+
+    <section class="section wrap" id="features">
+      <p class="eyebrow">Features</p>
+      <h2>Everything you need to begin.</h2>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span>01</span>
+          <h3>Easy Portfolio Creation</h3>
+          <p>Enter your name, profession, introduction and education in one simple form.</p>
+        </article>
+        <article class="feature-card">
+          <span>02</span>
+          <h3>Real-Time Live Preview</h3>
+          <p>See every edit instantly in a polished, professional portfolio card.</p>
+        </article>
+        <article class="feature-card">
+          <span>03</span>
+          <h3>Responsive Portfolio Design</h3>
+          <p>Your portfolio adapts beautifully to phones, tablets and desktop screens.</p>
+        </article>
+        <article class="feature-card">
+          <span>04</span>
+          <h3>Save and Edit Anytime</h3>
+          <p>Your information stays in this browser and can be updated whenever you need.</p>
+        </article>
       </div>
-    </article>
-    </div>
+    </section>
+
+    <section class="section wrap" id="about">
+      <p class="eyebrow">How it works</p>
+      <h2>Three steps to a portfolio.</h2>
+      <ol class="steps">
+        <li><strong>Enter Your Details.</strong><span>Fill in your personal and education information.</span></li>
+        <li><strong>Preview Your Portfolio Live.</strong><span>Watch your changes appear instantly.</span></li>
+        <li><strong>Save and Share Your Portfolio.</strong><span>Save safely, edit anytime and share your preview.</span></li>
+      </ol>
+    </section>
   </main>
 
-  <footer class="wrap">
-    <span>© 2026 FolioCraft</span>
-    <span>JIT ACM · 15 Days Dev Challenge 2026</span>
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img src="assets/mark.svg" alt="">FolioCraft</a>
+        <p>Build a beautiful first impression, without writing code.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </nav>
+      <p>© 2026 FolioCraft · JIT ACM 15 Days Dev Challenge</p>
+    </div>
   </footer>
 </body>
 </html>
