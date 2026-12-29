@@ -26,6 +26,13 @@
     <div class="layout">
       <section>
         <h2>Bus routes</h2>
+        <label for="route-search">Search routes or stops</label>
+        <div class="search-tools">
+          <input id="route-search" type="search" placeholder="Route name, code or stop..." autocomplete="off">
+          <button id="clear-search" class="clear-search" type="button" hidden>Clear</button>
+        </div>
+        <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+        <p id="no-results" class="no-results" hidden>No matching routes. Try another route name or stop.</p>
         <div id="routes"></div>
       </section>
       <section class="schedule" aria-label="Selected route">
