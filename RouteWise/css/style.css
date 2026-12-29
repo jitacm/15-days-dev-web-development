@@ -99,3 +99,31 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   dt { font-size: 12px; }
   dd { font-size: 17px; }
 }
+/* Print timetable button */
+.print-button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  margin: 12px 0;
+}
+
+.print-button:hover {
+  background: #1d4ed8;
+}
+
+@media print {
+  .print-button,
+  nav,
+  header {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
