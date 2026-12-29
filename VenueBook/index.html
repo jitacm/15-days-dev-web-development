@@ -55,6 +55,27 @@
     <h2>
      Find a venue
     </h2>
+    <div class="search-box">
+    <label for="venue-search">Search venue by name</label>
+    <div class="search-controls">
+        <input
+            type="search"
+            id="venue-search"
+            placeholder="Search venues..."
+            autocomplete="off"
+        >
+        <button type="button" id="clear-search" class="soft">
+            Clear
+        </button>
+    </div>
+    <p id="search-status" role="status" aria-live="polite"></p>
+    <div class="location-filter">
+        <label for="location-filter">Filter by location</label>
+        <select id="location-filter">
+            <option value="All">All Locations</option>
+        </select>
+    </div>
+    </div>
     <div class="row" id="filters">
     </div>
     <div class="grid" id="cards">
