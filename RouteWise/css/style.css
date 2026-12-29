@@ -99,3 +99,23 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   dt { font-size: 12px; }
   dd { font-size: 17px; }
 }
+.journey-options {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.journey-options button {
+  display: block;
+  flex: 1;
+  padding: 10px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.journey-options button.active {
+  background: var(--mint);
+  border-color: var(--green);
+  color: var(--green);
+  font-weight: bold;
+}
