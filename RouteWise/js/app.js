@@ -5,10 +5,11 @@ let currentRoute = routes[0];
 
 // This timetable contains morning services only.
 function clock(minutes) {
-  const hour = Math.floor(minutes / 60);
-  return hour + ':' + String(minutes % 60).padStart(2, '0');
-}
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
 
+  return `${hours}:${String(mins).padStart(2, '0')}`;
+}
 function updateTrip() {
   const { departure, stops } = currentRoute;
   const index = pickup.selectedIndex;
