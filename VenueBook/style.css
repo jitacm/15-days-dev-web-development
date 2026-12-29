@@ -418,3 +418,75 @@ button {
 .split .split {
     gap: 0 16px
 }
+
+/* Venue name search */
+.search-box {
+    max-width: 560px;
+    margin: 0 auto 18px;
+}
+
+.search-controls {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.search-controls input {
+    flex: 1;
+    min-width: 0;
+    margin-top: 0;
+}
+
+.search-controls button {
+    flex: 0 0 auto;
+}
+
+#search-status {
+    min-height: 1.5em;
+    margin: 8px 0 0;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+    .search-controls {
+        flex-direction: column;
+    }
+
+    .search-controls button {
+        width: 100%;
+    }
+}
+
+
+/* Price range filter */
+.price-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px 10px;
+    align-items: end;
+    margin-top: 14px;
+}
+
+.price-filter label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.price-filter input {
+    min-width: 0;
+    margin-top: 0;
+}
+
+.price-filter button {
+    min-height: 42px;
+}
+
+@media (max-width: 480px) {
+    .price-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .price-filter button {
+        width: 100%;
+    }
+}

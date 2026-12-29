@@ -16,15 +16,26 @@ Organizers need to compare capacity, facilities and rental cost before selecting
 
 Make daily rates easy to compare and prevent conflicting local reservations.
 
+
 ## Existing features
 
 - Featured venue, category grid and facility lists
+- Venue search by name with case-insensitive partial matching
+- Location dropdown populated from available venue cities
+- Location filtering works together with category filters and venue-name search
+- All Locations resets the city filter
+- Search works together with category filters and includes a clear option
+- Minimum and maximum daily rental price filters using existing daily rates
+- Clear Price Filter resets both price inputs while preserving other active filters
+- Price filtering works together with venue-name search, location and category filters
+- Helpful messages for invalid price ranges and no matching venues
 - Date, event type, guest and rental inputs with a live quote
 - Local confirmations, conflict detection and booking history
 
+
 ## Technology stack
 
-HTML5 provides the structure for the reservation summary. CSS Grid, Flexbox and media queries adapt the layout to small screens. Vanilla JavaScript handles rental dates and capacity checks. LocalStorage keeps saved records in this browser.
+HTML5 provides the structure for the reservation summary. CSS Grid, Flexbox and media queries adapt the layout to small screens. Vanilla JavaScript handles venue filtering, rental dates, capacity checks and booking validation. LocalStorage keeps saved records in this browser.
 
 ## Concepts covered
 
@@ -48,8 +59,8 @@ VenueBook/
 ## File descriptions
 
 - `index.html` defines the controls and the reservation summary.
-- `style.css` sets typography, spacing, colors and responsive breakpoints.
-- `script.js` handles rental dates and capacity checks.
+- `style.css` sets typography, spacing, colors, responsive breakpoints and search, location and price filter layouts.
+- `script.js` handles venue search, category, location and price filtering, rental dates and booking validation.
 - `data.js` supplies local listing objects before the main script runs.
 - `assets/` contains the tab icon and local listing illustrations.
 - `README.md` explains usage and testing. `CONTRIBUTING.md` covers proposed work and review.
@@ -165,15 +176,12 @@ This simulation makes no real reservations or payments. Storage is local to a br
 
 ## Future enhancements
 
-Locate fictional halls by partial name. Browse venues in a selected city. Find rentals within a daily rate range. These are proposed extensions.
+Add capacity-based filtering, advanced sorting and improved venue comparison tools.
 
 ## Contribution opportunities
 
 Multiple features, fixes, design improvements, performance changes and documentation updates are welcome. You can also propose ideas beyond this list.
 
-- **Venue search functionality** — Locate fictional halls by partial name.
-- **Location-based filtering** — Browse venues in a selected city.
-- **Price range filtering** — Find rentals within a daily rate range.
 - **Capacity-based filtering** — Hide venues too small for a specified party.
 - **Advanced sorting** — Rank venues by cost and capacity together.
 - **Interactive availability calendar** — Distinguish reserved dates from open periods for a hall.
@@ -211,11 +219,44 @@ Multiple features, fixes, design improvements, performance changes and documenta
 
 ## Testing guidelines
 
+### Venue search tests
+
+- Search `ivory` and verify that Ivory Court appears.
+- Search `COURT` to verify case-insensitive matching.
+- Search `ivor` to verify partial name matching.
+- Search `xyz123` and verify the helpful no-results message.
+- Clear the search and verify that all venues in the selected category return.
+- Search for a venue while a category filter is active and verify that both filters work together.
+
+### Price range filter tests
+
+- Leave both price inputs empty and verify that all 12 venues appear.
+- Set minimum to 18000 and maximum to 42000. Verify that Slate Forum, Olive Terrace and Marigold Green appear.
+- Set minimum to 32000 and leave maximum empty. Verify that only venues priced at ₹32,000 or above appear.
+- Leave minimum empty and set maximum to 15500. Verify that Juniper Room, Amber Studio, Cedar Steps and Cove Theatre appear.
+- Set minimum to 42000 and maximum to 18000. Verify the invalid-range message and no venue cards.
+- Select Clear Price Filter. Verify that both price inputs become empty and other active filters remain unchanged.
+- Combine price filtering with venue-name search, location and category filters. Verify that all filters work together.
+- Apply a combination with no matching venues and verify the helpful no-results message.
+
+### Location filter tests
+
+- Select Nagpur and verify that Slate Forum and Marigold Green appear.
+- Select Pune and verify that Olive Terrace and Amber Studio appear.
+- Select All Locations and verify that all 12 venues return.
+- Combine Nagpur with Conference halls and verify that only Slate Forum appears.
+- Combine Nagpur with the search term `marigold` and verify that Marigold Green appears.
+- Search `olive` while Nagpur is selected and verify the helpful no-results message.
+- Clear the search while Nagpur is selected and verify that both Nagpur venues return.
+- Change the location while a category filter is active and verify that both filters work together.
+
+### Booking regression tests
+
 - Try 351 guests at Ivory Court and expect rejection.
 - Book three days for 100 guests at Ivory Court and verify ₹2,55,000 after reload.
 - Try starting another rental on the third day. Expect a conflict. Starting on the fourth day should work.
 
-Repeat the workflow offline and at mobile, tablet and desktop widths. Check keyboard focus, readable text, local assets and the browser console.
+Repeat the workflow offline and at mobile, tablet and desktop widths (320px, 768px and 1366px). Check keyboard focus, readable text, local assets and the browser console.
 
 ## Troubleshooting
 
