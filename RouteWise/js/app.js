@@ -1,6 +1,20 @@
 const routeList = document.querySelector('#routes');
 const pickup = document.querySelector('#pickup');
 const stopList = document.querySelector('#stops');
+
+// Complete Journey Timeline elements
+const timelineRoute = document.querySelector('#timeline-route');
+const timelinePickup = document.querySelector('#timeline-pickup');
+const timelineArrival = document.querySelector('#timeline-arrival');
+const timelineDuration = document.querySelector('#timeline-duration');
+const journeyTimelineList = document.querySelector('#journey-timeline-list');
+
+const compareStop = document.querySelector('#compare-stop');
+const comparisonResults = document.querySelector('#comparison-results');
+const smartStop = document.querySelector('#smart-stop');
+const desiredArrival = document.querySelector('#desired-arrival');
+const routeFinderForm = document.querySelector('#route-finder-form');
+const routeFinderResults = document.querySelector('#route-finder-results');
 let currentRoute = routes[0];
 
 // This timetable contains morning services only.
@@ -23,6 +37,82 @@ function updateTrip() {
     row.classList.toggle('selected', position === index);
     row.classList.toggle('earlier', position < index);
   }
+  renderJourneyTimeline(index);
+}
+
+// Render the complete journey timeline.
+function renderJourneyTimeline(index) {
+  const { departure, stops } = currentRoute;
+  const lastIndex = stops.length - 1;
+  const lastOffset = stops[lastIndex][1];
+
+  // Update journey summary.
+  timelineRoute.textContent =
+    currentRoute.code + ' · ' + currentRoute.name;
+
+  timelinePickup.textContent = stops[index][0];
+
+  timelineArrival.textContent =
+    clock(departure + lastOffset) + ' AM';
+
+  timelineDuration.textContent =
+    (lastOffset - stops[index][1]) + ' min';
+
+  // Clear the previous timeline.
+  journeyTimelineList.replaceChildren();
+
+  // Display every stop in journey order.
+  stops.forEach(([name, offset], position) => {
+    const item = document.createElement('li');
+    item.className = 'journey-stop';
+
+    let status = '';
+
+    if (position < index) {
+      item.classList.add('journey-stop--previous');
+      status = 'Previous stop';
+    } else if (position === index) {
+      item.classList.add('journey-stop--pickup');
+      status = 'Your pickup';
+    } else if (position === lastIndex) {
+      item.classList.add('journey-stop--destination');
+      status = 'Campus destination';
+    } else {
+      item.classList.add('journey-stop--upcoming');
+      status = 'Upcoming stop';
+    }
+
+    const content = document.createElement('div');
+    content.className = 'journey-stop-content';
+
+    const stopName = document.createElement('strong');
+    stopName.className = 'journey-stop-name';
+    stopName.textContent = name;
+
+    const stopTime = document.createElement('span');
+    stopTime.className = 'journey-stop-time';
+    stopTime.textContent = clock(departure + offset) + ' AM';
+
+    const stopStatus = document.createElement('span');
+    stopStatus.className = 'journey-stop-status';
+    stopStatus.textContent = status;
+
+    content.append(stopName, stopTime);
+    item.append(content, stopStatus);
+
+    // Show travel time from the previous stop.
+    if (position > 0) {
+      const segmentDuration = offset - stops[position - 1][1];
+
+      const gap = document.createElement('span');
+      gap.className = 'journey-stop-gap';
+      gap.textContent = '+' + segmentDuration + ' min from previous stop';
+
+      item.append(gap);
+    }
+
+    journeyTimelineList.append(item);
+  });
 }
 
 function selectRoute(route) {
@@ -50,6 +140,196 @@ function selectRoute(route) {
   updateTrip();
 }
 
+// Find pickup stops that are served by at least two routes.
+function getCommonStops() {
+  const stopRoutes = new Map();
+
+  for (const route of routes) {
+    const pickupStops = new Set(
+      route.stops.slice(0, -1).map(([name]) => name)
+    );
+
+    for (const name of pickupStops) {
+      if (!stopRoutes.has(name)) {
+        stopRoutes.set(name, []);
+      }
+
+      stopRoutes.get(name).push(route);
+    }
+  }
+
+  return [...stopRoutes.entries()]
+    .filter(([, matchingRoutes]) => matchingRoutes.length >= 2)
+    .map(([name]) => name)
+    .sort();
+}
+
+// Add common stops to the comparison dropdown.
+function buildComparisonOptions() {
+  const commonStops = getCommonStops();
+
+  for (const name of commonStops) {
+    compareStop.add(new Option(name, name));
+  }
+
+  if (commonStops.length === 0) {
+    comparisonResults.textContent = 'No common pickup stops available.';
+    compareStop.disabled = true;
+    return;
+  }
+
+  compareStop.selectedIndex = 0;
+  renderComparison();
+}
+
+// Display buses serving the selected common stop.
+function renderComparison() {
+  const stopName = compareStop.value;
+  comparisonResults.replaceChildren();
+
+  for (const route of routes) {
+    const pickupStop = route.stops.find(
+      ([name], index) =>
+        index < route.stops.length - 1 && name === stopName
+    );
+
+    if (!pickupStop) {
+      continue;
+    }
+
+    const pickupOffset = pickupStop[1];
+    const lastOffset = route.stops[route.stops.length - 1][1];
+
+    const card = document.createElement('article');
+    card.className = 'comparison-card';
+
+    const heading = document.createElement('h3');
+    heading.textContent = route.code + ' · ' + route.name;
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Pickup: ' + clock(route.departure + pickupOffset) + ' AM' +
+      ' · Arrival: ' + clock(route.departure + lastOffset) + ' AM' +
+      ' · Ride: ' + (lastOffset - pickupOffset) + ' min';
+
+    card.append(heading, details);
+    comparisonResults.append(card);
+  }
+}
+
+
+// Load all available pickup stops into the Smart Route Finder.
+function buildSmartStopOptions() {
+  const stopNames = new Set();
+
+  for (const route of routes) {
+    for (const [name] of route.stops.slice(0, -1)) {
+      stopNames.add(name);
+    }
+  }
+
+  for (const name of [...stopNames].sort()) {
+    smartStop.add(new Option(name, name));
+  }
+}
+
+// Find routes that can reach campus by the preferred arrival time.
+function getSuitableRoutes(stopName, targetTime) {
+  const matches = [];
+
+  for (const route of routes) {
+    const pickupStop = route.stops.find(
+      ([name], index) =>
+        index < route.stops.length - 1 && name === stopName
+    );
+
+    if (!pickupStop) {
+      continue;
+    }
+
+    const pickupTime = route.departure + pickupStop[1];
+    const arrivalTime =
+      route.departure + route.stops[route.stops.length - 1][1];
+    const duration = arrivalTime - pickupTime;
+
+    if (arrivalTime <= targetTime) {
+      matches.push({
+        route,
+        pickupTime,
+        arrivalTime,
+        duration
+      });
+    }
+  }
+
+  // Prefer the arrival closest to the requested time.
+  return matches.sort(
+    (a, b) =>
+      b.arrivalTime - a.arrivalTime ||
+      a.duration - b.duration
+  );
+}
+
+// Display the recommended bus options.
+function renderRouteFinderResults(matches, stopName, targetTime) {
+  routeFinderResults.replaceChildren();
+
+  if (matches.length === 0) {
+    const message = document.createElement('p');
+    message.textContent =
+      'No scheduled bus from ' + stopName +
+      ' can reach campus by ' + clock(targetTime) +
+      ' AM. Please choose a later arrival time.';
+    routeFinderResults.append(message);
+    return;
+  }
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Recommended bus options';
+  routeFinderResults.append(heading);
+
+  matches.forEach((match, index) => {
+    const card = document.createElement('article');
+    card.className = 'comparison-card';
+
+    const title = document.createElement('h3');
+    title.textContent =
+      match.route.code + ' · ' + match.route.name +
+      (index === 0 ? ' · Best match' : '');
+
+    const details = document.createElement('p');
+    details.textContent =
+      'Pickup: ' + clock(match.pickupTime) + ' AM' +
+      ' · Campus arrival: ' + clock(match.arrivalTime) + ' AM' +
+      ' · Journey: ' + match.duration + ' min';
+
+    card.append(title, details);
+    routeFinderResults.append(card);
+  });
+}
+
+// Handle the Smart Route Finder form.
+function findSmartRoute(event) {
+  event.preventDefault();
+
+  const stopName = smartStop.value;
+  const timeValue = desiredArrival.value;
+
+  if (!stopName || !timeValue) {
+    routeFinderResults.textContent =
+      'Please select a pickup stop and arrival time.';
+    return;
+  }
+
+  const [hours, minutes] = timeValue.split(':').map(Number);
+  const targetTime = hours * 60 + minutes;
+
+  const matches = getSuitableRoutes(stopName, targetTime);
+
+  renderRouteFinderResults(matches, stopName, targetTime);
+}
+
+
 function buildRouteList() {
   for (const route of routes) {
     const button = document.createElement('button');
@@ -69,4 +349,137 @@ function buildRouteList() {
 
 buildRouteList();
 pickup.addEventListener('change', updateTrip);
+compareStop.addEventListener('change', renderComparison);
+routeFinderForm.addEventListener('submit', findSmartRoute);
+buildComparisonOptions();
+buildSmartStopOptions();
 selectRoute(currentRoute);
+
+// Journey Insights
+const journeyDurationList = document.querySelector('#journey-duration-list');
+
+function buildJourneyInsights() {
+  const routeDurations = routes.map((route) => {
+    const firstPickup = route.stops[0];
+    const campus = route.stops[route.stops.length - 1];
+
+    return {
+      route,
+      duration: campus[1] - firstPickup[1]
+    };
+  });
+
+  const pickupStops = new Set(
+    routes.flatMap((route) =>
+      route.stops.slice(0, -1).map(([name]) => name)
+    )
+  );
+
+  const shortestRoute = routeDurations.reduce((shortest, current) =>
+    current.duration < shortest.duration ? current : shortest
+  );
+
+  const totalDuration = routeDurations.reduce(
+    (total, item) => total + item.duration,
+    0
+  );
+
+  const averageDuration = totalDuration / routeDurations.length;
+  const maxDuration = Math.max(
+    ...routeDurations.map((item) => item.duration)
+  );
+
+  document.querySelector('#stat-routes').textContent = routes.length;
+  document.querySelector('#stat-stops').textContent = pickupStops.size;
+
+  document.querySelector('#stat-shortest').textContent =
+    shortestRoute.duration + ' min';
+
+  document.querySelector('#stat-shortest-route').textContent =
+    shortestRoute.route.code + ' · ' + shortestRoute.route.name;
+
+  document.querySelector('#stat-average').textContent =
+    averageDuration.toFixed(1) + ' min';
+
+  journeyDurationList.replaceChildren();
+
+  for (const item of routeDurations) {
+    const row = document.createElement('div');
+    row.className = 'duration-item';
+
+    const label = document.createElement('div');
+    label.className = 'duration-route';
+    label.textContent = item.route.code;
+
+    const routeName = document.createElement('span');
+    routeName.textContent = item.route.name;
+    label.append(routeName);
+
+    const track = document.createElement('div');
+    track.className = 'duration-track';
+    track.setAttribute('role', 'img');
+    track.setAttribute(
+      'aria-label',
+      item.route.code + ' ' + item.route.name + ': ' +
+      item.duration + ' minutes'
+    );
+
+    const bar = document.createElement('div');
+    bar.className = 'duration-bar';
+    bar.style.width = (item.duration / maxDuration * 100) + '%';
+    track.append(bar);
+
+    const value = document.createElement('span');
+    value.className = 'duration-value';
+    value.textContent = item.duration + ' min';
+
+    row.append(label, track, value);
+    journeyDurationList.append(row);
+  }
+}
+
+buildJourneyInsights();
+
+// ========================================
+// Dark Mode Toggle
+// ========================================
+
+const themeToggle = document.querySelector('#theme-toggle');
+const themeIcon = themeToggle.querySelector('span');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+
+  document.documentElement.dataset.theme = theme;
+
+  themeIcon.textContent = isDark ? '☀' : '☾';
+
+  themeToggle.setAttribute(
+    'aria-label',
+    isDark ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+
+  themeToggle.setAttribute(
+    'title',
+    isDark ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+}
+
+// Load the saved theme preference
+const savedTheme = localStorage.getItem('routewise-theme');
+
+applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+// Toggle between Light Mode and Dark Mode
+themeToggle.addEventListener('click', () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === 'dark'
+      ? 'light'
+      : 'dark';
+
+  localStorage.setItem('routewise-theme', nextTheme);
+
+  applyTheme(nextTheme);
+});
