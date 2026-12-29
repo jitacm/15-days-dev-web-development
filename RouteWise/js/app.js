@@ -70,3 +70,47 @@ function buildRouteList() {
 buildRouteList();
 pickup.addEventListener('change', updateTrip);
 selectRoute(currentRoute);
+
+// ========================================
+// Dark Mode Toggle
+// ========================================
+
+const themeToggle = document.querySelector('#theme-toggle');
+const themeIcon = themeToggle.querySelector('span');
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+
+  document.documentElement.dataset.theme = theme;
+
+  themeIcon.textContent = isDark ? '☀' : '☾';
+
+  themeToggle.setAttribute(
+    'aria-label',
+    isDark ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+
+  themeToggle.setAttribute(
+    'title',
+    isDark ? 'Switch to light mode' : 'Switch to dark mode'
+  );
+
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+}
+
+// Load the saved theme preference
+const savedTheme = localStorage.getItem('routewise-theme');
+
+applyTheme(savedTheme === 'dark' ? 'dark' : 'light');
+
+// Toggle between Light Mode and Dark Mode
+themeToggle.addEventListener('click', () => {
+  const nextTheme =
+    document.documentElement.dataset.theme === 'dark'
+      ? 'light'
+      : 'dark';
+
+  localStorage.setItem('routewise-theme', nextTheme);
+
+  applyTheme(nextTheme);
+});
