@@ -12,6 +12,16 @@
   <header>
     <a href="index.html" class="brand"><span aria-hidden="true">↗</span> RouteWise</a>
     <span>Northstar College</span>
+
+    <button
+      type="button"
+      id="theme-toggle"
+      class="theme-toggle"
+      aria-label="Switch to dark mode"
+      title="Switch to dark mode"
+    >
+      <span aria-hidden="true">☾</span>
+    </button>
   </header>
   <main>
     <section class="hero">
@@ -41,6 +51,187 @@
         <ol id="stops"></ol>
       </section>
     </div>
+    <section class="comparison" aria-labelledby="comparison-title">
+      <h2 id="comparison-title">Compare buses at your stop</h2>
+      <p>Find buses that serve the same pickup stop and compare their timings.</p>
+
+      <label for="compare-stop">Choose a common pickup stop</label>
+      <select id="compare-stop"></select>
+
+      <div id="comparison-results" aria-live="polite"></div>
+    </section>
+    <section class="route-finder" aria-labelledby="finder-title">
+      <h2 id="finder-title">Smart Route Finder</h2>
+      <p>
+        Find the most suitable scheduled bus based on your
+        preferred campus arrival time.
+      </p>
+
+      <form id="route-finder-form">
+        <label for="smart-stop">Your pickup stop</label>
+        <select id="smart-stop" required>
+          <option value="">Choose your pickup stop</option>
+        </select>
+
+        <label for="desired-arrival">Preferred campus arrival time</label>
+        <input
+          type="time"
+          id="desired-arrival"
+          required
+        >
+
+        <button type="submit" class="find-button">
+          Find My Bus
+        </button>
+      </form>
+
+      <div id="route-finder-results" aria-live="polite"></div>
+    </section>
+
+    <!-- Complete Journey Timeline -->
+    <section class="journey-timeline" aria-labelledby="timeline-title">
+      <div class="timeline-heading">
+        <div>
+          <span class="timeline-label">YOUR TRAVEL JOURNEY</span>
+          <h2 id="timeline-title">Complete Journey Timeline</h2>
+          <p>Track every scheduled stop from pickup to campus.</p>
+        </div>
+        <span class="timeline-route-badge" id="timeline-route"></span>
+      </div>
+
+      <div class="timeline-summary" aria-live="polite">
+        <div>
+          <span>YOUR PICKUP</span>
+          <strong id="timeline-pickup"></strong>
+        </div>
+        <div>
+          <span>CAMPUS ARRIVAL</span>
+          <strong id="timeline-arrival"></strong>
+        </div>
+        <div>
+          <span>REMAINING RIDE</span>
+          <strong id="timeline-duration"></strong>
+        </div>
+      </div>
+
+      <ol class="journey-timeline-list"
+          id="journey-timeline-list"
+          aria-label="Complete scheduled journey">
+      </ol>
+
+      <p class="timeline-note">
+        Scheduled journey information only. This is not live bus tracking.
+      </p>
+    </section>
+
+    <!-- Journey Insights Dashboard -->
+    <section class="insights" aria-labelledby="insights-title">
+      <div class="insights-heading">
+        <div>
+          <span class="insights-label">ROUTEWISE ANALYTICS</span>
+          <h2 id="insights-title">Journey Insights</h2>
+          <p>Your campus travel overview</p>
+        </div>
+      </div>
+
+      <!-- Summary Statistics -->
+      <div class="insights-stats" id="insights-stats" aria-live="polite">
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">↗</span>
+          <p>Available Routes</p>
+          <strong id="stat-routes">—</strong>
+          <span>Scheduled routes</span>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">⌖</span>
+          <p>Pickup Stops</p>
+          <strong id="stat-stops">—</strong>
+          <span>Unique pickup locations</span>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">◷</span>
+          <p>Shortest Journey</p>
+          <strong id="stat-shortest">—</strong>
+          <span id="stat-shortest-route">Fastest route</span>
+        </article>
+
+        <article class="insight-card">
+          <span class="insight-icon" aria-hidden="true">◴</span>
+          <p>Average Journey</p>
+          <strong id="stat-average">—</strong>
+          <span>Across all routes</span>
+        </article>
+      </div>
+
+      <!-- Route-wise Journey Duration -->
+      <div class="journey-chart">
+        <div class="chart-heading">
+          <div>
+            <h3>Route-wise Journey Duration</h3>
+            <p>Travel time from the first stop to Campus Gate</p>
+          </div>
+          <span class="chart-unit">MINUTES</span>
+        </div>
+
+        <div id="journey-duration-list" class="journey-duration-list"
+             aria-label="Journey duration for each route">
+        </div>
+      </div>
+    </section>
+
+    <!-- Share Your Journey -->
+    <section class="share-journey" aria-labelledby="share-title">
+      <div class="share-heading">
+        <div>
+          <small>TRAVEL TOGETHER</small>
+          <h2 id="share-title">Share Your Journey</h2>
+          <p>Share your selected bus route and pickup details with others.</p>
+        </div>
+        <span class="share-icon" aria-hidden="true">&#8599;</span>
+      </div>
+
+      <div class="journey-card" aria-live="polite">
+        <div class="journey-route">
+          <span class="badge" id="share-code">R1</span>
+          <div>
+            <strong id="share-route">Lakeside</strong>
+            <span>Campus shuttle</span>
+          </div>
+        </div>
+
+        <div class="journey-details">
+          <div>
+            <span>Pickup stop</span>
+            <strong id="share-pickup">Lake Road</strong>
+            <small id="share-start">7:15 AM</small>
+          </div>
+
+          <div class="journey-arrow" aria-hidden="true">&#8594;</div>
+
+          <div>
+            <span>Destination</span>
+            <strong>Campus Gate</strong>
+            <small id="share-end">7:55 AM</small>
+          </div>
+        </div>
+
+        <div class="journey-duration">
+          <span>Journey duration</span>
+          <strong id="share-duration">40 min</strong>
+        </div>
+      </div>
+
+      <div class="share-actions">
+        <button type="button" id="share-button">Share Journey</button>
+        <button type="button" id="copy-button">Copy Link</button>
+      </div>
+
+      <p id="share-status" class="share-status"
+         role="status" aria-live="polite"></p>
+    </section>
+
   </main>
   <footer>RouteWise · JIT ACM 15 Days Dev Challenge 2026<br>All locations and times are fictional. This demo shows scheduled times only.</footer>
 </body>
