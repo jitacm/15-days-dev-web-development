@@ -70,3 +70,13 @@ function buildRouteList() {
 buildRouteList();
 pickup.addEventListener('change', updateTrip);
 selectRoute(currentRoute);
+// Print selected timetable
+document.addEventListener("DOMContentLoaded", () => {
+  const printButton = document.getElementById("print-timetable");
+
+  if (printButton) {
+    printButton.addEventListener("click", () => {
+      window.print();
+    });
+  }
+});
