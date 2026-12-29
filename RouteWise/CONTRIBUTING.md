@@ -26,6 +26,9 @@ Use HTML, CSS and vanilla JavaScript. Keep timetable data separate from renderin
 - R3 from Sports Centre should show 7:48 AM to 7:55 AM, a seven-minute ride.
 - R4 from River Walk should show 7:30 AM to 8:00 AM, a 30-minute ride.
 - Switching routes should reset the pickup and remove the old stop list.
+- R1 from Market Square with a 10-minute reminder should download `routewise-r1-market-square.ics`, repeating on weekdays from 7:32 AM to 7:55 AM IST.
+- Changing the route, pickup or reminder should clear the download message.
+- Run `node --test` after changing `js/calendar.js` or `js/routes.js`.
 - Check keyboard focus, dropdown selection and layout at 320px, 768px and desktop widths.
 
 Push your branch and open a pull request against the original repository. Describe what changed, the expected behaviour and what you tested. Link related issues and include screenshots for visual changes.

@@ -17,6 +17,15 @@ Open `index.html` in a modern browser or use **Open with Live Server** in VS Cod
 3. Check the highlighted stop and the trip summary. Pickup is **7:32 AM**, arrival is **7:55 AM** and the remaining ride takes **23 minutes**.
 4. Switch to **R2 · Old Town**. The pickup resets to Clock Tower.
 
+## Save a trip to your calendar
+
+1. Choose a route and pickup, then a **Weekday reminder** from 5 to 30 minutes before pickup, or none.
+2. Select **Add to calendar** and open the downloaded `.ics` file in your calendar app.
+
+The event repeats from Monday to Friday, starting with the next weekday pickup that has not left yet. Times are saved in IST, so they stay correct on a device set to another time zone. The file is made in the browser and nothing is uploaded.
+
+The event has no end date and does not know about holidays or later timetable changes. Delete the series in your calendar when you stop using it.
+
 ## Current service
 
 All routes run towards Campus Gate. The demo shows one fictional weekday morning trip per route. All times are in IST. Times are scheduled estimates and do not reflect actual vehicle positions or delays.
@@ -40,7 +49,13 @@ Keep route codes unique, start each route at offset zero and increase offsets in
 | [index.html](index.html) | Route list, pickup selector and timetable structure |
 | [css/style.css](css/style.css) | Responsive layout and selected stop styling |
 | [js/app.js](js/app.js) | Route selection, time calculations and rendering |
+| [js/calendar.js](js/calendar.js) | Next service day and calendar file format |
+| [tests/calendar.test.js](tests/calendar.test.js) | Automated tests for the calendar file |
 | [bus.svg](bus.svg) | Original local bus illustration |
+
+## Run the tests
+
+With Node.js 18 or later, run `node --test` in this folder. No packages are needed.
 
 ## Contribution opportunities
 

@@ -71,6 +71,12 @@ dl div + div { border-left: 1px solid #51687a; }
 dt { font-size: 14px; color: #d9e9eb; }
 dd { font-weight: bold; font-size: 22px; color: white; }
 dl div:last-child dd { color: #ffcb56; }
+.save { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: end; }
+.save label { margin-top: 16px; }
+.save button { display: block; padding: 11px 18px; border-color: var(--green); border-radius: 10px; background: var(--green); color: white; font-weight: 700; text-align: center; }
+.save button:hover { background: var(--ink); }
+.save p { grid-column: 1 / -1; font-size: 14px; overflow-wrap: anywhere; }
+.save p:not(:empty) { margin-top: 8px; }
 h3 { margin-top: 24px; font-size: 17px; }
 ol { padding: 6px 0 0; }
 li { position: relative; padding: 10px 0 10px 25px; gap: 8px; }
@@ -98,4 +104,5 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   .brand { font-size: 19px; }
   dt { font-size: 12px; }
   dd { font-size: 17px; }
+  .save { grid-template-columns: 100%; gap: 10px; }
 }
