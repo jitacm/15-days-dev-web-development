@@ -99,3 +99,50 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   dt { font-size: 12px; }
   dd { font-size: 17px; }
 }
+
+/* Shared stop comparison */
+.comparison {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: clamp(18px, 3vw, 30px);
+  margin: 34px 0;
+}
+
+.comparison > p {
+  color: #526876;
+  margin-top: 6px;
+}
+
+.comparison label {
+  margin-top: 20px;
+}
+
+#compare-stop {
+  max-width: 420px;
+}
+
+#comparison-results {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.comparison-card {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  background: #f4f8f7;
+}
+
+.comparison-card h3 {
+  margin: 0 0 10px;
+  color: var(--green);
+}
+
+.comparison-card p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #526876;
+}
