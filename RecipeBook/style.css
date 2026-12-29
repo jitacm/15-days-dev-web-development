@@ -389,3 +389,35 @@ button {
 .hero {
     background: #f9e7c7
 }
+
+.ingredient-scaler {
+    margin-top: 22px;
+    padding: 18px;
+    background: var(--bg);
+    border: 1px solid #e8d5bd;
+    border-radius: 14px;
+}
+
+.ingredient-scaler h3 {
+    margin-top: 0;
+}
+
+.ingredient-scaler label {
+    max-width: 220px;
+}
+
+.ingredient-scaler input {
+    margin-bottom: 12px;
+}
+
+.ingredient-scaler button {
+    margin-bottom: 12px;
+}
+
+.ingredient-scaler ul {
+    padding-left: 22px;
+}
+
+.ingredient-scaler [role="status"] {
+    margin-bottom: 12px;
+}

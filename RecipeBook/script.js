@@ -7,6 +7,137 @@ function element(tag, text = '') {
     return node
 }
 
+const fractions = {
+    '¼': 0.25,
+    '½': 0.5,
+    '¾': 0.75,
+    '⅓': 1 / 3,
+    '⅔': 2 / 3,
+    '⅛': 0.125,
+    '⅜': 0.375,
+    '⅝': 0.625,
+    '⅞': 0.875
+};
+
+function parseQuantity(value) {
+    const match = value.match(/^(\d+(?:\.\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞])(?:\s+(\d+(?:\.\d+)?|[¼½¾⅓⅔⅛⅜⅝⅞]))?\s*(.*)$/);
+
+    if (!match) return null;
+
+    const first = fractions[match[1]] ?? Number(match[1]);
+    const second = match[2]
+        ? (fractions[match[2]] ?? Number(match[2]))
+        : 0;
+
+    return {
+        quantity: first + second,
+        remainder: match[3]
+    };
+}
+
+function formatQuantity(value) {
+    if (Number.isInteger(value)) return String(value);
+
+    const whole = Math.floor(value);
+    const decimal = value - whole;
+
+    const commonFractions = [
+        [0.25, '¼'],
+        [0.3333, '⅓'],
+        [0.5, '½'],
+        [0.6667, '⅔'],
+        [0.75, '¾']
+    ];
+
+    const fraction = commonFractions.find(
+        ([number]) => Math.abs(decimal - number) < 0.01
+    );
+
+    if (!fraction) return Number(value.toFixed(2)).toString();
+
+    return (whole || '') + fraction[1];
+}
+
+function scaleIngredient(ingredient, originalServings, targetServings) {
+    const parsed = parseQuantity(ingredient);
+
+    if (!parsed || originalServings <= 0) {
+        return ingredient;
+    }
+
+    const scaledQuantity =
+        parsed.quantity * (targetServings / originalServings);
+
+    return formatQuantity(scaledQuantity) + ' ' + parsed.remainder;
+}
+
+function renderIngredients(item) {
+    const section = element('section');
+    section.className = 'ingredient-scaler';
+
+    const heading = element('h3', 'Ingredients');
+
+    const label = element('label', 'Target servings');
+    const input = element('input');
+
+    input.type = 'number';
+    input.min = '1';
+    input.max = '100';
+    input.step = '1';
+    input.value = item.servings;
+    input.setAttribute('aria-label', 'Target servings');
+
+    label.append(input);
+
+    const reset = element('button', 'Reset servings');
+    reset.type = 'button';
+    reset.className = 'soft';
+
+    const status = element('p');
+    status.setAttribute('role', 'status');
+    status.setAttribute('aria-live', 'polite');
+
+    const ingredients = element('ul');
+
+    function updateIngredients(servings) {
+        ingredients.replaceChildren();
+
+        for (const ingredient of item.ingredients) {
+            const scaled = scaleIngredient(
+                ingredient,
+                item.servings,
+                servings
+            );
+
+            ingredients.append(element('li', scaled));
+        }
+
+        status.textContent =
+            'Showing ingredients for ' + servings + ' servings.';
+    }
+
+    input.addEventListener('input', () => {
+        const servings = Number(input.value);
+
+        if (!Number.isInteger(servings) || servings < 1 || servings > 100) {
+            status.textContent = 'Enter a whole number from 1 to 100.';
+            return;
+        }
+
+        updateIngredients(servings);
+    });
+
+    reset.addEventListener('click', () => {
+        input.value = item.servings;
+        updateIngredients(item.servings);
+    });
+
+    updateIngredients(item.servings);
+
+    section.append(heading, label, reset, status, ingredients);
+    byId('content').append(section);
+}
+
 function photo(item) {
     const image = element('img')
     image.src = item.image
@@ -66,7 +197,7 @@ function summary(item) {
 
 function extraDetails(item) {
     byId('content').append(element('p', 'Prep ' + item.prepTime + ' min · Cook ' + item.cookTime + ' min · Serves ' + item.servings))
-    list('Ingredients', item.ingredients)
+    renderIngredients(item)
     list('Method', item.instructions, true)
 }
 byId('open').onclick = () => describe(recipes[0])
