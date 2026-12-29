@@ -27,34 +27,56 @@ function describe(item) {
     byId('details').showModal()
 }
 
-function filter(category) {
-    for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
-    const grid = byId('cards')
-    grid.replaceChildren()
-    for (const item of recipes) {
-        if (category !== 'All' && item.category !== category) continue
-        const card = element('article')
-        card.className = 'card'
-        const body = element('div')
-        const tag = element('span', subtitle(item))
-        tag.className = 'tag'
-        const info = element('p', summary(item))
-        info.className = 'price'
-        const button = element('button', 'View recipe →')
-        button.setAttribute('aria-label', 'View recipe → · ' + item.name)
-        button.onclick = () => describe(item)
-        body.append(tag, element('h3', item.name), element('p', item.description), info, button)
-        card.append(photo(item), body)
-        grid.append(card)
+ let selectedCategory = 'All';
+
+function filter(category = selectedCategory) {
+    selectedCategory = category;
+    const query = byId('search').value.trim().toLowerCase();
+
+    for (const button of byId('filters').children) {
+        button.setAttribute('aria-pressed', button.textContent === category);
+    }
+
+    const grid = byId('cards');
+    grid.replaceChildren();
+
+    const matches = recipes.filter(item => {
+        const matchesCategory = category === 'All' || item.category === category;
+        const matchesName = item.name.toLowerCase().includes(query);
+        return matchesCategory && matchesName;
+    });
+
+    if (matches.length === 0) {
+        grid.append(element('p', 'No matching recipes found.'));
+        return;
+    }
+
+    for (const item of matches) {
+        const card = element('article');
+        card.className = 'card';
+        const body = element('div');
+        const tag = element('small', subtitle(item));
+        tag.className = 'tag';
+        const info = element('p', summary(item));
+        info.className = 'price';
+        const button = element('button', 'View recipe →');
+        button.onclick = () => describe(item);
+        body.append(tag, element('h3', item.name), element('p', item.description), info, button);
+        card.append(photo(item), body);
+        grid.append(card);
     }
 }
+
 for (const category of new Set(['All', ...recipes.map(item => item.category)])) {
-    const button = element('button', category)
-    button.onclick = () => filter(category)
-    byId('filters').append(button)
+    const button = element('button', category);
+    button.onclick = () => filter(category);
+    byId('filters').append(button);
 }
-byId('close').onclick = () => byId('details').close()
-filter('All')
+
+byId('search').addEventListener('input', () => filter(selectedCategory));
+byId('close').onclick = () => byId('details').close();
+filter('All');
+
 
 function subtitle(item) {
     return item.category + ' · ' + item.cuisine
