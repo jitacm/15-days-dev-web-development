@@ -418,3 +418,137 @@ button {
 .split .split {
     gap: 0 16px
 }
+
+.discovery-controls {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    align-items: end;
+    margin: 18px 0 8px;
+    padding: 16px;
+    background: white;
+    border: 1px solid #183d3214;
+}
+
+.discovery-controls label {
+    margin: 0;
+}
+
+.discovery-controls input,
+.discovery-controls select {
+    height: 44px;
+}
+
+.price-filter {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.discovery-controls button {
+    min-height: 44px;
+}
+
+#discovery-status {
+    min-height: 24px;
+    margin: 8px 0 16px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.card {
+    position: relative;
+}
+
+.venue-heart {
+    position: absolute;
+    z-index: 2;
+    top: 10px;
+    right: 10px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    background: white;
+    color: var(--accent);
+    font-size: 24px;
+}
+
+.venue-heart[aria-pressed=true] {
+    background: var(--accent);
+    color: white;
+}
+
+.detail-actions,
+.history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.detail-actions button,
+.history-actions button {
+    min-height: 42px;
+}
+
+.service-options {
+    margin: 16px 0;
+    border: 1px solid #183d3222;
+    padding: 12px;
+}
+
+.service-options label {
+    margin: 8px 0;
+}
+
+.service-options input[type=checkbox] {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin: 0 6px 0 0;
+    vertical-align: middle;
+}
+
+.comparison-panel {
+    margin: 24px 0;
+    padding: 16px;
+    background: white;
+    border: 1px solid #183d3214;
+    overflow-x: auto;
+}
+
+.comparison-panel table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12px;
+}
+
+.comparison-panel th,
+.comparison-panel td {
+    padding: 10px;
+    border: 1px solid #183d3222;
+    text-align: left;
+}
+
+@media(max-width:1024px) {
+    .discovery-controls {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media(max-width:680px) {
+    .discovery-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .discovery-controls button,
+    .detail-actions button,
+    .history-actions button {
+        width: 100%;
+    }
+
+    .history-actions {
+        width: 100%;
+    }
+}

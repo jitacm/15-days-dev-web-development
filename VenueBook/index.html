@@ -57,8 +57,37 @@
     </h2>
     <div class="row" id="filters">
     </div>
+     <div class="discovery-controls" aria-label="Venue discovery filters">
+       <label for="venue-search">Search venues
+        <input id="venue-search" type="search" placeholder="Search by venue name" autocomplete="off"/>
+       </label>
+       <label for="city-filter">City
+        <select id="city-filter"><option value="">All cities</option></select>
+       </label>
+       <label for="capacity-filter">Minimum capacity
+        <input id="capacity-filter" type="number" min="1" placeholder="Any"/>
+       </label>
+       <div class="price-filter">
+        <label for="price-min">Min rent <input id="price-min" type="number" min="0" placeholder="0"/></label>
+        <label for="price-max">Max rent <input id="price-max" type="number" min="0" placeholder="Any"/></label>
+       </div>
+       <label for="venue-sort">Sort
+        <select id="venue-sort">
+         <option value="default">Default</option>
+         <option value="price-low">Price: Low to high</option>
+         <option value="price-high">Price: High to low</option>
+         <option value="capacity-low">Capacity: Low to high</option>
+         <option value="capacity-high">Capacity: High to low</option>
+         <option value="name">Name: A–Z</option>
+        </select>
+       </label>
+       <button class="soft" id="favourites-only" type="button" aria-pressed="false">♡ Favourites</button>
+       <button class="soft" id="clear-discovery" type="button">Clear filters</button>
+     </div>
+     <p id="discovery-status" role="status"></p>
     <div class="grid" id="cards">
     </div>
+     <aside id="comparison-panel" class="comparison-panel" aria-label="Venue comparison" hidden></aside>
    </section>
    <dialog id="details">
     <button class="soft" id="close">
@@ -125,6 +154,18 @@
         <input id="days" min="1" required="" type="number" value="1"/>
        </label>
       </div>
+      <fieldset class="service-options">
+       <legend>Optional services</legend>
+       <label><input id="catering" type="checkbox"/> Catering <span id="catering-cost"></span></label>
+       <label><input id="decoration" type="checkbox"/> Décor package <span>₹12,000</span></label>
+       <label for="discount">Discount code
+        <select id="discount">
+         <option value="0">No discount</option>
+         <option value="10">WELCOME10 — 10%</option>
+         <option value="15">EARLY15 — 15%</option>
+        </select>
+       </label>
+      </fieldset>
       <p class="price" id="quote">
       </p>
       <button>
