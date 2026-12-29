@@ -1,6 +1,8 @@
 const routeList = document.querySelector('#routes');
 const pickup = document.querySelector('#pickup');
 const stopList = document.querySelector('#stops');
+const reminder = document.querySelector('#reminder');
+const saved = document.querySelector('#saved');
 let currentRoute = routes[0];
 
 // This timetable contains morning services only.
@@ -14,6 +16,7 @@ function updateTrip() {
   const index = pickup.selectedIndex;
   const offset = stops[index][1];
   const lastOffset = stops[stops.length - 1][1];
+  saved.textContent = '';
 
   document.querySelector('#start').textContent = clock(departure + offset);
   document.querySelector('#end').textContent = clock(departure + lastOffset);
@@ -67,6 +70,24 @@ function buildRouteList() {
   }
 }
 
+function saveTrip() {
+  const index = pickup.selectedIndex;
+  const file = tripCalendar(currentRoute, index, Number(reminder.value));
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([file], { type: 'text/calendar' }));
+  link.download = 'routewise-' + tripId(currentRoute, index) + '.ics';
+  link.click();
+  // Give the browser time to start the download before freeing the file.
+  setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+  saved.textContent = 'Open ' + link.download + ' to add this trip to your calendar.';
+}
+
+for (const minutes of reminderMinutes) {
+  reminder.add(new Option(minutes ? minutes + ' min before pickup' : 'No reminder', minutes));
+}
+reminder.value = 10;
 buildRouteList();
 pickup.addEventListener('change', updateTrip);
+reminder.addEventListener('change', () => { saved.textContent = ''; });
+document.querySelector('#save').addEventListener('click', saveTrip);
 selectRoute(currentRoute);
