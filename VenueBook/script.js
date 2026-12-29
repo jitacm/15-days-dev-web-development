@@ -144,26 +144,57 @@ function describe(item) {
     byId('details').showModal()
 }
 
-function filter(category) {
-    for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
-    const grid = byId('cards')
-    grid.replaceChildren()
-    for (const item of venues) {
-        if (category !== 'All' && item.category !== category) continue
-        const card = element('article')
-        card.className = 'card'
-        const body = element('div')
-        const tag = element('span', subtitle(item))
-        tag.className = 'tag'
-        const info = element('p', summary(item))
-        info.className = 'price'
-        const button = element('button', 'View venue →')
-        button.setAttribute('aria-label', 'View venue → · ' + item.name)
-        button.onclick = () => describe(item)
-        body.append(tag, element('h3', item.name), element('p', item.description), info, button)
-        card.append(photo(item), body)
-        grid.append(card)
+let activeCategory = 'All';
+
+function renderVenues() {
+    const query = byId('venue-search').value.trim().toLowerCase();
+
+    for (const button of byId('filters').children) {
+        button.setAttribute('aria-pressed', button.textContent === activeCategory);
     }
+
+    const grid = byId('cards');
+    grid.replaceChildren();
+
+    let count = 0;
+
+    for (const item of venues) {
+        const categoryMatch =
+            activeCategory === 'All' || item.category === activeCategory;
+
+        const nameMatch = item.name.toLowerCase().includes(query);
+
+        if (!categoryMatch || !nameMatch) continue;
+
+        count++;
+
+        const card = element('article');
+        card.className = 'card';
+
+        const body = element('div');
+        const tag = element('span', subtitle(item));
+        tag.className = 'tag';
+
+        const info = element('p', summary(item));
+        info.className = 'price';
+
+        const button = element('button', 'View venue →');
+        button.setAttribute('aria-label', 'View venue → · ' + item.name);
+        button.onclick = () => describe(item);
+
+        body.append(tag, element('h3', item.name), element('p', item.description), info, button);
+        card.append(photo(item), body);
+        grid.append(card);
+    }
+
+    byId('search-status').textContent = count === 0
+        ? 'No venues found. Try another name or clear the search.'
+        : `Showing ${count} venue(s).`;
+}
+
+function filter(category) {
+    activeCategory = category;
+    renderVenues();
 }
 for (const category of new Set(['All', ...venues.map(item => item.category)])) {
     const button = element('button', category)
@@ -172,6 +203,14 @@ for (const category of new Set(['All', ...venues.map(item => item.category)])) {
 }
 byId('close').onclick = () => byId('details').close()
 filter('All')
+
+byId('venue-search').addEventListener('input', renderVenues);
+
+byId('clear-search').onclick = () => {
+    byId('venue-search').value = '';
+    renderVenues();
+    byId('venue-search').focus();
+};
 
 byId('open').onclick = () => describe(venues[0])
 plan.onsubmit = e => {
