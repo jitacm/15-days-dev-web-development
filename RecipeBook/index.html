@@ -14,22 +14,21 @@
   </script>
  </head>
  <body>
-  <header>
-   <div class="wrap">
-    <strong>
-     <img alt="" height="34" src="assets/favicon.svg" width="34"/>
-     RecipeBook
-    </strong>
-    <nav>
-     <a href="#feature">
-      Featured
-     </a>
-     <a href="#browse">
-      Recipes
-     </a>
-    </nav>
-   </div>
-  </header>
+  <header id="home">
+    <div class="wrap">
+        <strong>
+            <img alt="" height="34" src="assets/favicon.svg" width="34"/>
+            RecipeBook
+        </strong>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#feature">Featured</a>
+            <a href="#browse">Recipes</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
   <main class="wrap">
    <section class="hero" id="feature">
     <div>
@@ -49,14 +48,44 @@
     <img alt="Golden poha with toasted peanuts" src="assets/images/1.svg"/>
    </section>
    <section id="browse">
-    <h2>
-     Explore recipes
-    </h2>
-    <div class="row" id="filters">
+    <h2>Explore recipes</h2>
+
+    <div class="recipe-toolbar">
+        <label class="search-field" for="recipe-search">
+            Search recipes or ingredients
+            <input
+                type="search"
+                id="recipe-search"
+                placeholder="Try poha, peanuts, paneer..."
+                autocomplete="off"
+            />
+        </label>
+
+        <label class="sort-field" for="sort-recipes">
+            Sort recipes
+            <select id="sort-recipes">
+                <option value="default">Default order</option>
+                <option value="fastest">Fastest first</option>
+                <option value="longest">Longest first</option>
+            </select>
+        </label>
     </div>
-    <div class="grid" id="cards">
+
+    <div class="filter-heading">
+        <h3>Filter by category</h3>
+        <button class="soft" id="clear-filters" type="button">
+            Clear filters
+        </button>
     </div>
-   </section>
+
+    <div class="row" id="filters"></div>
+
+    <p id="results-status" role="status" aria-live="polite">
+        Showing all recipes.
+    </p>
+
+    <div class="grid" id="cards"></div>
+</section>
    <dialog id="details">
     <button class="soft" id="close">
      Close
@@ -65,5 +94,49 @@
     </div>
    </dialog>
   </main>
+  <footer id="contact" class="site-footer">
+    <div class="footer-container">
+
+        <div class="footer-column">
+            <h2>RecipeBook</h2>
+            <p>
+                Discover delicious recipes, explore ingredients,
+                and find inspiration for your next meal.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Quick Navigation</h3>
+            <a href="#home">Home</a>
+            <a href="#feature">Featured Recipe</a>
+            <a href="#browse">Explore Recipes</a>
+        </div>
+
+        <div class="footer-column">
+           <h3>Contact & Connect</h3>
+
+            <a href="https://www.linkedin.com/company/jit-acm-student-chapter"
+             target="_blank" rel="noopener noreferrer">
+             Official LinkedIn
+            </a>
+
+            <a href="https://www.hackblitz.in/"
+              target="_blank" rel="noopener noreferrer">
+              Official Website
+            </a>
+
+            <a href="mailto:acmjit@jitnagpur.edu.in">
+               Email JIT ACM
+            </a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>
+           © 2026 RecipeBook. Created as part of the JIT ACM 15 Days Dev Challenge.
+        </p>
+    </div>
+</footer>
  </body>
 </html>

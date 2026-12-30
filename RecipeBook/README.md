@@ -18,17 +18,25 @@ Help home cooks compare time and dietary type and follow an ordered method.
 
 ## Existing features
 
-- Featured lemon poha and category controls
-- Recipe cards with dietary information and time
-- Details with quantities, servings and ordered steps
+- Featured lemon poha recipe and responsive navigation
+- Recipe cards with dietary information and cooking time
+- Case-insensitive recipe name and ingredient search
+- Multiple category selection and combined filtering
+- Cooking-time sorting: fastest first and longest first
+- Clear filters to reset search, categories and sorting
+- Live recipe result count and no-results feedback
+- Recipe details with ingredients, servings and ordered instructions
+- Responsive footer with project information and useful links
+- Keyboard-accessible controls and recipe details dialog
+- Offline support without backend or dependency installation
 
 ## Technology stack
 
-HTML5 provides the structure for the recipe guide. CSS Grid, Flexbox and media queries adapt the layout to small screens. Vanilla JavaScript handles category rendering and ingredient lists. All interactions run locally without persistent storage.
+HTML5 provides the structure for the recipe collection, search controls, category filters and recipe guide. CSS Grid, Flexbox and media queries create a responsive layout for mobile, tablet and desktop screens. Vanilla JavaScript handles recipe search, ingredient matching, multiple category selection, cooking-time sorting, result updates and recipe details. All interactions use local project files and work offline without a backend or external dependencies.
 
 ## Concepts covered
 
-Array filtering, DOM lists, dialog controls and responsive grids.
+JavaScript arrays and Sets, case-insensitive string matching, combined filtering, sorting, DOM manipulation, event handling, accessible status updates, native HTML dialogs, CSS Grid, Flexbox and responsive web design.
 
 ## Project structure
 
@@ -47,12 +55,13 @@ RecipeBook/
 
 ## File descriptions
 
-- `index.html` defines the controls and the recipe guide.
-- `style.css` sets typography, spacing, colors and responsive breakpoints.
-- `script.js` handles category rendering and ingredient lists.
-- `data.js` supplies local listing objects before the main script runs.
-- `assets/` contains the tab icon and local listing illustrations.
-- `README.md` explains usage and testing. `CONTRIBUTING.md` covers proposed work and review.
+- `index.html` defines the page structure, navigation, search controls, category filters, recipe details dialog and footer.
+- `style.css` manages typography, colors, spacing, recipe cards, responsive layouts and footer styling.
+- `script.js` handles recipe search, ingredient matching, multiple category filtering, sorting, result messages and recipe details.
+- `data.js` supplies the local recipe objects used by the application.
+- `assets/` contains the favicon and local recipe illustrations.
+- `README.md` explains project features, usage and testing.
+- `CONTRIBUTING.md` describes contribution opportunities and the review workflow.
 
 ## How to run locally
 
@@ -62,12 +71,20 @@ Open `index.html` in a modern browser, keeping the folder structure intact. Alte
 
 1. Open the `RecipeBook` folder in your editor. Keep the `assets` directory next to `index.html`.
 2. For direct use, double-click `index.html`. For Live Server, right-click that file in VS Code and select **Open with Live Server** if the extension is installed.
-3. Check that the page displays the featured lemon poha and 15 cards under All.
+3. Check that the page displays the featured lemon poha, search controls, category filters and 15 recipe cards under All.
 4. For development, open the browser console and reload. Resolve any missing file or script errors before testing your changes.
 
 ## Application workflow
 
-Category buttons rebuild the card grid from recipe objects. The selected object supplies the detail dialog.
+1. The browser loads recipe data from `data.js`.
+2. Category buttons allow users to select one or multiple categories.
+3. The search field matches recipe names and ingredients without case sensitivity.
+4. Search and category selections work together to narrow the results.
+5. The sorting control arranges recipes by total preparation and cooking time.
+6. The result status displays the number of matching recipes or a no-results message.
+7. Clear filters resets the search, category selections and sorting order.
+8. Selecting View recipe opens a dialog with the recipe description, ingredients and instructions.
+9. The Close button or Escape key closes the recipe dialog.
 
 ## Data structure
 
@@ -75,9 +92,16 @@ Each recipe has an id, name, image, description, category, cuisine, foodType, pr
 
 ## User instructions
 
-1. Open the featured dish or scroll to Recipes.
-2. Filter by meal type and press View recipe.
-3. Read the ingredients and method, then close the dialog. All restores the full grid.
+1. Open the featured recipe or scroll to Explore Recipes.
+2. Enter a recipe name or ingredient in the search field.
+3. Select one or more categories to filter recipes.
+4. Use search and category filters together to narrow the results.
+5. Choose Fastest first or Longest first to sort recipes by total cooking time.
+6. Check the result count and read the message if no recipes match.
+7. Select Clear filters to reset all search, category and sorting controls.
+8. Press View recipe to read ingredients, servings and cooking instructions.
+9. Close the recipe dialog using the Close button or Escape key.
+10. Use the footer links to navigate to other sections or visit the project-related links.
 
 ### Worked example · Cook lemon poha
 
@@ -109,11 +133,15 @@ Times below are minutes. Each card shows preparation time plus cooking time. Ope
 
 ### How the catalogue works
 
-1. The browser reads `data.js` before `script.js`. Both files use ordinary deferred scripts so local files can load without a network request.
-2. A JavaScript `Set` collects distinct categories. The page adds **All** before the category names.
-3. `filter(category)` updates each button's pressed state, empties the card grid and renders matching recipes. It leaves the original array unchanged.
-4. `summary(item)` adds numeric preparation and cooking times. `describe(item)` opens the selected recipe in a native dialog.
-5. `extraDetails(item)` calls `list()` to render ingredients as bullets and instructions as numbered steps.
+1. The browser loads `data.js` before `script.js`, making the recipe collection available to the application.
+2. A JavaScript `Set` stores the selected categories and prevents duplicate selections.
+3. The search function checks recipe names and ingredient lists using case-insensitive matching.
+4. The filtering function combines the selected categories and search query to find matching recipes.
+5. The sorting function orders the filtered results by total preparation and cooking time.
+6. The rendering function updates recipe cards, category button states and result messages.
+7. If no recipes match, the application displays a helpful empty state.
+8. Selecting a recipe opens its details in a native HTML dialog.
+9. The Clear filters control resets the search field, category selections and sorting order.
 
 ### Example record from the collection
 
@@ -153,22 +181,36 @@ There is no free-text form. The category buttons come from the data. Check that 
 
 ## Current limitations
 
-Recipes are local examples. Category selection resets on reload.
+- Recipes are provided as local sample data.
+- Search, category selections and sorting are not saved after reloading the page.
+- The application does not currently support adding or editing recipes.
+- Contact and social links direct users to external project-related pages.
 
 ## Future enhancements
 
-Find dishes by a partial name regardless of case. Match recipes to ingredients already in the kitchen. Display breakfast and snack cards together. These are proposed extensions.
+- Favourite recipes and saved collections
+- LocalStorage persistence for user preferences
+- Custom recipe creation, editing and deletion
+- Shopping list generation
+- Cooking timer with notifications
+- Dynamic serving quantity calculation
+- Ingredient quantity adjustment
+- Recipe rating and sharing
+- Printable recipe cards
+- Recently viewed recipes
+- Random recipe suggestions
+- Meal planning calendar
+- Recipe comparison
+- Multilingual support
+- Dark mode
+- Image optimization
 
 ## Contribution opportunities
 
 Multiple features, fixes, design improvements, performance changes and documentation updates are welcome. You can also propose ideas beyond this list.
 
-- **Recipe search functionality** — Find dishes by a partial name regardless of case.
-- **Ingredient-based filtering** — Match recipes to ingredients already in the kitchen.
-- **Multiple category filtering** — Display breakfast and snack cards together.
 - **Cooking time filters** — Find dishes within a chosen preparation window.
 - **Cuisine-based filtering** — Narrow a collection to a regional cooking style.
-- **Recipe sorting** — Order dishes by total preparation and cooking time.
 - **Favourite recipes** — Keep bookmarked dishes together in a dedicated view.
 - **LocalStorage persistence** — Restore selected preferences after reopening the collection.
 - **Custom recipe creation** — Accept new dishes with measured ingredients and ordered steps.
@@ -187,7 +229,6 @@ Multiple features, fixes, design improvements, performance changes and documenta
 - **Multilingual support** — Read ingredients and directions in another language.
 - **Dark mode** — Keep cooking steps readable in dim kitchens.
 - **Image optimization** — Reduce bytes transferred while preserving food detail.
-- **Accessibility improvements** — Give screen readers a clear dialog title and serving summary.
 - **Validation feedback** — Users can identify the exact value that needs attention.
 - **Recovery messages** — The recipe guide offers a clear recovery step instead of a blank area.
 - **Rendering performance** — Repeated interactions preserve focus and avoid duplicate content.
@@ -198,11 +239,20 @@ Multiple features, fixes, design improvements, performance changes and documenta
 
 ## Testing guidelines
 
-- Count 15 cards under All and check each category against its labels.
-- Open lemon poha and verify 5 minutes of prep plus 10 minutes of cooking.
-- Open a drink with zero cooking time. Check its method and close with Escape.
-
-Repeat the workflow offline and at mobile, tablet and desktop widths. Check keyboard focus, readable text, local assets and the browser console.
+- Check that All displays 15 recipe cards and category selections show the correct recipes.
+- Search using a partial recipe name with different letter cases.
+- Search using an ingredient, such as lemon or peanuts.
+- Select multiple categories and verify that both are applied.
+- Combine a search query with category selections.
+- Check that Fastest first and Longest first sort recipes by total cooking time.
+- Use Clear filters and verify that all controls reset.
+- Search for a term with no matching recipes and check the empty-state message.
+- Open lemon poha and verify 5 minutes of preparation and 10 minutes of cooking.
+- Open mango lassi and verify zero cooking time. Close the dialog with Escape.
+- Check the navigation links and footer links.
+- Repeat the workflow using direct browser startup without Live Server.
+- Test at 320 px, 768 px and 1366 px viewport widths.
+- Check keyboard navigation, visible focus and the browser console.
 
 ## Troubleshooting
 

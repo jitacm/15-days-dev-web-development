@@ -389,3 +389,134 @@ button {
 .hero {
     background: #f9e7c7
 }
+/* Recipe discovery controls */
+.recipe-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(200px, 1fr);
+    gap: 20px;
+    align-items: end;
+    margin: 24px 0;
+}
+
+.recipe-toolbar label {
+    margin: 0;
+}
+
+.recipe-toolbar input,
+.recipe-toolbar select {
+    margin-top: 8px;
+    min-height: 48px;
+}
+
+.filter-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.filter-heading h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+#clear-filters {
+    padding: 9px 18px;
+}
+
+#results-status {
+    margin: 12px 0 22px;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+#filters button[aria-pressed="true"] {
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+}
+
+@media (max-width: 680px) {
+    .recipe-toolbar {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .filter-heading {
+        align-items: flex-start;
+    }
+}
+/* RecipeBook footer */
+.site-footer {
+    margin-top: 80px;
+    padding: 55px 24px 20px;
+    background: var(--ink);
+    color: white;
+}
+
+.footer-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 40px;
+}
+
+.footer-column h2,
+.footer-column h3 {
+    margin: 0 0 18px;
+    color: white;
+}
+
+.footer-column p {
+    max-width: 340px;
+    line-height: 1.7;
+    color: #e5e5e5;
+}
+
+.footer-column a {
+    display: block;
+    width: fit-content;
+    margin: 12px 0;
+    color: #fce3c7;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    max-width: 1100px;
+    margin: 35px auto 0;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #e5e5e5;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .site-footer {
+        padding: 40px 20px 18px;
+    }
+}
+/* Empty search results */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 30px 16px;
+}
