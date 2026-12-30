@@ -12,6 +12,19 @@ function editorStats(field) {
   };
 }
 
+// Select a whole line and bring it into view. Lines may have been removed since
+// the code ran, so stay within the current text.
+function selectLine(field, line) {
+  const lines = field.value.split('\n');
+  const index = Math.min(Math.max(line, 1), lines.length) - 1;
+  const start = lines.slice(0, index).reduce((total, text) => total + text.length + 1, 0);
+  field.focus();
+  field.setSelectionRange(start, start + lines[index].length);
+  const height = parseFloat(getComputedStyle(field).lineHeight);
+  field.scrollTop = Math.max(0, (index + 0.5) * height - field.clientHeight / 2);
+  field.scrollLeft = 0;
+}
+
 function bindEditor(id, activate, edited) {
   const field = byId(id);
   const numbers = byId(id + '-lines');

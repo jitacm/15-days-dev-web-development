@@ -14,9 +14,11 @@ CodeArena brings three plain-text editors and their rendered output into a singl
 - [Technology and architecture](#technology-and-architecture)
 - [Editor and DOM workflow](#editor-and-dom-workflow)
 - [Preview generation and isolation](#preview-generation-and-isolation)
+- [Console](#console)
 - [Local storage](#local-storage)
 - [Project structure](#project-structure)
 - [Design system](#design-system)
+- [Automated checks](#automated-checks)
 - [Manual tests](#manual-tests)
 - [Troubleshooting](#troubleshooting)
 - [GitHub workflow](#github-workflow)
@@ -34,6 +36,7 @@ CodeArena keeps those inputs visible together on desktop and switches between th
 - Write HTML body markup, CSS rules and JavaScript in independently scrollable editors. Each has a coloured file heading, line numbers and a visible focus state.
 - Insert two-space indentation with Tab. Inspect the active language, line, column and character count in the status bar.
 - Run the three sources in a sandboxed output frame. Refresh reruns the current editors and recreates the output state.
+- Read messages, errors and blocked resources from the last run in the Console. Select a file link to jump to the line.
 - Rename and save a playground in the current browser. Reload the page to restore the saved source.
 - Reset the working copy to Palette Studio through a confirmation dialog. Use the information button for the keyboard and storage guide.
 
@@ -60,9 +63,10 @@ In VS Code Explorer, right-click `index.html` and choose **Open with Live Server
 4. In **script.js**, write plain JavaScript without a script wrapper. The HTML is in the child document before this code runs.
 5. Press **Run**. On desktop, inspect the lower pane. On mobile or tablet, the Output tab opens automatically. Switching tabs alone preserves the current preview.
 6. Interact with the rendered component. Press **Refresh** in the output toolbar to execute the latest editor values again. This restarts the component and leaves the source untouched.
-7. Press **Save** to replace the local snapshot with all three text values and the title. Save does not run code. Confirm **Saved locally** before leaving.
-8. Reload the page. Review the restored source, then press Run. Edits made since the last successful save are discarded by a reload.
-9. Press **Reset** to inspect the confirmation. Cancel or Escape leaves the workspace intact. Confirming replaces the working copy with the starter and runs it. Save again only if you want that version stored.
+7. Press **Console** in the output toolbar to list messages from the last run. The first error opens it, unless you have opened or closed it before. Select a link such as **script.js:6** to go to that line. Filter by type or press **Clear**.
+8. Press **Save** to replace the local snapshot with all three text values and the title. Save does not run code. Confirm **Saved locally** before leaving.
+9. Reload the page. Review the restored source, then press Run. Edits made since the last successful save are discarded by a reload.
+10. Press **Reset** to inspect the confirmation. Cancel or Escape leaves the workspace intact. Confirming replaces the working copy with the starter and runs it. Save again only if you want that version stored.
 
 ### Keyboard controls
 
@@ -148,6 +152,25 @@ The parent treats source as text and assigns the playground title through an inp
 
 Technical references — [MDN iframe sandbox](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/iframe) and [MDN Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy).
 
+## Console
+
+`consoleBridge.js` runs in the child document before any playground code. It wraps the console methods and listens for errors, unhandled rejections and policy violations. It turns each value into short text and posts it to the parent. The sandbox and the preview policy are the same as before, and no playground code runs in the parent.
+
+| Source | Shown as |
+| --- | --- |
+| `console.log`, `info`, `debug`, `dir`, `table` | Log. Tables are listed as plain values |
+| `console.warn` | Warning |
+| `console.error`, failed `console.assert` | Error |
+| Runtime errors, syntax errors, unhandled rejections | Error |
+| Image, font, script or connection blocked by the policy | Warning with the address |
+| `console.clear` | Empties the list |
+
+Playground code can also post its own messages, so the parent treats them as untrusted. It accepts a message only when it comes from the preview frame, belongs to the current run and has a known type and level. Text is limited to 2,000 characters and is added as plain text. A run can send 300 messages, followed by one notice.
+
+Each run records where the HTML editor starts in the child document and how many lines the sources have. Error positions are converted to editor lines, and positions outside the source are dropped. Links use the line numbers of the last run, so they can be off after you edit.
+
+Line links depend on browser stack traces. A message without a usable position is shown without a link. CSS mistakes are not reported, because browsers do not pass them to scripts. Messages are not saved.
+
 ## Local storage
 
 The parent stores a JSON string under `codearena.playground.v1`. A valid snapshot of the example above is shown below.
@@ -169,6 +192,8 @@ Empty source fields are valid. For example, a markup-only document can be saved 
 
 The loader checks that all four values are strings and the title is nonblank and within its length limit. Invalid data or inaccessible storage produces a warning and opens the starter. It does not automatically overwrite the previous entry. If saving fails, the editors retain their contents. Storage is local, unencrypted and shared with other scripts at the same origin. Clearing site data removes it.
 
+The console keeps its open state and filter under `codearena.console.v1`, for example `{"open":true,"filter":"error"}`. Invalid values fall back to the defaults, and the console still works when storage is blocked.
+
 ## Project structure
 
 ```text
@@ -180,6 +205,7 @@ CodeArena/
 │   ├── logo.svg
 │   ├── favicon.svg
 │   └── icons/
+│       ├── console.svg
 │       ├── css.svg
 │       ├── edit.svg
 │       ├── html.svg
@@ -194,9 +220,16 @@ CodeArena/
 │   ├── variables.css
 │   ├── style.css
 │   ├── editor.css
+│   ├── console.css
 │   └── responsive.css
+├── tests/
+│   ├── index.html
+│   └── run.js
 └── js/
     ├── app.js
+    ├── consoleBridge.js
+    ├── consoleLog.js
+    ├── consolePanel.js
     ├── editor.js
     ├── preview.js
     ├── storage.js
@@ -212,16 +245,21 @@ CodeArena/
 | logo.svg and favicon.svg | Application mark and browser tab icon |
 | html.svg, css.svg and js.svg | Language-specific panel symbols |
 | edit.svg and info.svg | Title editing cue and information control |
-| output.svg and refresh.svg | Preview heading and refresh action |
+| output.svg, console.svg and refresh.svg | Preview heading, console and refresh actions |
 | play.svg, reset.svg and save.svg | Run, Reset and Save icons |
 | variables.css | Colour tokens, fonts, spacing and shared line height |
 | style.css | Toolbar, buttons, footer and dialog layout |
 | editor.css | Panels, textareas, gutters, focus styling and preview |
+| console.css | Console pane, message colours and narrow layout |
 | responsive.css | Single-panel mode, compact controls and mobile typography |
 | app.js | Startup, status changes, active language, tabs and commands |
 | editor.js | Cursor metrics, number rendering, scrolling and Tab indentation |
 | preview.js | Policy, source serialization, child document and sandbox check |
-| storage.js | Storage key, validation, reads and writes |
+| consoleBridge.js | Child-side message capture and value formatting |
+| consoleLog.js | Message validation, line mapping, grouping and filters |
+| consolePanel.js | Console controls, rendering and line links |
+| storage.js | Storage keys, validation, reads and writes |
+| tests/ | Browser checks for the console, storage and line selection |
 | starterCode.js | Original Palette Studio source strings |
 | utils.js | Shared DOM lookup, language names and dialog handling |
 
@@ -236,6 +274,10 @@ CodeArena/
 | Text / muted text | `#E6EDF3` / `#8B949E` |
 
 Desktop uses three equal editor columns above the preview. Code is 14px monospace on a 23px line. At 1024px and below, the four panel controls switch between full-width views and editor text becomes 16px on a 25px line. The toolbar occupies two rows at 800px and below. Controls use a system sans-serif stack.
+
+## Automated checks
+
+Open `tests/index.html` with Live Server. The page lists each check and ends with a total. Some checks run code in a frame with the same sandbox as the app. They do not read or change your saved playground.
 
 ## Manual tests
 
@@ -260,6 +302,11 @@ Desktop uses three equal editor columns above the preview. Code is 14px monospac
 | Save with site storage blocked | Warning appears and code stays editable |
 | Inspect the preview frame in browser tools | Sandbox contains only allow-scripts and the preview policy precedes user markup |
 | Switch panels at 390px and 820px | One panel appears at a time and editor contents persist |
+| Run `console.log('a')` three times in a loop | One Console row shows ×3 and links to its line |
+| Call an undefined function on line 6 and press Run | Console opens on the first visit and shows script.js:6 |
+| Select the script.js:6 link | Line 6 is selected. On a small screen the JS panel opens |
+| Close the console and run the same code | It stays closed and the toolbar shows 1 error |
+| Add an image with an https address | A warning names img-src and the address |
 | Resize to 1366px | Three independent editor panels appear above Output |
 
 ## Troubleshooting
@@ -267,8 +314,8 @@ Desktop uses three equal editor columns above the preview. Code is 14px monospac
 | Symptom | Check |
 | --- | --- |
 | Old output remains | Use Run or Refresh after editing. Save only stores the source. |
-| Output is blank | Check the HTML fragment, selector spelling and browser developer tools for child-script errors. |
-| A linked image or font is absent | The preview restricts remote resources. Use system fonts and embedded image data. |
+| Output is blank | Open the Console for script errors, then check the HTML fragment and selector spelling. |
+| A linked image or font is absent | The preview restricts remote resources and the Console names what was blocked. Use system fonts and embedded image data. |
 | A previous save is unavailable | Compare browser profile, protocol, hostname and port with the original session. |
 | Tab stays inside the editor | Press Escape followed by Tab, or Shift+Tab to move backwards. |
 | An editor appears alone | Below the desktop breakpoint, use the panel controls above the editor. |

@@ -8,11 +8,15 @@
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/editor.css">
+  <link rel="stylesheet" href="css/console.css">
   <link rel="stylesheet" href="css/responsive.css">
   <script defer src="js/utils.js"></script>
   <script defer src="js/starterCode.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/editor.js"></script>
+  <script defer src="js/consoleBridge.js"></script>
+  <script defer src="js/consoleLog.js"></script>
+  <script defer src="js/consolePanel.js"></script>
   <script defer src="js/preview.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -65,10 +69,27 @@
     <section id="output-panel" class="panel">
       <div class="preview-bar">
         <h2><img src="assets/icons/output.svg" alt="">Output</h2>
+        <span id="console-summary" role="status"></span>
+        <button id="console-toggle" aria-expanded="false" aria-controls="console"><img src="assets/icons/console.svg" alt="">Console</button>
         <button id="refresh" title="Run the current code again"><img src="assets/icons/refresh.svg" alt="">Refresh</button>
       </div>
+      <div class="output-body">
       <iframe id="preview" title="Playground output" sandbox="allow-scripts" referrerpolicy="no-referrer"
         allow="camera 'none'; microphone 'none'; geolocation 'none'; clipboard-read 'none'; clipboard-write 'none'; fullscreen 'none'; payment 'none'; usb 'none'"></iframe>
+      <section id="console" aria-label="Console" hidden>
+        <div class="console-bar">
+          <select id="console-filter" aria-label="Show messages">
+            <option value="all">All messages</option>
+            <option value="error">Errors</option>
+            <option value="warn">Warnings</option>
+            <option value="log">Logs</option>
+          </select>
+          <button id="console-clear">Clear</button>
+        </div>
+        <p id="console-empty"></p>
+        <ol id="console-list" tabindex="0" aria-label="Console messages"></ol>
+      </section>
+      </div>
     </section>
   </main>
   <footer>

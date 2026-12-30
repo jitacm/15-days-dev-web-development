@@ -2,6 +2,7 @@
 
 const byId = id => document.getElementById(id);
 const languages = { html: 'HTML', css: 'CSS', js: 'JavaScript' };
+const fileNames = { html: 'index.html', css: 'style.css', js: 'script.js' };
 
 function showDialog(title, message, confirmAction) {
   const dialog = byId('dialog');

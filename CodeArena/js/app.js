@@ -71,6 +71,10 @@ function runCode() {
   renderPreview(snapshot());
   switchPanel('output');
 }
+consolePanel.onOpenPlace(({ key, line }) => {
+  switchPanel(key);
+  selectLine(byId(key), line);
+});
 byId('run').onclick = runCode;
 byId('refresh').onclick = runCode;
 byId('reset').onclick = () => {
@@ -81,7 +85,7 @@ byId('reset').onclick = () => {
   });
 };
 byId('about').onclick = () => showDialog('CodeArena',
-  'JIT ACM 15 Days Dev Challenge 2026 · Edit the three files and press Run. Save keeps one local playground. Tab inserts two spaces. Escape then Tab moves forward. Only run code you trust.');
+  'JIT ACM 15 Days Dev Challenge 2026 · Edit the three files and press Run. Save keeps one local playground. Console lists messages and errors from the last run. Tab inserts two spaces. Escape then Tab moves forward. Only run code you trust.');
 
 // When a desktop workspace narrows, retain the active editor or the output.
 matchMedia('(max-width: 1024px)').addEventListener('change', event => {

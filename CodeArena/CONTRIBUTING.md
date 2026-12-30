@@ -46,7 +46,7 @@ Use the shared tokens in `css/variables.css`. Keep shell styles in `style.css`, 
 
 Use plain browser JavaScript, two-space indentation and descriptive camelCase names. Preserve deferred script order. Shared DOM and dialog helpers live in `utils.js`. The content in `starterCode.js` is plain text until the child document runs it.
 
-Trace initialization and commands through `app.js`. Keep selection math and keyboard handlers in `editor.js`, child document construction in `preview.js` and local snapshot validation in `storage.js`. Use native DOM properties for plain text. Keep unrelated projects and generated files out of the diff.
+Trace initialization and commands through `app.js`. Keep selection math and keyboard handlers in `editor.js`, child document construction in `preview.js`, message validation in `consoleLog.js` and local snapshot validation in `storage.js`. Use native DOM properties for plain text. Keep unrelated projects and generated files out of the diff.
 
 ## Preview isolation
 
@@ -58,6 +58,7 @@ Verify that CSS and JavaScript remain text during document assembly, including s
 
 ### Editor and output
 
+- Open `tests/index.html` with Live Server and confirm that every check passes.
 - Run the [manual cases](README.md#manual-tests) relevant to the change. Check each language independently using empty input, trailing newlines, long lines, pasted blocks, backwards selections and scrolling.
 - Compare the first visible line number with the corresponding text after scrolling. Verify the other editors retain their scroll position.
 - Check the active language, line, column and count before and after indentation. Compare typing with pasting and deleting.
