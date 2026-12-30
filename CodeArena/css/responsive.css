@@ -34,3 +34,21 @@
   header { padding-block: 2px; }
   .panel h2 { min-height: 32px; }
 }
+
+@media (max-width: 800px) {
+  .editor-tools {
+    padding: 5px 10px;
+    gap: 6px;
+  }
+
+  .editor-tools button {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 410px) {
+  .editor-tools {
+    padding-inline: 7px;
+    gap: 5px;
+  }
+}

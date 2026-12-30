@@ -4,6 +4,37 @@ const titleField = byId('title');
 const tabs = document.querySelectorAll('[data-view]');
 const writers = {};
 let current = 'html';
+const fontDecrease = byId('font-decrease');
+const fontIncrease = byId('font-increase');
+const fontReset = byId('font-reset');
+const fontSizeValue = byId('font-size-value');
+
+const desktopFontSize = 14;
+const mobileFontSize = 16;
+const fontMediaQuery = window.matchMedia('(max-width: 1024px)');
+let defaultFontSize = fontMediaQuery.matches ? mobileFontSize : desktopFontSize;
+const minFontSize = 10;
+const maxFontSize = 24;
+let currentFontSize = defaultFontSize;
+
+function updateFontSize(size) {
+  currentFontSize = Math.min(maxFontSize, Math.max(minFontSize, size));
+  document.documentElement.style.setProperty('--code-size', currentFontSize + 'px');
+  fontSizeValue.textContent = currentFontSize + 'px';
+  fontDecrease.disabled = currentFontSize === minFontSize;
+  fontIncrease.disabled = currentFontSize === maxFontSize;
+}
+
+fontDecrease.onclick = () => updateFontSize(currentFontSize - 1);
+fontIncrease.onclick = () => updateFontSize(currentFontSize + 1);
+fontReset.onclick = () => updateFontSize(defaultFontSize);
+
+updateFontSize(defaultFontSize);
+
+fontMediaQuery.addEventListener('change', event => {
+  defaultFontSize = event.matches ? mobileFontSize : desktopFontSize;
+  updateFontSize(defaultFontSize);
+});
 
 function setSaveStatus(saved, detail) {
   document.body.classList.toggle('saved', saved);

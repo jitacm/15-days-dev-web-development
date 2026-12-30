@@ -71,3 +71,29 @@ dialog::backdrop { background: #0009; }
 dialog p { color: #c1cbda; }
 dialog form { justify-content: flex-end; margin-top: 24px; }
 #accept { background: #205bb9; }
+
+.editor-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 18px;
+  background: var(--navigation);
+  border-bottom: var(--rule);
+  color: #aab6c6;
+  font-size: 12px;
+}
+
+.editor-tools button {
+  min-height: 30px;
+  min-width: 36px;
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+#font-size-value {
+  min-width: 38px;
+  text-align: center;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}

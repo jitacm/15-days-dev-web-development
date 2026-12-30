@@ -37,6 +37,13 @@
     <button data-view="js" aria-controls="js-panel">JS</button>
     <button data-view="output" aria-controls="output-panel">Output</button>
   </nav>
+  <div class="editor-tools" role="group" aria-label="Editor font size controls">
+    <span>Font Size</span>
+    <button id="font-decrease" type="button" aria-label="Decrease editor font size">A−</button>
+    <output id="font-size-value" aria-live="polite">14px</output>
+    <button id="font-increase" type="button" aria-label="Increase editor font size">A+</button>
+    <button id="font-reset" type="button">Reset</button>
+  </div>
   <main>
     <section class="panel" id="html-panel">
       <h2><img src="assets/icons/html.svg" alt=""/><label for="html">index.html</label></h2>
