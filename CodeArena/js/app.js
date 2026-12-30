@@ -214,21 +214,52 @@ titleField.onblur = () => {
 // UNSAVED CHANGE PROTECTION
 // ------------------------------
 
-function confirmSwitch() {
-  if (!isDirty) return true;
+function askUnsavedAction() {
+  if (!isDirty) return 'none';
 
   const save = window.confirm(
     'You have unsaved changes.\n\n' +
-    'Press OK to save your current playground.\n' +
-    'Press Cancel to discard the changes and continue switching.'
+    'Press OK to save your changes.\n' +
+    'Press Cancel for more options.'
   );
 
   if (save) {
-    return saveCurrent();
+    return saveCurrent() ? 'save' : 'cancel';
   }
+
+  const discard = window.confirm(
+    'Discard your unsaved changes?\n\n' +
+    'Press OK to discard changes.\n' +
+    'Press Cancel to stay and continue editing.'
+  );
+
+  return discard ? 'discard' : 'cancel';
+}
+
+function confirmSwitch() {
+  const action = askUnsavedAction();
+
+  return action !== 'cancel';
+}
+
+function restoreCurrentProject() {
+  const savedProject = findProject(currentId);
+
+  if (!savedProject) return false;
+
+  populate(savedProject);
+  setSaveStatus(true, 'Saved version restored');
 
   return true;
 }
+
+// Warn users before closing or refreshing the page.
+window.addEventListener('beforeunload', event => {
+  if (!isDirty) return;
+
+  event.preventDefault();
+  event.returnValue = '';
+});
 
 // ------------------------------
 // SWITCH PLAYGROUNDS
@@ -255,7 +286,11 @@ projectSelect.onchange = () => {
 
   setSaveStatus(true, 'Saved playground loaded');
 
-  localStorage.setItem(activeStorageKey, currentId);
+  try {
+    localStorage.setItem(activeStorageKey, currentId);
+  } catch (error) {
+    console.error('Active playground could not be stored:', error);
+  }
 
   renderPreview({
     html: '<p>Playground loaded. Press Run to see your output.</p>',
@@ -300,6 +335,14 @@ byId('new-playground').onclick = () => {
 byId('rename-playground').onclick = () => {
   if (!currentId) return;
 
+  const action = askUnsavedAction();
+
+  if (action === 'cancel') return;
+
+  if (action === 'discard') {
+    restoreCurrentProject();
+  }
+
   openProjectDialog('rename');
 };
 
@@ -325,7 +368,11 @@ projectForm.addEventListener('submit', event => {
 
       setSaveStatus(true, 'New playground created');
 
-      localStorage.setItem(activeStorageKey, currentId);
+      try {
+        localStorage.setItem(activeStorageKey, currentId);
+      } catch (error) {
+        console.error('Active playground could not be stored:', error);
+      }
 
       renderPreview({
         html: '<p>Start writing your code!</p>',
@@ -402,7 +449,11 @@ byId('delete-playground').onclick = () => {
 
     setSaveStatus(true, 'Playground deleted');
 
-    localStorage.setItem(activeStorageKey, currentId);
+    try {
+      localStorage.setItem(activeStorageKey, currentId);
+    } catch (error) {
+      console.error('Active playground could not be stored:', error);
+    }
 
     updateProjectList();
 
@@ -436,6 +487,14 @@ byId('refresh').onclick = runCode;
 // ------------------------------
 
 byId('reset').onclick = () => {
+  const action = askUnsavedAction();
+
+  if (action === 'cancel') return;
+
+  if (action === 'discard') {
+    restoreCurrentProject();
+  }
+
   showDialog(
     'Reset playground?',
     'Replace the current playground title and all three editors with the starter example? Other playgrounds will remain unchanged.',
@@ -511,6 +570,7 @@ function start() {
 
     } catch (err) {
       console.error('Initial playground creation failed:', err);
+
       populate({
         id: 'temporary-default',
         title: starter.title,
@@ -526,7 +586,14 @@ function start() {
     }
   }
 
-  const savedActiveId = localStorage.getItem(activeStorageKey);
+  let savedActiveId = null;
+
+  try {
+    savedActiveId = localStorage.getItem(activeStorageKey);
+  } catch (err) {
+    console.error('Active playground could not be restored:', err);
+    error = true;
+  }
 
   const activeProject =
     playgrounds.find(project => project.id === savedActiveId) ||
@@ -538,7 +605,11 @@ function start() {
 
   setSaveStatus(true, error ? 'Restore warning' : '');
 
-  localStorage.setItem(activeStorageKey, currentId);
+  try {
+    localStorage.setItem(activeStorageKey, currentId);
+  } catch (err) {
+    console.error('Active playground could not be stored:', err);
+  }
 
   // Review saved code before executing it.
   if (
