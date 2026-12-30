@@ -39,6 +39,8 @@ for (const key of Object.keys(languages)) {
   writers[key] = bindEditor(key, activate, () => setSaveStatus(false));
 }
 
+bindWordWrap();
+
 function snapshot() {
   return {
     title: titleField.value.trim() || 'Untitled playground',

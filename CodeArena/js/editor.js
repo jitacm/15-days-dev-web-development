@@ -12,6 +12,28 @@ function editorStats(field) {
   };
 }
 
+function bindWordWrap() {
+  document.querySelectorAll('[data-wrap]').forEach(button => {
+    const id = button.dataset.wrap;
+    const field = byId(id);
+    const editor = field.closest('.editor');
+
+    button.addEventListener('click', () => {
+      const enabled = button.getAttribute('aria-pressed') !== 'true';
+
+      button.setAttribute('aria-pressed', String(enabled));
+      button.textContent = enabled ? 'Word Wrap: On' : 'Word Wrap: Off';
+      button.setAttribute(
+        'aria-label',
+        (enabled ? 'Disable' : 'Enable') +
+        ' word wrap for ' + id.toUpperCase() + ' editor'
+      );
+      field.wrap = enabled ? 'soft' : 'off';
+      editor.classList.toggle('word-wrap', enabled);
+    });
+  });
+}
+
 function bindEditor(id, activate, edited) {
   const field = byId(id);
   const numbers = byId(id + '-lines');
