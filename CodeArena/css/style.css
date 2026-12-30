@@ -1,0 +1,196 @@
+* { box-sizing: border-box; }
+[hidden], nav { display: none; }
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/1.5 system-ui, sans-serif;
+}
+header, .brand, .actions, button, footer, h2, .preview-bar, form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+header { background: var(--navigation); padding: 12px 18px; border-bottom: var(--rule); gap: 16px; }
+.brand { padding-right: 22px; border-right: var(--rule); font-size: 20px; font-weight: 750; letter-spacing: -.8px; }
+.brand img { width: 33px; }
+.title { position: relative; min-width: 0; flex: 0 1 230px; }
+.title img { position: absolute; width: 15px; top: 50%; right: 9px; transform: translateY(-50%); pointer-events: none; }
+#title {
+  width: 100%;
+  padding: 7px 30px 7px 9px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font: inherit;
+  font-weight: 550;
+  color: inherit;
+  text-overflow: ellipsis;
+}
+#title:hover, #title:focus { border-color: var(--border); }
+.actions { margin-left: auto; }
+button {
+  justify-content: center;
+  background: #212832;
+  border: var(--rule);
+  font: 550 13px system-ui, sans-serif;
+  min-height: 38px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { background: #303a48; }
+button img, h2 img { width: 17px; }
+#about, #refresh { background: transparent; border-color: transparent; padding-inline: 9px; }
+#about:hover, #refresh:hover { background: var(--border); }
+#run { color: #081c12; background: var(--run); border-color: transparent; padding-inline: 23px; font-weight: 750; }
+#run:hover { background: #4ade80; }
+:focus-visible { outline: 2px solid #8ac4ff; outline-offset: 2px; }
+#state, footer { color: #aab6c6; font-size: 12px; font-variant-numeric: tabular-nums; }
+#state::before, #local::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--js);
+  border-radius: 50%;
+  margin-right: 7px;
+  vertical-align: 1px;
+}
+.saved #state::before, .saved #local::before { background: var(--run); }
+footer { padding: 7px 18px; gap: 20px; background: var(--navigation); border-top: var(--rule); }
+#local { margin-left: auto; }
+#language { color: var(--accent); }
+dialog { width: min(410px, 92vw); background: var(--navigation); border: var(--rule); border-radius: 14px; color: inherit; padding: 24px; }
+dialog::backdrop { background: #0009; }
+dialog p { color: #c1cbda; }
+dialog form { justify-content: flex-end; margin-top: 24px; }
+#accept { background: #205bb9; }
+
+/* Multiple Playground Management */
+
+.project-manager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--nav, #161b22);
+  border-bottom: 1px solid var(--border, #30363d);
+  flex-wrap: wrap;
+}
+
+.project-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.project-selector label {
+  color: var(--muted, #8b949e);
+  font-size: 13px;
+}
+
+.project-selector select,
+#project-name {
+  padding: 9px 12px;
+  border: 1px solid var(--border, #30363d);
+  border-radius: 6px;
+  background: var(--editor, #111827);
+  color: var(--text, #e6edf3);
+  font: inherit;
+}
+
+.project-selector select {
+  min-width: 180px;
+  max-width: 240px;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.project-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-actions img {
+  width: 15px;
+  height: 15px;
+}
+
+#project-status {
+  font-size: 12px;
+  color: var(--muted, #8b949e);
+}
+
+#project-dialog {
+  width: min(400px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid var(--border, #30363d);
+  border-radius: 12px;
+  background: var(--nav, #161b22);
+  color: var(--text, #e6edf3);
+}
+
+#project-dialog::backdrop {
+  background: rgb(0 0 0 / 65%);
+  backdrop-filter: blur(3px);
+}
+
+#project-form {
+  display: grid;
+  gap: 14px;
+}
+
+#project-form h2 {
+  margin: 0;
+}
+
+#project-form label {
+  font-size: 14px;
+}
+
+#project-name {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.project-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+  .project-manager {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-selector {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .project-selector select {
+    width: 100%;
+    max-width: none;
+  }
+
+  .project-actions button {
+    flex: 1;
+    justify-content: center;
+  }
+}
