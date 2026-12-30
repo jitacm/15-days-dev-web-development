@@ -60,3 +60,19 @@ textarea::selection { background: #284b79; }
 .preview-bar h2 { font: 600 13px system-ui, sans-serif; }
 #refresh { font-size: 12px; min-height: 33px; color: #c2cfdf; }
 iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: white; color-scheme: light; }
+
+.panel h2 .download-file {
+  margin-left: auto;
+  min-height: 30px;
+  padding: 4px 10px;
+  color: #c2cfdf;
+  background: #212832;
+  border: 1px solid #3b4656;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.panel h2 .download-file:hover {
+  background: #303a48;
+  color: white;
+}

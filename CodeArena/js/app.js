@@ -111,3 +111,36 @@ function start() {
   if (error) showDialog('Could not restore', 'The saved data is unavailable or invalid. Saving the starter will replace the stored copy.');
 }
 start();
+
+document.querySelectorAll('[data-download]').forEach(button => {
+  button.addEventListener('click', () => {
+    const type = button.dataset.download;
+    const filenames = {
+      html: 'index.html',
+      css: 'style.css',
+      js: 'script.js'
+    };
+
+    const content = byId(type).value;
+    const mimeTypes = {
+      html: 'text/html;charset=utf-8',
+      css: 'text/css;charset=utf-8',
+      js: 'text/javascript;charset=utf-8'
+    };
+
+    const blob = new Blob([content], {
+      type: mimeTypes[type]
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = filenames[type];
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+});
