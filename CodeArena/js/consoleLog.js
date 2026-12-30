@@ -16,7 +16,7 @@ function createRun(id, code, htmlStart) {
   return {
     id,
     htmlStart,
-    received: 0,
+    received: { messages: 0, errors: 0 },
     lines: { html: countLines(code.html), js: countLines(code.js) }
   };
 }
@@ -35,9 +35,10 @@ function editorPosition({ file, line, column }, run) {
 function readConsoleMessage(data, run) {
   if (!run || !data || typeof data !== 'object' ||
       data.channel !== consoleChannel || data.run !== run.id) return null;
-  // One extra message carries the notice that the limit was reached.
-  if (run.received > consoleLimits.messages) return null;
-  run.received += 1;
+  const type = data.level === 'error' ? 'errors' : 'messages';
+  // Two extra messages carry the notices that a limit was reached.
+  if (run.received[type] >= consoleLimits[type] + (type === 'messages' ? 2 : 0)) return null;
+  run.received[type] += 1;
   if (data.kind === 'clear') return { kind: 'clear' };
   if (data.kind !== 'entry' || !consoleLevels.includes(data.level) ||
       typeof data.text !== 'string') return null;

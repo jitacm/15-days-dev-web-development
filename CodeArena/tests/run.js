@@ -60,9 +60,9 @@ test('Shortens text that is too long', () => {
 });
 test('Stops accepting messages after the limit', () => {
   const run = sampleRun();
-  let accepted = 0;
-  for (let i = 0; i < 1000; i++) if (readConsoleMessage(entry(), run)) accepted++;
-  equal(accepted, consoleLimits.messages + 1);
+  const accepted = level => Array.from({ length: 1000 },
+    () => readConsoleMessage(entry({ level }), run)).filter(Boolean).length;
+  equal([accepted('log'), accepted('error')], [consoleLimits.messages + 2, consoleLimits.errors]);
 });
 test('Maps positions to the editors', () => {
   const at = (file, line, column) => editorPosition({ file, line, column }, sampleRun());
@@ -197,10 +197,18 @@ test('console.clear is passed on', async () => {
     { until: messages => messages.length === 3 });
   equal(messages.map(message => message.kind), ['entry', 'clear', 'entry']);
 });
-test('A flood of messages ends with one notice', async () => {
-  const messages = await execute({ js: 'for (let i = 0; i < 5000; i++) console.log(i);' },
-    { until: messages => messages.length > consoleLimits.messages });
-  equal([messages.length, messages.at(-1).text], [consoleLimits.messages + 1, 'Console stopped after 300 messages in this run.']);
+test('An error after a flood of messages is still shown', async () => {
+  const messages = await execute({ js: 'for (let i = 0; i < 5000; i++) console.log(i);\nmissing();' },
+    { until: messages => messages.some(message => message.level === 'error') });
+  equal([messages.length, messages.at(-2).text], [consoleLimits.messages + 2,
+    'Further messages are hidden. This run reached the limit of 300.']);
+  equal(place(messages.at(-1)), ['js', 2]);
+});
+test('A flood of errors ends with one notice', async () => {
+  const messages = await execute({ js: 'for (let i = 0; i < 500; i++) console.error(i);\nconsole.log("end");' },
+    { until: messages => messages.some(message => message.text === 'end') });
+  equal([messages.length, messages.at(-2).text], [consoleLimits.errors + 2,
+    'Further errors are hidden. This run reached the limit of 50.']);
 });
 test('Markup in messages and source stays text', async () => {
   const [message] = await execute({ js: 'console.log("</script><img src=x onerror=alert(1)>");' });

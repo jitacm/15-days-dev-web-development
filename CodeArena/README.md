@@ -165,7 +165,7 @@ Technical references — [MDN iframe sandbox](https://developer.mozilla.org/en-U
 | Image, font, script or connection blocked by the policy | Warning with the address |
 | `console.clear` | Empties the list |
 
-Playground code can also post its own messages, so the parent treats them as untrusted. It accepts a message only when it comes from the preview frame, belongs to the current run and has a known type and level. Text is limited to 2,000 characters and is added as plain text. A run can send 300 messages, followed by one notice.
+Playground code can also post its own messages, so the parent treats them as untrusted. It accepts a message only when it comes from the preview frame, belongs to the current run and has a known type and level. Text is limited to 2,000 characters and is added as plain text. A run can send 300 messages and 50 errors. Errors are counted separately, so a loop that logs cannot hide a later error. A notice appears when a limit is reached.
 
 Each run records where the HTML editor starts in the child document and how many lines the sources have. Error positions are converted to editor lines, and positions outside the source are dropped. Links use the line numbers of the last run, so they can be off after you edit.
 

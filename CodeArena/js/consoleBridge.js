@@ -1,23 +1,25 @@
 'use strict';
 
 const consoleChannel = 'codearena-console';
-const consoleLimits = Object.freeze({ messages: 300, text: 2000, items: 40, depth: 3 });
+const consoleLimits = Object.freeze({ messages: 300, errors: 50, text: 2000, items: 40, depth: 3 });
 
 // Runs inside the sandboxed preview, before any playground code. preview.js
 // copies its source text into the child document, so it must not use anything
 // declared outside its own body.
 function previewConsole(channel, run, limits) {
   const post = parent.postMessage.bind(parent);
-  let sent = 0;
+  const sent = { messages: 0, errors: 0 };
 
   function send(message) {
-    if (sent > limits.messages) return;
-    sent += 1;
-    if (sent > limits.messages) {
+    // Errors have their own limit, so a loop that logs cannot hide them.
+    const type = message.level === 'error' ? 'errors' : 'messages';
+    if (sent[type] > limits[type]) return;
+    sent[type] += 1;
+    if (sent[type] > limits[type]) {
       message = {
         kind: 'entry',
         level: 'warn',
-        text: 'Console stopped after ' + limits.messages + ' messages in this run.'
+        text: 'Further ' + type + ' are hidden. This run reached the limit of ' + limits[type] + '.'
       };
     }
     post({ channel, run, ...message }, '*');
