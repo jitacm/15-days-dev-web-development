@@ -39,6 +39,32 @@ for (const key of Object.keys(languages)) {
   writers[key] = bindEditor(key, activate, () => setSaveStatus(false));
 }
 
+document.querySelectorAll('.copy-editor').forEach(button => {
+  button.addEventListener('click', async () => {
+    const editor = byId(button.dataset.copy);
+    const code = editor.value;
+
+    if (!code) {
+      button.textContent = 'Empty';
+      setTimeout(() => {
+        button.textContent = 'Copy';
+      }, 1500);
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(code);
+      button.textContent = 'Copied!';
+    } catch {
+      button.textContent = 'Failed';
+    }
+
+    setTimeout(() => {
+      button.textContent = 'Copy';
+    }, 1500);
+  });
+});
+
 function snapshot() {
   return {
     title: titleField.value.trim() || 'Untitled playground',
