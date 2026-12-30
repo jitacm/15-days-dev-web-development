@@ -26,6 +26,13 @@ h2 { margin: 0; font-size: 17px; }
   min-height: 42px;
   color: #bec9d8;
 }
+.panel h2 .line-numbers-toggle {
+  margin-left: auto;
+  min-height: 32px;
+  padding: 4px 9px;
+  font: 550 11px system-ui, sans-serif;
+  white-space: nowrap;
+}
 .panel.active h2 { box-shadow: inset 0 2px var(--accent); color: white; background: #1d2633; }
 .editor { display: flex; flex: 1; min-height: 0; }
 .gutter { flex: none; overflow: hidden; pointer-events: none; color: var(--muted); text-align: right; user-select: none; }

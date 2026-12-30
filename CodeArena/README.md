@@ -31,7 +31,7 @@ CodeArena keeps those inputs visible together on desktop and switches between th
 
 ## Functionality
 
-- Write HTML body markup, CSS rules and JavaScript in independently scrollable editors. Each has a coloured file heading, line numbers and a visible focus state.
+- Write HTML body markup, CSS rules and JavaScript in independently scrollable editors. Each has a coloured file heading, independently switchable line numbers and a visible focus state.
 - Insert two-space indentation with Tab. Inspect the active language, line, column and character count in the status bar.
 - Run the three sources in a sandboxed output frame. Refresh reruns the current editors and recreates the output state.
 - Rename and save a playground in the current browser. Reload the page to restore the saved source.
@@ -245,6 +245,9 @@ Desktop uses three equal editor columns above the preview. Code is 14px monospac
 | Click Shuffle three times | Berry punch, Forest walk, then Coastal dusk |
 | Focus each editor | Its accent line, language and counts become active |
 | Clear an editor and type a newline | Gutter displays lines 1 and 2 |
+| Hide HTML line numbers | HTML gutter disappears and its editor expands; CSS and JavaScript gutters remain visible |
+| Hide CSS and JavaScript line numbers | Each gutter toggles independently without affecting the other editors |
+| Show line numbers again | Gutter returns and line numbers remain synchronized while scrolling |
 | Scroll a long file horizontally and vertically | Gutter follows vertical movement only and other panes stay put |
 | Put the caret after B in two lines containing A then B | Line 2, column 2 and three characters including the newline |
 | Press Tab at the caret | Two spaces appear and the column advances by two |

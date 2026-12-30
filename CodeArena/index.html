@@ -39,25 +39,52 @@
   </nav>
   <main>
     <section class="panel" id="html-panel">
-      <h2><img src="assets/icons/html.svg" alt=""/><label for="html">index.html</label></h2>
+      <h2>
+        <img src="assets/icons/html.svg" alt=""/>
+        <label for="html">index.html</label>
+        <button class="line-numbers-toggle" id="html-line-numbers-toggle"
+          type="button" aria-controls="html-gutter" aria-pressed="true">
+          Hide numbers
+        </button>
+      </h2>
       <div class="editor">
-        <div class="gutter" aria-hidden="true"><pre id="html-lines"></pre></div>
+        <div class="gutter" id="html-gutter" aria-hidden="true">
+          <pre id="html-lines"></pre>
+        </div>
         <textarea id="html" aria-label="HTML editor" aria-describedby="keys" wrap="off"
           autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
       </div>
     </section>
     <section class="panel" id="css-panel">
-      <h2><img src="assets/icons/css.svg" alt=""/><label for="css">style.css</label></h2>
+      <h2>
+        <img src="assets/icons/css.svg" alt=""/>
+        <label for="css">style.css</label>
+        <button class="line-numbers-toggle" id="css-line-numbers-toggle"
+          type="button" aria-controls="css-gutter" aria-pressed="true">
+          Hide numbers
+        </button>
+      </h2>
       <div class="editor">
-        <div class="gutter" aria-hidden="true"><pre id="css-lines"></pre></div>
+        <div class="gutter" id="css-gutter" aria-hidden="true">
+          <pre id="css-lines"></pre>
+        </div>
         <textarea id="css" aria-label="CSS editor" aria-describedby="keys" wrap="off"
           autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
       </div>
     </section>
     <section class="panel" id="js-panel">
-      <h2><img src="assets/icons/js.svg" alt=""/><label for="js">script.js</label></h2>
+      <h2>
+        <img src="assets/icons/js.svg" alt=""/>
+        <label for="js">script.js</label>
+        <button class="line-numbers-toggle" id="js-line-numbers-toggle"
+          type="button" aria-controls="js-gutter" aria-pressed="true">
+          Hide numbers
+        </button>
+      </h2>
       <div class="editor">
-        <div class="gutter" aria-hidden="true"><pre id="js-lines"></pre></div>
+        <div class="gutter" id="js-gutter" aria-hidden="true">
+          <pre id="js-lines"></pre>
+        </div>
         <textarea id="js" aria-label="JavaScript editor" aria-describedby="keys" wrap="off"
           autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false"></textarea>
       </div>

@@ -37,6 +37,23 @@ for (const tab of tabs) {
 }
 for (const key of Object.keys(languages)) {
   writers[key] = bindEditor(key, activate, () => setSaveStatus(false));
+
+  const toggle = byId(key + '-line-numbers-toggle');
+  const gutter = byId(key + '-gutter');
+
+  toggle.addEventListener('click', () => {
+    const visible = toggle.getAttribute('aria-pressed') !== 'true';
+
+    gutter.hidden = !visible;
+    toggle.setAttribute('aria-pressed', String(visible));
+    toggle.textContent = visible ? 'Hide numbers' : 'Show numbers';
+    toggle.setAttribute(
+      'aria-label',
+      (visible ? 'Hide ' : 'Show ') + languages[key] + ' line numbers'
+    );
+  });
+
+  toggle.setAttribute('aria-label', 'Hide ' + languages[key] + ' line numbers');
 }
 
 function snapshot() {
