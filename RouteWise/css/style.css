@@ -99,3 +99,109 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   dt { font-size: 12px; }
   dd { font-size: 17px; }
 }
+
+#print-timetable {
+  display: block;
+  width: 100%;
+  margin-top: 20px;
+  padding: 12px 18px;
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  text-align: center;
+}
+
+#print-timetable:hover {
+  background: var(--ink);
+}
+
+@media print {
+  @page {
+    margin: 18mm;
+  }
+
+  body {
+    width: 100%;
+    margin: 0;
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+
+  header,
+  .hero,
+  .layout > section:first-child,
+  label,
+  #pickup,
+  #print-timetable,
+  footer,
+  noscript {
+    display: none !important;
+  }
+
+  .layout {
+    display: block;
+    margin: 0;
+  }
+
+  .schedule {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: white;
+    color: black;
+  }
+
+  .heading {
+    justify-content: flex-start;
+    margin-bottom: 20px;
+  }
+
+  .heading h2 {
+    font-size: 22pt;
+  }
+
+  .badge {
+    background: #333 !important;
+    color: white !important;
+    print-color-adjust: exact;
+  }
+
+  dl {
+    background: #eee;
+    color: black;
+    border: 1px solid #aaa;
+    print-color-adjust: exact;
+  }
+
+  dt,
+  dd,
+  dl div:last-child dd {
+    color: black;
+  }
+
+  dl div + div {
+    border-color: #aaa;
+  }
+
+  h3 {
+    margin-top: 24px;
+    border-bottom: 1px solid #999;
+    padding-bottom: 8px;
+  }
+
+  li {
+    break-inside: avoid;
+    color: black;
+  }
+
+  li:not(:last-child)::before {
+    border-color: #999;
+  }
+
+  li::after {
+    border-color: #333;
+  }
+}
