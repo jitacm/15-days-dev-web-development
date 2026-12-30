@@ -71,3 +71,63 @@ dialog::backdrop { background: #0009; }
 dialog p { color: #c1cbda; }
 dialog form { justify-content: flex-end; margin-top: 24px; }
 #accept { background: #205bb9; }
+
+/* Saved playground library */
+#library-dialog {
+  width: min(560px, 94vw);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.library-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.library-header h2 {
+  margin: 0;
+}
+
+#library-status {
+  color: #aab6c6;
+  font-size: 13px;
+}
+
+#playground-list {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.playground-card {
+  padding: 14px;
+  background: #212832;
+  border: var(--rule);
+  border-radius: 10px;
+}
+
+.playground-card h3 {
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+
+.playground-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.playground-actions button {
+  min-width: 75px;
+}
+
+.playground-actions button:last-child {
+  color: #ff9999;
+}
+
+#save-as {
+  width: 100%;
+  background: #205bb9;
+}

@@ -28,6 +28,10 @@
       <button id="about" aria-label="About CodeArena" title="About CodeArena"><img src="assets/icons/info.svg" alt=""></button>
       <button id="reset"><img src="assets/icons/reset.svg" alt="">Reset</button>
       <button id="save"><img src="assets/icons/save.svg" alt="">Save</button>
+      <button id="library">
+        <img src="assets/icons/save.svg" alt="">
+        My Playgrounds
+      </button>
       <button id="run"><img src="assets/icons/play.svg" alt="">Run</button>
     </div>
   </header>
@@ -84,5 +88,19 @@
       <button id="accept" value="accept">Close</button>
     </form>
   </dialog>
+  <dialog id="library-dialog" aria-labelledby="library-title">
+  <div class="library-header">
+    <h2 id="library-title">My Playgrounds</h2>
+    <button id="close-library" aria-label="Close library">Close</button>
+  </div>
+
+  <p id="library-status" role="status">
+    Your saved playgrounds will appear here.
+  </p>
+
+  <div id="playground-list" aria-label="Saved playgrounds"></div>
+
+  <button id="save-as">Save As New</button>
+</dialog>
 </body>
 </html>

@@ -34,7 +34,10 @@ CodeArena keeps those inputs visible together on desktop and switches between th
 - Write HTML body markup, CSS rules and JavaScript in independently scrollable editors. Each has a coloured file heading, line numbers and a visible focus state.
 - Insert two-space indentation with Tab. Inspect the active language, line, column and character count in the status bar.
 - Run the three sources in a sandboxed output frame. Refresh reruns the current editors and recreates the output state.
-- Rename and save a playground in the current browser. Reload the page to restore the saved source.
+- Create and save multiple named playgrounds in the current browser. Open My Playgrounds to view, load, or delete saved projects.
+- Save updates the active playground, while Save As New creates a separate copy.
+- Reload the page to restore the last active playground. Restored code is shown for review and runs only when you press Run.
+- Existing single-playground data is migrated to the new library format without intentionally deleting the legacy entry.
 - Reset the working copy to Palette Studio through a confirmation dialog. Use the information button for the keyboard and storage guide.
 
 ## Browser requirements and installation
@@ -60,9 +63,10 @@ In VS Code Explorer, right-click `index.html` and choose **Open with Live Server
 4. In **script.js**, write plain JavaScript without a script wrapper. The HTML is in the child document before this code runs.
 5. Press **Run**. On desktop, inspect the lower pane. On mobile or tablet, the Output tab opens automatically. Switching tabs alone preserves the current preview.
 6. Interact with the rendered component. Press **Refresh** in the output toolbar to execute the latest editor values again. This restarts the component and leaves the source untouched.
-7. Press **Save** to replace the local snapshot with all three text values and the title. Save does not run code. Confirm **Saved locally** before leaving.
-8. Reload the page. Review the restored source, then press Run. Edits made since the last successful save are discarded by a reload.
-9. Press **Reset** to inspect the confirmation. Cancel or Escape leaves the workspace intact. Confirming replaces the working copy with the starter and runs it. Save again only if you want that version stored.
+7. Press **Save** to update the currently active playground with the title and all three editor values. Confirm **Saved locally** before leaving.
+8. Open **My Playgrounds** to view saved projects. Choose **Load** to restore a project or **Delete** to remove it after confirmation. Use **Save As New** to create a separate playground.
+9. Reload the page to restore the last active playground. Review its source and press Run when you want to execute it.
+10. Press **Reset** to inspect the confirmation. Cancel or Escape leaves the workspace intact. Confirming loads the starter into the working copy. Saving after Reset creates a new playground rather than replacing the previously saved one.
 
 ### Keyboard controls
 
@@ -108,7 +112,7 @@ Press Run, then click Count taps twice. The displayed value becomes 2. Change th
 | Vanilla JavaScript ES6+ | DOM events, selection, editing, preview composition and storage |
 | Native DOM APIs | Element lookup, text assignment, range replacement and class toggling |
 | Sandboxed iframe | Independent output document for markup, styles and JavaScript |
-| LocalStorage | One JSON snapshot per browser profile and origin |
+| LocalStorage | Browser-local library of named playgrounds, active playground tracking and legacy snapshot migration |
 
 Deferred scripts run in document order. Utilities and starter data load first. Storage, editor and preview functions become available before the application controller initializes. The textareas hold the current source. The controller takes a fresh snapshot for Run and Save, so preview state and saved state can differ from the editing buffer.
 
@@ -116,7 +120,7 @@ Deferred scripts run in document order. Utilities and starter data load first. S
 
 ### Initialization and changes
 
-The controller binds each language ID to its own textarea and line gutter. The returned writer sets the starting value, moves the caret to the beginning and resets both scroll axes. The controller restores a valid stored object or loads the bundled example. Edits update the active panel, line numbers, status and unsaved indicator without executing the text.
+The controller binds each language ID to its own textarea and line gutter. The returned writer sets the starting value, moves the caret to the beginning and resets both scroll axes. The controller initializes the playground library, migrates a valid legacy snapshot when needed, restores the last active playground or loads the bundled example. Edits update the active panel, line numbers, status and unsaved indicator without executing the text.
 
 ### Synchronized line numbers
 
@@ -150,24 +154,19 @@ Technical references — [MDN iframe sandbox](https://developer.mozilla.org/en-U
 
 ## Local storage
 
-The parent stores a JSON string under `codearena.playground.v1`. A valid snapshot of the example above is shown below.
+CodeArena stores playground data in the browser's LocalStorage. Saved data remains available on the same browser profile and origin unless the site data is cleared.
 
-```json
-{
-  "title": "Tap counter",
-  "html": "<button id=\"tap\">Count taps</button>\n<output id=\"total\">0</output>",
-  "css": "body { font: 18px system-ui; padding: 24px; }\nbutton { padding: 12px; background: navy; color: white; }",
-  "js": "const total = document.querySelector('#total');\ndocument.querySelector('#tap').onclick = () => {\n  total.textContent = Number(total.textContent) + 1;\n};"
-}
-```
+The application uses three storage keys:
 
-Empty source fields are valid. For example, a markup-only document can be saved as follows.
+- `codearena.playgrounds.v1`: Stores the library as an array of named playgrounds. Each entry contains an ID, title, HTML, CSS and JavaScript.
+- `codearena.active-playground.v1`: Stores the ID of the currently active playground.
+- `codearena.playground.v1`: Legacy key containing the earlier single-playground snapshot. When the new library key does not exist, the application migrates this snapshot into the library and retains the legacy entry.
 
-```json
-{"title":"Greeting","html":"<h1>Hello</h1>","css":"","js":""}
-```
+Saving updates the active playground. Save As New creates a separate entry. The My Playgrounds dialog allows users to load or delete saved entries after confirmation.
 
-The loader checks that all four values are strings and the title is nonblank and within its length limit. Invalid data or inaccessible storage produces a warning and opens the starter. It does not automatically overwrite the previous entry. If saving fails, the editors retain their contents. Storage is local, unencrypted and shared with other scripts at the same origin. Clearing site data removes it.
+Restoring a playground does not execute its saved JavaScript automatically. Users must press Run to execute the preview.
+
+LocalStorage data is browser-local and is not encrypted by CodeArena. Clearing browser site data can remove saved playgrounds.
 
 ## Project structure
 
@@ -253,7 +252,15 @@ Desktop uses three equal editor columns above the preview. Code is 14px monospac
 | Edit markup without pressing Run | Previously rendered output stays intact |
 | Run the tap counter and click twice | The preview shows 2 |
 | Press Refresh | Counter returns to 0 and source stays unchanged |
-| Rename, save and reload | Title and all editors return. Run is required for restored code |
+| Save a named playground and reload | The saved title and all editor contents return. Run is required for restored code |
+| Save As New twice with different names | Both playgrounds appear separately in My Playgrounds |
+| Load different saved playgrounds | The selected title, HTML, CSS and JavaScript are restored |
+| Delete one playground after confirmation | Only the selected playground is removed |
+| Cancel a delete confirmation | The selected playground remains in the library |
+| Reload with multiple saved playgrounds | Saved entries remain available on the same browser origin |
+| Restore a playground containing JavaScript | The saved JavaScript does not execute until Run is pressed |
+| Migrate an existing legacy snapshot | The old snapshot is added to the new library and the legacy key remains |
+| Save after Reset | A new playground is created; the previous saved playground remains unchanged |
 | Enter markup-like text as the title | Title remains plain input text |
 | Cancel Reset | Source, title and preview remain intact |
 | Confirm Reset and reload without saving | Starter appears first, then the last saved copy returns on reload |

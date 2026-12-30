@@ -34,3 +34,36 @@
   header { padding-block: 2px; }
   .panel h2 { min-height: 32px; }
 }
+
+/* Multiple playgrounds on smaller screens */
+@media (max-width: 800px) {
+  #library {
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+
+  #library img {
+    width: 15px;
+  }
+
+  #library-dialog {
+    padding: 16px;
+  }
+
+  .playground-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 410px) {
+  #library {
+    gap: 4px;
+    padding-inline: 6px;
+    font-size: 11px;
+  }
+
+  .playground-actions button {
+    flex: 1;
+    min-width: 0;
+  }
+}
