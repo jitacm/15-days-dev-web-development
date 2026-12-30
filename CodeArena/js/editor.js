@@ -1,14 +1,15 @@
 'use strict';
 
 function editorStats(field) {
-  // Use the moving end of a selection, including backwards selections.
-  const index = field.selectionDirection === 'backward'
-    ? field.selectionStart : field.selectionEnd;
-  const prefix = field.value.slice(0, index);
+  const value = field.value;
+  const position = field.selectionStart;
+  const beforeCursor = value.slice(0, position);
+  const lines = beforeCursor.split('\n');
+
   return {
-    line: prefix.split('\n').length,
-    column: index - prefix.lastIndexOf('\n'),
-    count: field.value.length
+    line: lines.length,
+    column: lines[lines.length - 1].length + 1,
+    count: value.length
   };
 }
 
