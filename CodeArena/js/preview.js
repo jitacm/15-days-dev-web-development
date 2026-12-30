@@ -19,7 +19,9 @@ function scriptString(value) {
   return JSON.stringify(value).replace(/</g, '\\u003c');
 }
 
-function previewDocument({ html, css, js }) {
+// Load the console first so that it also covers scripts in the HTML editor.
+// The sourceURL names keep its frames apart from playground code in errors.
+function previewHead(css, runId) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -27,6 +29,10 @@ function previewDocument({ html, css, js }) {
 <meta http-equiv="Content-Security-Policy" content="${previewPolicy}">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+(${previewConsole})(${scriptString(consoleChannel)}, ${runId}, ${JSON.stringify(consoleLimits)});
+//# sourceURL=codearena-console.js
+</script>
 <script>
   {
     const sheet = document.createElement('style');
@@ -36,11 +42,15 @@ function previewDocument({ html, css, js }) {
 </script>
 </head>
 <body>
-${html}
+`;
+}
+
+function previewDocument({ html, css, js }, runId) {
+  return `${previewHead(css, runId)}${html}
 <script>
   {
     const program = document.createElement('script');
-    program.textContent = ${scriptString(js)};
+    program.textContent = ${scriptString(js + '\n//# sourceURL=script.js')};
     document.body.append(program);
   }
 </script>
@@ -48,11 +58,16 @@ ${html}
 </html>`;
 }
 
+let previewRuns = 0;
+
 function renderPreview(code) {
   const frame = byId('preview');
   if (frame.getAttribute('sandbox') !== 'allow-scripts') {
     showDialog('Preview blocked', 'The iframe sandbox configuration is invalid.');
     return;
   }
-  frame.srcdoc = previewDocument(code);
+  previewRuns += 1;
+  // The HTML editor starts on the last line of the head markup.
+  consolePanel.begin(createRun(previewRuns, code, countLines(previewHead(code.css, previewRuns))));
+  frame.srcdoc = previewDocument(code, previewRuns);
 }

@@ -1,0 +1,47 @@
+.output-body { display: flex; flex: 1; min-height: 0; }
+iframe { min-width: 0; }
+.preview-bar h2 { margin-right: auto; }
+#console-toggle { background: transparent; border-color: transparent; font-size: 12px; min-height: 33px; color: #c2cfdf; padding-inline: 9px; }
+#console-toggle:hover, #console-toggle[aria-expanded="true"] { background: var(--border); }
+#console-summary { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: #aab6c6; white-space: nowrap; }
+#console-summary.has-errors { color: #ff9a92; font-weight: 650; }
+#console-summary.has-warnings { color: var(--js); }
+#console {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 min(42%, 620px);
+  min-width: 0;
+  min-height: 0;
+  background: var(--editor);
+  border-left: var(--rule);
+}
+#console[hidden] { display: none; }
+.console-bar { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-bottom: var(--rule); }
+.console-bar button, .console-bar select { min-height: 30px; padding: 3px 10px; font-size: 12px; }
+.console-bar select { background: #212832; color: inherit; border: var(--rule); border-radius: 8px; font-family: inherit; }
+#console-empty { margin: 0; padding: 14px 12px; color: #aab6c6; font-size: 13px; }
+#console-list { flex: 1; min-height: 0; margin: 0; padding: 0; overflow: auto; list-style: none; font: 12px/1.6 var(--mono); }
+#console-list:focus-visible { outline-offset: -2px; }
+#console-list li { display: flex; align-items: baseline; gap: 10px; padding: 4px 12px; border-bottom: 1px solid #1f2937; }
+#console-list b { flex: 0 0 38px; font-weight: 600; color: var(--muted); }
+#console-list code { flex: 1; min-width: 0; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+#console-list span { color: #c2cfdf; }
+#console-list button { min-height: 24px; padding: 0 6px; background: transparent; border-color: transparent; color: #8ac4ff; font: inherit; text-decoration: underline; }
+#console-list .console-error { background: #3a1a1d; }
+#console-list .console-error b { color: #ff9a92; }
+#console-list .console-warn { background: #332b12; }
+#console-list .console-warn b { color: var(--js); }
+@media (max-width: 1024px) {
+  .output-body { flex-direction: column; }
+  #console { flex-basis: 45%; border-left: 0; border-top: var(--rule); }
+  .console-bar select { font-size: 16px; }
+  .console-bar button, .console-bar select, #console-list button { min-height: 44px; }
+}
+@media (max-width: 410px) {
+  .preview-bar { gap: 4px; }
+  .preview-bar img { display: none; }
+  .preview-bar h2 { padding-inline: 10px 4px; }
+  #console-list li { flex-wrap: wrap; gap: 2px 8px; }
+  #console-list code { flex-basis: 60%; }
+  #console-list button { margin-left: auto; }
+}
