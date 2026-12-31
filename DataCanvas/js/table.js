@@ -32,6 +32,20 @@ function paginate(data) {
   let page = 1;
   const limit = 20;
   const last = Math.ceil(data.rows.length / limit);
+  const compactToggle = get('compact-toggle');
+  const scroll = get('table').parentElement;
+
+  if (compactToggle) {
+    const compact = scroll.classList.contains('compact');
+    compactToggle.setAttribute('aria-pressed', String(compact));
+    compactToggle.textContent = compact ? 'Comfortable view' : 'Compact view';
+
+    compactToggle.onclick = () => {
+      const active = scroll.classList.toggle('compact');
+      compactToggle.setAttribute('aria-pressed', String(active));
+      compactToggle.textContent = active ? 'Comfortable view' : 'Compact view';
+    };
+  }
   function draw() {
     renderTable(data, (page - 1) * limit, limit);
     get('page').textContent = 'Page ' + page + ' of ' + last;

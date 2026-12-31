@@ -10,3 +10,23 @@ tbody tr:hover { background: #eff6ff; }
 tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
 .missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
 .pager { margin-top: 16px; font-size: 14px; gap: 8px; }
+
+/* Compact table view */
+.table-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#compact-toggle[aria-pressed="true"] {
+  background: var(--blue);
+  color: white;
+  border-color: transparent;
+}
+
+#loaded .scroll.compact td,
+#loaded .scroll.compact th {
+  padding: 6px 10px;
+  line-height: 1.3;
+}
