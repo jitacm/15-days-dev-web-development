@@ -32,6 +32,20 @@ function paginate(data) {
   let page = 1;
   const limit = 20;
   const last = Math.ceil(data.rows.length / limit);
+  const wrapToggle = get('wrap-toggle');
+  const scroll = get('table').parentElement;
+
+  if (wrapToggle) {
+    wrapToggle.setAttribute('aria-pressed', 'false');
+
+    wrapToggle.onclick = () => {
+      const noWrap = scroll.classList.toggle('no-wrap');
+
+      wrapToggle.setAttribute('aria-pressed', String(noWrap));
+      wrapToggle.textContent = noWrap ? 'Wrap text' : 'No wrap';
+    };
+  }
+
   function draw() {
     renderTable(data, (page - 1) * limit, limit);
     get('page').textContent = 'Page ' + page + ' of ' + last;
