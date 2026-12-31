@@ -133,4 +133,60 @@ function setupChart(data, stats) {
   generate.onclick = render;
   new ResizeObserver(() => { if (redraw) redraw(); }).observe(canvas.parentElement);
   render();
+
+  canvas.addEventListener('pointermove', event => {
+    if (canvas.hidden) return;
+
+    const rect = canvas.getBoundingClientRect();
+    const width = parseFloat(canvas.style.width);
+    const height = parseFloat(canvas.style.height);
+
+    const left = 96;
+    const right = width - 16;
+    const top = 24;
+    const bottom = height - 72;
+
+    const { bars } = summarize(data.rows, Number(x.value), Number(y.value));
+    const visible = bars.slice(0, 24);
+
+    if (!visible.length) return;
+
+    const low = Math.min(0, ...visible.map(bar => bar.value));
+    const high = Math.max(0, ...visible.map(bar => bar.value)) || (low === 0 ? 1 : 0);
+    const range = high - low;
+    const yAt = value => bottom - ((value - low) / range) * (bottom - top);
+    const zero = yAt(0);
+    const slot = (right - left) / visible.length;
+    const barWidth = Math.min(72, slot * 0.58);
+
+    const mouseX = event.clientX - rect.left;
+    const mouseY = event.clientY - rect.top;
+
+    const index = Math.floor((mouseX - left) / slot);
+    const bar = visible[index];
+
+    if (!bar) {
+      canvas.removeAttribute('title');
+      return;
+    }
+
+    const centerX = left + slot * (index + 0.5);
+    const barY = yAt(bar.value);
+
+    const insideBar =
+      mouseX >= centerX - barWidth / 2 &&
+      mouseX <= centerX + barWidth / 2 &&
+      mouseY >= Math.min(barY, zero) &&
+      mouseY <= Math.max(barY, zero);
+
+    if (insideBar) {
+      canvas.title = `${bar.label} | Mean: ${axisNumber(bar.value)}`;
+    } else {
+      canvas.removeAttribute('title');
+    }
+  });
+
+  canvas.addEventListener('pointerleave', () => {
+    canvas.removeAttribute('title');
+  });
 }
