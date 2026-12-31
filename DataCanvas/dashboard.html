@@ -22,7 +22,7 @@
 <body class="dashboard">
 <aside>
   <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">DataCanvas</a>
-  <nav>
+  <nav aria-label="Dashboard navigation">
     <a id="overview-link" href="#overview"><img src="assets/icons/grid.svg" alt="">Overview</a>
     <a href="dataset.html"><img src="assets/icons/table.svg" alt="">Dataset</a>
     <a id="chart-link" href="#visualization"><img src="assets/icons/chart.svg" alt="">Visualization</a>
@@ -57,7 +57,15 @@
         <button class="button" id="generate">Generate chart</button>
       </div>
       <p id="note" role="status"></p>
-      <div class="plot" tabindex="0" aria-label="Scrollable chart"><canvas id="chart" role="img" hidden></canvas></div>
+      <div class="plot" tabindex="0" role="region"
+     aria-label="Scrollable chart"
+     aria-describedby="chart-help">
+  <canvas id="chart" role="img" hidden></canvas>
+</div>
+<p id="chart-help" class="chart-help">
+  If the chart extends beyond the available width, scroll horizontally
+  to explore the remaining categories.
+</p>
     </section>
     <section class="card">
       <div class="tools"><h2>Data preview</h2><a href="dataset.html">View complete dataset →</a></div>
