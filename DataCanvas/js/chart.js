@@ -72,6 +72,18 @@ function drawBars(canvas, bars, xName, yName) {
     const y = yAt(bar.value);
     ctx.fillStyle = colors[index % colors.length];
     ctx.fillRect(x - barWidth / 2, Math.min(y, zero), barWidth, Math.abs(y - zero));
+
+    // Display the exact value above positive bars and below negative bars.
+    ctx.font = '600 11px system-ui';
+    ctx.fillStyle = '#0f172a';
+    ctx.fillText(
+      axisNumber(bar.value),
+      x,
+      bar.value < 0 ? y + 16 : y - 8,
+      slot - 8
+    );
+
+    ctx.font = '12px system-ui';
     ctx.fillStyle = '#334155';
     ctx.fillText(shortText(ctx, bar.label, slot - 10), x, bottom + 22);
   });
