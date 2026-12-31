@@ -1,0 +1,32 @@
+name: DataCanvas JavaScript tests
+
+on:
+  push:
+    branches:
+      - datacanvas/javascript-core-tests
+    paths:
+      - "DataCanvas/js/**"
+      - "DataCanvas/tests/**"
+      - ".github/workflows/datacanvas-javascript-tests.yml"
+  pull_request:
+    paths:
+      - "DataCanvas/js/**"
+      - "DataCanvas/tests/**"
+      - ".github/workflows/datacanvas-javascript-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Run DataCanvas core tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run JavaScript regression tests
+        run: node --test DataCanvas/tests/*.test.cjs

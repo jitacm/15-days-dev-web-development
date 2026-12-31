@@ -35,9 +35,10 @@ DataCanvas opens comma-separated files locally, reports their structure, present
 ## Objectives and features
 
 - **Import.** Select one local CSV or drop it into the import dialog. The file is read and validated before the active dataset changes. A bundled example uses the same parser.
-- **Inspect.** Four calculated cards show record count, column count, numerical columns and missing cells. The dashboard previews the first five records.
+- **Inspect.** Four calculated cards show record count, column count, numerical columns and missing cells. The dashboard previews the first five records and supports case-insensitive search across the dataset.
+- **Assess quality.** A completeness score reports populated cells, while per-column warnings identify missing values. Column insights show type, unique and missing counts, completeness, and numeric ranges and averages.
 - **Compare.** Select the grouping column and numerical measure. The chart shows one average per displayed category and explains how many incomplete rows were skipped.
-- **Read individual records.** The explorer shows filename, byte size, dimensions, row numbers, sticky headers and 20 records per page. Missing cells have a text badge.
+- **Read and export records.** The explorer shows filename, byte size, dimensions, row numbers, sticky headers and 20 records per page. Search results can be exported as a UTF-8 CSV with headers, escaped quotes, commas and line breaks preserved. Missing cells have a text badge.
 - **Retain control.** The browser remembers one active file across page loads. Clear dataset removes this browser copy after confirmation.
 
 ## Requirements and installation
@@ -61,7 +62,8 @@ In VS Code Explorer, right-click `index.html` and select **Open with Live Server
 4. Open **Visualization**. Select an X category such as Region and a Y measure such as Energy_Consumed_kWh. Press **Generate chart** after changing either selector.
 5. Read the axis labels and coverage note. Scroll horizontally to see additional bars on narrow screens.
 6. Select **View complete dataset**. Use Previous and Next to move between pages. Scroll horizontally for wide records. The row number excludes the header.
-7. Choose **Visualize** to return to the chart. To remove the active file, select **Clear dataset** on Dashboard and confirm.
+7. In the dataset explorer, search if needed and select **Export CSV** to download the matching records. The export includes the header row and uses a filename based on the imported dataset.  
+8. Choose **Visualize** to return to the chart. To remove the active file, select **Clear dataset** on Dashboard and confirm.
 
 ## Sample walkthrough
 
@@ -195,9 +197,13 @@ barHeight = absolute difference between y(value) and y(0)
 
 For a 592px chart with four categories, the slot is 120px and the first centre is x = 156. With a 0–100 range, 75 lands at y = 88. Its height is 192px. Bars start at the smaller screen coordinate of the value and baseline. Grid lines split the range into five equal intervals. A ResizeObserver redraws the chart and the backing resolution scales up to twice the CSS size. Long labels are shortened on the canvas. The table retains the full text.
 
-## Tables and pagination
+## Tables, search and pagination
 
-The preview renders up to five rows. The explorer uses 20 records per page. For one-based page p, the zero-based start is (p − 1) × 20. The slice stops before start + 20 or at the dataset end. Page count is the ceiling of R / 20. Page 3 therefore begins at record 41. Numbering remains continuous and boundary buttons are disabled. Headers and cells use DOM text properties so HTML-like input remains text.
+The dashboard preview and dataset explorer provide case-insensitive substring search across cell values. An empty query restores all rows; filtering does not mutate the original dataset. The explorer uses 20 records per page. For one-based page p, the zero-based start is (p − 1) × 20. The slice stops before start + 20 or at the dataset end. Page count is the ceiling of R / 20. Page 3 therefore begins at record 41. Numbering remains continuous and boundary buttons are disabled. Headers and cells use DOM text properties so HTML-like input remains text.
+
+## Data quality and column insights
+
+The dashboard calculates completeness as the percentage of non-empty data cells. Each column reports its own completeness percentage and missing-value count. Columns with missing values are listed as warnings; fully populated columns are marked complete. An empty dataset has a 0% score. Column profiles also report numeric or categorical type, unique values, and numeric minimum, maximum and mean where applicable. These are descriptive checks: they do not infer whether a value is correct for the real-world subject.
 
 ## Storage and privacy
 
@@ -249,6 +255,14 @@ An 8px spacing rhythm separates groups, with tighter spacing for controls. Inter
 
 ## Manual tests
 
+Run the automated JavaScript core tests from the `DataCanvas` directory with Node.js 20 or later:
+
+```bash
+node --test tests/*.test.cjs
+```
+
+The same command runs automatically in GitHub Actions when files under `DataCanvas/` change. The checklist below covers browser-only behaviour that the Node.js tests do not exercise.
+
 | Action | Expected result |
 | --- | --- |
 | Open a fresh Dashboard | Empty state with import and sample controls |
@@ -267,6 +281,8 @@ An 8px spacing rhythm separates groups, with tighter spacing for controls. Inter
 | Plot values −3 and 6 under two labels | Bars extend below and above the zero line |
 | Use 30 distinct X categories | Coverage note shows 24 of 30 groups |
 | Navigate the sample to page 15 | Records 281–300 appear and Next is disabled |
+| Search for a term and export CSV | Download contains only matching rows and the original headers |
+| Export values containing commas, quotes and line breaks | CSV quoting and escaped quotes preserve the original cell values |
 | Reload the explorer on the same origin | Active filename and records persist |
 | Cancel Clear and then confirm Clear | First the data remains, then the empty state appears |
 | Check 1440, 1280, 1024, 768, 390 and 360px widths | Navigation remains reachable and tables and charts scroll inside their containers |

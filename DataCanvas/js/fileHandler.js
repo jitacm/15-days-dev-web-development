@@ -11,6 +11,7 @@ function readFile(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onerror = () => reject(Error('Unable to read this file. Select it again.'));
+    reader.onabort = () => reject(Error('File reading was cancelled. Select it again.'));
     reader.onload = () => resolve({ name: file.name, size: file.size, text: reader.result });
     reader.readAsText(file, 'UTF-8');
   });
