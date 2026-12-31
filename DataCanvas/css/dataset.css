@@ -10,3 +10,26 @@ tbody tr:hover { background: #eff6ff; }
 tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
 .missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
 .pager { margin-top: 16px; font-size: 14px; gap: 8px; }
+
+/* Freeze the first column during horizontal scrolling */
+thead th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: #edf3fb;
+}
+
+tbody th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--white);
+}
+
+tbody tr:nth-child(even) > th:first-child {
+  background: var(--bg);
+}
+
+tbody tr:hover > th:first-child {
+  background: #eff6ff;
+}
