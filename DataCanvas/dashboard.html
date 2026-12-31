@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard · DataCanvas</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dataset.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/csvParser.js"></script>
+  <script defer src="js/statistics.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/fileHandler.js"></script>
+  <script defer src="js/table.js"></script>
+  <script defer src="js/chart.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="dashboard">
+<aside>
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">DataCanvas</a>
+  <nav>
+    <a id="overview-link" href="#overview"><img src="assets/icons/grid.svg" alt="">Overview</a>
+    <a href="dataset.html"><img src="assets/icons/table.svg" alt="">Dataset</a>
+    <a id="chart-link" href="#visualization"><img src="assets/icons/chart.svg" alt="">Visualization</a>
+    <button data-import><img src="assets/icons/upload.svg" alt="">Import CSV</button>
+    <a href="about.html"><img src="assets/icons/info.svg" alt="">About</a>
+  </nav>
+  <div class="current"><small>ACTIVE DATASET</small><strong id="side-file">No dataset</strong><span id="side-size"></span></div>
+</aside>
+<main class="workspace" id="overview">
+  <header class="tools">
+    <div><h1>Dashboard</h1><p id="filename">Local CSV workspace</p></div>
+    <div class="actions"><button data-import class="button">Import CSV</button><button data-sample>Load sample</button><button id="clear" disabled>Clear dataset</button></div>
+  </header>
+<section class="card empty" id="empty" hidden>
+  <img src="assets/images/empty-dataset.webp" alt="Document sheets floating above an empty data container">
+  <h2>No dataset loaded</h2>
+  <p>Import a CSV or try the renewable energy example to see records here.</p>
+  <div class="actions"><button class="button" data-import>Import CSV</button><button data-sample>Load sample</button></div>
+</section>
+  <div id="loaded" hidden>
+    <section class="stats" aria-label="Summary">
+      <div class="card"><img src="assets/icons/table.svg" alt="">Total records<strong id="records"></strong></div>
+      <div class="card"><img src="assets/icons/grid.svg" alt="">Total columns<strong id="columns"></strong></div>
+      <div class="card"><img src="assets/icons/number.svg" alt="">Numerical columns<strong id="numerical"></strong></div>
+      <div class="card"><img src="assets/icons/missing.svg" alt="">Missing values<strong id="missing"></strong></div>
+    </section>
+    <section class="card" id="visualization">
+      <h2>Category comparison</h2>
+      <div class="filters">
+        <label>X axis · Category<select id="x"></select></label>
+        <label>Y axis · Measure<select id="y"></select></label>
+        <button class="button" id="generate">Generate chart</button>
+      </div>
+      <p id="note" role="status"></p>
+      <div class="plot" tabindex="0" aria-label="Scrollable chart"><canvas id="chart" role="img" hidden></canvas></div>
+    </section>
+    <section class="card">
+      <div class="tools"><h2>Data preview</h2><a href="dataset.html">View complete dataset →</a></div>
+      <div class="scroll" tabindex="0"><table id="table" aria-label="First five records"></table></div>
+    </section>
+  </div>
+</main>
+<button id="alert" hidden title="Dismiss message" aria-live="assertive"></button>
+<dialog id="importer" aria-labelledby="import-title">
+  <form method="dialog"><h2 id="import-title">Import CSV</h2><button aria-label="Close import">×</button></form>
+  <div id="drop">
+    <img src="assets/images/dataset-upload.webp" alt="Spreadsheet and blue upload arrow">
+    <strong>Drop a CSV file here</strong>
+    <p>UTF-8 · Comma-separated · Up to 2 MiB</p>
+    <button class="button" id="pick">Browse files</button>
+    <input id="file" type="file" accept=".csv,text/csv" hidden>
+  </div>
+  <p>A successful import replaces the current dataset in this browser.</p>
+  <p id="problem" role="alert"></p>
+</dialog>
+</body>
+</html>

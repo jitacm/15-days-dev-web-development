@@ -1,0 +1,209 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dataset · DataCanvas</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dataset.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/csvParser.js"></script>
+  <script defer src="js/statistics.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/fileHandler.js"></script>
+  <script defer src="js/table.js"></script>
+  <script defer src="js/chart.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+
+<body class="dataset">
+
+<header class="wrap site">
+  <a class="brand" href="index.html">
+    <img src="assets/logo.svg" alt="">
+    DataCanvas
+  </a>
+
+  <button id="menu" aria-controls="nav" aria-expanded="false">
+    Menu
+  </button>
+
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="about.html">About</a>
+  </nav>
+
+  <a class="button" href="dashboard.html">Open dashboard ↗</a>
+</header>
+
+<main class="wrap explorer">
+
+  <div class="tools">
+    <div>
+      <h1>Dataset explorer</h1>
+      <p id="filename">Local records</p>
+    </div>
+
+    <button class="button" data-import>Import CSV</button>
+  </div>
+
+  <section class="card empty" id="empty" hidden>
+    <img src="assets/images/empty-dataset.webp"
+         alt="Document sheets floating above an empty data container">
+
+    <h2>No dataset loaded</h2>
+    <p>Import a CSV or try the renewable energy example to see records here.</p>
+
+    <div class="actions">
+      <button class="button" data-import>Import CSV</button>
+      <button data-sample>Load sample</button>
+    </div>
+  </section>
+
+  <section class="card" id="loaded" hidden>
+
+    <div class="tools">
+      <strong id="meta"></strong>
+      <a href="dashboard.html#visualization">Visualize →</a>
+    </div>
+
+    <!-- Dataset search and filtering -->
+    <section class="dataset-controls" aria-label="Dataset search and filtering">
+
+      <div class="control-heading">
+        <div>
+          <h2>Explore records</h2>
+          <p>Search, filter and sort your dataset.</p>
+        </div>
+        <button type="button" id="reset-view">
+          Reset all
+        </button>
+      </div>
+
+      <div class="control-grid">
+
+        <div class="control-group">
+          <label for="dataset-search">Search records</label>
+          <input
+            type="search"
+            id="dataset-search"
+            placeholder="Search across all columns..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="filter-column">Filter by column</label>
+          <select id="filter-column">
+            <option value="">Select column</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="filter-value">Filter value</label>
+          <input
+            type="text"
+            id="filter-value"
+            placeholder="Enter value..."
+            autocomplete="off"
+          >
+        </div>
+
+        <div class="control-group">
+          <label for="sort-column">Sort by column</label>
+          <select id="sort-column">
+            <option value="">Select column</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label for="sort-direction">Sort direction</label>
+          <select id="sort-direction">
+            <option value="asc">Ascending ↑</option>
+            <option value="desc">Descending ↓</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="filter-actions">
+        <button type="button" class="button" id="apply-filter">
+          Apply filter
+        </button>
+
+        <p id="result-count" role="status" aria-live="polite">
+          Showing all records
+        </p>
+      </div>
+
+    </section>
+
+    <!-- Dataset table -->
+    <div class="scroll" tabindex="0">
+      <table id="table" aria-label="Dataset records"></table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pager">
+      <button id="prev">Previous</button>
+      <span id="page" role="status"></span>
+      <button id="next">Next</button>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.svg" alt="">
+      DataCanvas
+    </a>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="dataset.html">Dataset</a>
+      <a href="about.html">About</a>
+    </nav>
+
+    <small>JIT ACM Student Chapter · 15 Days Dev Challenge 2026</small>
+  </div>
+</footer>
+
+<button id="alert" hidden title="Dismiss message" aria-live="assertive"></button>
+
+<dialog id="importer" aria-labelledby="import-title">
+
+  <form method="dialog">
+    <h2 id="import-title">Import CSV</h2>
+    <button aria-label="Close import">×</button>
+  </form>
+
+  <div id="drop">
+    <img src="assets/images/dataset-upload.webp"
+         alt="Spreadsheet and blue upload arrow">
+
+    <strong>Drop a CSV file here</strong>
+    <p>UTF-8 · Comma-separated · Up to 2 MiB</p>
+
+    <button class="button" id="pick">Browse files</button>
+    <input id="file" type="file" accept=".csv,text/csv" hidden>
+  </div>
+
+  <p>A successful import replaces the current dataset in this browser.</p>
+  <p id="problem" role="alert"></p>
+
+</dialog>
+
+</body>
+</html>

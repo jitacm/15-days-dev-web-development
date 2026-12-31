@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About · DataCanvas</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/dataset.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script defer src="js/utils.js"></script>
+  <script defer src="js/csvParser.js"></script>
+  <script defer src="js/statistics.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/fileHandler.js"></script>
+  <script defer src="js/table.js"></script>
+  <script defer src="js/chart.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body class="about">
+<header class="wrap site">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">DataCanvas</a>
+  <button id="menu" aria-controls="nav" aria-expanded="false">Menu</button>
+  <nav id="nav">
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="dataset.html">Dataset</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a class="button" href="dashboard.html">Open dashboard ↗</a>
+</header>
+<main class="wrap about-page">
+  <section class="split">
+    <div><div class="eyebrow">About DataCanvas</div>
+      <h1>Explore a spreadsheet without writing code.</h1>
+      <p>DataCanvas helps students and researchers check the structure of a CSV and compare the average values of categories before drawing conclusions.</p>
+      <button class="button" data-import>Import dataset</button>
+    </div>
+    <img src="assets/images/dataset-upload.webp" alt="Floating spreadsheet with a blue upload arrow and data blocks">
+  </section>
+  <article class="card">
+    <h2>Supported files</h2>
+    <p>Use a comma-separated UTF-8 .csv file up to 2 MiB, with unique nonempty headers, at most 200 columns and 100,000 data cells. Quote fields containing commas or newlines. Use two quotes for a literal quote inside a quoted value.</p>
+    <h2>Local processing and privacy</h2>
+    <p>FileReader reads your file in this browser. JavaScript parses rows and calculates the statistics. Canvas draws the chart. The app sends no imported records to a server.</p>
+    <p>IndexedDB retains one active dataset for this site in your browser profile. Loading a sample or another valid file replaces it. Use Clear dataset on the dashboard before leaving a shared device. Clearing browser site data also removes the copy.</p>
+    <h2>Project</h2>
+    <p>Built with HTML5, CSS3 and vanilla JavaScript for the JIT ACM Student Chapter’s 15 Days Dev Challenge 2026. The energy records are synthetic educational examples.</p>
+  </article>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/logo.svg" alt="">DataCanvas</a>
+  <nav><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="dataset.html">Dataset</a><a href="about.html">About</a></nav>
+  <small>JIT ACM Student Chapter · 15 Days Dev Challenge 2026</small>
+</div></footer>
+<button id="alert" hidden title="Dismiss message" aria-live="assertive"></button>
+<dialog id="importer" aria-labelledby="import-title">
+  <form method="dialog"><h2 id="import-title">Import CSV</h2><button aria-label="Close import">×</button></form>
+  <div id="drop">
+    <img src="assets/images/dataset-upload.webp" alt="Spreadsheet and blue upload arrow">
+    <strong>Drop a CSV file here</strong>
+    <p>UTF-8 · Comma-separated · Up to 2 MiB</p>
+    <button class="button" id="pick">Browse files</button>
+    <input id="file" type="file" accept=".csv,text/csv" hidden>
+  </div>
+  <p>A successful import replaces the current dataset in this browser.</p>
+  <p id="problem" role="alert"></p>
+</dialog>
+</body>
+</html>
