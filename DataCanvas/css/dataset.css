@@ -1,0 +1,12 @@
+.explorer { margin-block: 32px 64px; min-height: 60vh; }
+.scroll { overflow: auto; max-height: 62vh; border: var(--line); border-radius: 12px; margin-top: 16px; }
+table { border-spacing: 0; width: 100%; text-align: left; font-size: 14px; font-variant-numeric: tabular-nums; }
+td,th { padding: 12px 16px; border-bottom: var(--line); white-space: pre-wrap; min-width: 96px; max-width: 360px; overflow-wrap: anywhere; }
+th { font-weight: 600; }
+thead th { position: sticky; top: 0; z-index: 1; color: #334155; background: #edf3fb; }
+th:first-child { min-width: 56px; color: var(--muted); }
+tbody tr:nth-child(even) { background: var(--bg); }
+tbody tr:hover { background: #eff6ff; }
+tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
+.missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
+.pager { margin-top: 16px; font-size: 14px; gap: 8px; }
