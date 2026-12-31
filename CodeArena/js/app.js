@@ -66,7 +66,34 @@ byId('save').onclick = () => {
     showDialog('Save failed', 'Your code is still in the editors. Check storage permission and available space before retrying.');
   }
 };
-
+byId('download').onclick = () => {
+  const data = snapshot();
+  const content = [
+    '<!DOCTYPE html>',
+    '<html>',
+    '<head>',
+    '<meta charset="UTF-8">',
+    '<title>' + data.title + '</title>',
+    '<style>',
+    data.css,
+    '</style>',
+    '</head>',
+    '<body>',
+    data.html,
+    '<script>',
+    data.js,
+    '<\/script>',
+    '</body>',
+    '</html>'
+  ].join('\n');
+  const blob = new Blob([content], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = data.title.trim().replace(/\s+/g, '-').toLowerCase() + '.html';
+  link.click();
+  URL.revokeObjectURL(url);
+};
 function runCode() {
   renderPreview(snapshot());
   switchPanel('output');
