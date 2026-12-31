@@ -31,7 +31,6 @@ The suggestions below describe future work. Difficulty is a planning estimate.
 | Capacity-based filtering | Use an expected guest count to narrow the grid. | Hide venues too small for a specified party. | script.js, data.js | Beginner |
 | Advanced sorting | Offer primary and secondary sort keys. | Rank venues by cost and capacity together. | script.js, data.js | Beginner |
 | Interactive availability calendar | Show local occupancy by venue and month. | Distinguish reserved dates from open periods for a hall. | index.html, script.js | Advanced |
-| Favourite venues | Save selected venue references in a separate list. | Collect preferred venues in a shortlist. | index.html, script.js | Intermediate |
 | Venue comparison | Present selected venue facts in aligned rows. | Review rates and facilities side by side. | script.js, data.js | Intermediate |
 | Booking cancellation | Add a confirmed removal action to booking history. | Release occupied dates after confirming cancellation. | index.html, script.js | Intermediate |
 | Booking modification | Allow controlled changes to reservation details. | Correct guest counts while respecting capacity. | index.html, script.js | Intermediate |
@@ -104,6 +103,20 @@ Open `index.html` directly or use VS Code Live Server. Run these regression chec
 - Try 351 guests at Ivory Court and expect rejection.
 - Book three days for 100 guests at Ivory Court and verify ₹2,55,000 after reload.
 - Try starting another rental on the third day. Expect a conflict. Starting on the fourth day should work.
+
+### Favourite venues tests
+
+- Add a venue to favourites and verify its button shows the active state.
+- Remove a venue from favourites and verify the state is updated.
+- Switch between All Venues and Favourites views.
+- Refresh the page and verify favourite selections persist.
+- Verify the Favourites view works with existing venue filters.
+- Remove the last favourite and verify the empty-state message appears.
+- Switch back to All Venues and verify the venue listing works normally.
+- Confirm that existing booking functionality remains operational.
+
+Favourite selections are stored locally using the `venuebook.favourites.v1` LocalStorage key.
+The application also listens for storage changes to keep favourite data synchronized across tabs.
 
 Repeat with keyboard navigation, a narrow screen and the network disabled. Note any browser-specific limits in the pull request.
 

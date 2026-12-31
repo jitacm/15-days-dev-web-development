@@ -19,12 +19,32 @@ Make daily rates easy to compare and prevent conflicting local reservations.
 ## Existing features
 
 - Featured venue, category grid and facility lists
+- Venue search by name with case-insensitive partial matching
+- Location dropdown populated from available venue cities
+- Location filtering works together with category filters and venue-name search
+- All Locations resets the city filter
+- Search works together with category filters and includes a clear option
+- Minimum and maximum daily rental price filters using existing daily rates
+- Clear Price Filter resets both price inputs while preserving other active filters
+- Price filtering works together with venue-name search, location and category filters
+- Expected guest capacity filter displays only venues that can accommodate the entered guest count
+- Clear Capacity Filter resets the capacity input while preserving other active filters
+- Capacity filtering works together with venue-name search, location, price and category filters
+- Helpful messages for invalid filter values and no matching venues
 - Date, event type, guest and rental inputs with a live quote
 - Local confirmations, conflict detection and booking history
+- Add and remove favourite venues using dedicated buttons on venue cards
+- Switch between All Venues and Favourites views
+- Save favourite selections in LocalStorage and restore them after refresh
+- Combine the Favourites view with existing venue filters
+- Show helpful empty-state messages when no favourite venues are available
+- Contact section with project information and a link to the official challenge repository
+- Responsive footer with project attribution and repository link
+
 
 ## Technology stack
 
-HTML5 provides the structure for the reservation summary. CSS Grid, Flexbox and media queries adapt the layout to small screens. Vanilla JavaScript handles rental dates and capacity checks. LocalStorage keeps saved records in this browser.
+HTML5 provides the structure for the reservation summary. CSS Grid, Flexbox and media queries adapt the layout to small screens. Vanilla JavaScript handles venue filtering, rental dates, capacity checks and booking validation. LocalStorage keeps saved records in this browser.
 
 ## Concepts covered
 
@@ -48,8 +68,8 @@ VenueBook/
 ## File descriptions
 
 - `index.html` defines the controls and the reservation summary.
-- `style.css` sets typography, spacing, colors and responsive breakpoints.
-- `script.js` handles rental dates and capacity checks.
+- `style.css` sets typography, spacing, colors, responsive breakpoints and search, location, price and capacity filter layouts.
+- `script.js` handles venue search, category, location, price and guest capacity filtering, favourite venues, rental dates and booking validation.
 - `data.js` supplies local listing objects before the main script runs.
 - `assets/` contains the tab icon and local listing illustrations.
 - `README.md` explains usage and testing. `CONTRIBUTING.md` covers proposed work and review.
@@ -165,19 +185,14 @@ This simulation makes no real reservations or payments. Storage is local to a br
 
 ## Future enhancements
 
-Locate fictional halls by partial name. Browse venues in a selected city. Find rentals within a daily rate range. These are proposed extensions.
+Add advanced sorting and improved venue comparison tools.
 
 ## Contribution opportunities
 
 Multiple features, fixes, design improvements, performance changes and documentation updates are welcome. You can also propose ideas beyond this list.
 
-- **Venue search functionality** — Locate fictional halls by partial name.
-- **Location-based filtering** — Browse venues in a selected city.
-- **Price range filtering** — Find rentals within a daily rate range.
-- **Capacity-based filtering** — Hide venues too small for a specified party.
 - **Advanced sorting** — Rank venues by cost and capacity together.
 - **Interactive availability calendar** — Distinguish reserved dates from open periods for a hall.
-- **Favourite venues** — Collect preferred venues in a shortlist.
 - **Venue comparison** — Review rates and facilities side by side.
 - **Booking cancellation** — Release occupied dates after confirming cancellation.
 - **Booking modification** — Correct guest counts while respecting capacity.
@@ -211,11 +226,75 @@ Multiple features, fixes, design improvements, performance changes and documenta
 
 ## Testing guidelines
 
+### Venue search tests
+
+- Search `ivory` and verify that Ivory Court appears.
+- Search `COURT` to verify case-insensitive matching.
+- Search `ivor` to verify partial name matching.
+- Search `xyz123` and verify the helpful no-results message.
+- Clear the search and verify that all venues in the selected category return.
+- Search for a venue while a category filter is active and verify that both filters work together.
+
+### Price range filter tests
+
+- Leave both price inputs empty and verify that all 12 venues appear.
+- Set minimum to 18000 and maximum to 42000. Verify that Slate Forum, Olive Terrace and Marigold Green appear.
+- Set minimum to 32000 and leave maximum empty. Verify that only venues priced at ₹32,000 or above appear.
+- Leave minimum empty and set maximum to 15500. Verify that Juniper Room, Amber Studio, Cedar Steps and Cove Theatre appear.
+- Set minimum to 42000 and maximum to 18000. Verify the invalid-range message and no venue cards.
+- Select Clear Price Filter. Verify that both price inputs become empty and other active filters remain unchanged.
+- Combine price filtering with venue-name search, location and category filters. Verify that all filters work together.
+- Apply a combination with no matching venues and verify the helpful no-results message.
+
+### Location filter tests
+
+- Select Nagpur and verify that Slate Forum and Marigold Green appear.
+- Select Pune and verify that Olive Terrace and Amber Studio appear.
+- Select All Locations and verify that all 12 venues return.
+- Combine Nagpur with Conference halls and verify that only Slate Forum appears.
+- Combine Nagpur with the search term `marigold` and verify that Marigold Green appears.
+- Search `olive` while Nagpur is selected and verify the helpful no-results message.
+- Clear the search while Nagpur is selected and verify that both Nagpur venues return.
+- Change the location while a category filter is active and verify that both filters work together.
+
+### Guest capacity filter tests
+
+- Leave the capacity input empty and verify that all 12 venues appear when no other filters are active.
+- Enter 200 and verify that Ivory Court, Clay Pavilion, Rose Arcade, Marigold Green, Harbour Hall and Loom House appear.
+- Enter 350 and verify that Ivory Court, Clay Pavilion, Rose Arcade and Loom House appear.
+- Enter 700 and verify the helpful no-results message.
+- Enter 0, a negative value and a decimal value; verify the validation message.
+- Select Clear Capacity Filter and verify that all eligible venues return while other active filters remain unchanged.
+- Combine capacity filtering with venue-name search, location, category and price filters; verify that all filters work together.
+
+### Favourite venues tests
+
+- Add a venue to favourites and verify its button shows the active state.
+- Remove a venue from favourites and verify the state is updated.
+- Switch between All Venues and Favourites views.
+- Refresh the page and verify favourite selections persist.
+- Verify the Favourites view works with existing venue filters.
+- Remove the last favourite and verify the empty-state message appears.
+- Switch back to All Venues and verify the venue listing works normally.
+- Confirm that existing booking functionality remains operational.
+
+Favourite selections are stored locally using the `venuebook.favourites.v1` LocalStorage key.
+
+### Booking regression tests
+
 - Try 351 guests at Ivory Court and expect rejection.
 - Book three days for 100 guests at Ivory Court and verify ₹2,55,000 after reload.
 - Try starting another rental on the third day. Expect a conflict. Starting on the fourth day should work.
 
-Repeat the workflow offline and at mobile, tablet and desktop widths. Check keyboard focus, readable text, local assets and the browser console.
+### Contact and footer tests
+
+- Select Contact in the navigation and verify that the page moves to the Contact section.
+- Open the repository link and verify that it points to the official JIT ACM challenge repository.
+- Verify that the footer displays VenueBook project attribution and the repository link.
+- Check the Contact section and footer at 320px, 768px and 1366px widths.
+- Use Tab to navigate to the Contact and footer links, then press Enter to activate them.
+
+Repeat the workflow offline and at mobile, tablet and desktop widths (320px, 768px and 1366px). Check keyboard focus, readable text, local assets and the browser console.
 
 ## Troubleshooting
 
@@ -257,3 +336,53 @@ Keep examples fictional and omit credentials, local browser data and unrelated f
 ## Acknowledgements and asset attribution
 
 Prepared for the JIT ACM student developer community. All SVG artwork in this folder is original project artwork. No external image or font service is required.
+
+## Guest Capacity Filter — Testing Report
+
+**Testing method:** Manual browser testing using the local VenueBook application.
+
+### Functional tests
+
+| Test | Expected result | Observed result |
+|---|---|---|
+| No capacity filter | All 12 venues displayed | 12 venues displayed |
+| Enter 200 guests | Only venues with sufficient capacity | 6 venues displayed |
+| Enter 350 guests | Only venues with sufficient capacity | 4 venues displayed, including Ivory Court |
+| Enter 700 guests | Helpful no-results message | Correct message displayed |
+| Clear capacity filter | Restore matching venues | All 12 venues restored |
+| Clear capacity with location active | Preserve other active filters | Location filter remained active |
+| Enter 0, -5 or 10.5 | Reject invalid guest count | Validation message displayed |
+| Combine category and capacity | Apply both filters together | Correct filtered results displayed |
+
+### Booking regression tests
+
+| Test | Expected result | Observed result |
+|---|---|---|
+| 351 guests at Ivory Court | Reject booking above venue capacity | Booking rejected |
+| 100 guests for 3 days at Ivory Court | Total of ₹2,55,000 | Correct total displayed |
+| Reload after booking | Retain saved booking | Booking remained available |
+| Conflicting booking on the same dates | Reject conflicting reservation | Booking rejected |
+
+### Responsive and browser checks
+
+- Tested viewport widths: 320px, 768px and 1366px.
+- Responsive layout checked at all three widths.
+- Browser console checked after reload; no red errors were observed.
+
+**Note:** These results are from manual testing of the local application.
+
+## Additional Filter Testing Report
+
+**Testing method:** Manual testing in the local browser.
+
+| Test | Observed result |
+|---|---|
+| Search for `xyz123` | No matching venues found. The message "No venues found. Try another name, location, category, price range or guest count." appeared. |
+| Select Nagpur location | Slate Forum and Marigold Green appeared. |
+| Set minimum and maximum price to ₹85,000 | Ivory Court appeared. |
+| Set minimum price to ₹90,000 and maximum price to ₹85,000 | After a hard refresh (`Ctrl+Shift+R`), the invalid price-range message appeared. |
+| Clear Price Filter | Price inputs were cleared and venues reappeared. |
+| Set guest capacity to 351 | Ivory Court was not displayed; 3 venues were shown. |
+| Clear Capacity Filter | The capacity filter was cleared. |
+
+**Note:** During invalid price-range testing, stale results appeared initially. After a hard refresh, the invalid-range message appeared.

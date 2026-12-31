@@ -120,7 +120,16 @@ function save(record, records) {
     }
 }
 plan.oninput = updateEstimate
-window.addEventListener('storage', () => display(readRecords()))
+window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+        display(readRecords());
+    }
+
+    if (event.key === favouritesKey || event.key === null) {
+        favouriteIds = readFavourites();
+        renderVenues();
+    }
+});
 display(readRecords())
 updateEstimate()
 
@@ -144,26 +153,242 @@ function describe(item) {
     byId('details').showModal()
 }
 
-function filter(category) {
-    for (const button of byId('filters').children) button.setAttribute('aria-pressed', button.textContent === category)
-    const grid = byId('cards')
-    grid.replaceChildren()
-    for (const item of venues) {
-        if (category !== 'All' && item.category !== category) continue
-        const card = element('article')
-        card.className = 'card'
-        const body = element('div')
-        const tag = element('span', subtitle(item))
-        tag.className = 'tag'
-        const info = element('p', summary(item))
-        info.className = 'price'
-        const button = element('button', 'View venue →')
-        button.setAttribute('aria-label', 'View venue → · ' + item.name)
-        button.onclick = () => describe(item)
-        body.append(tag, element('h3', item.name), element('p', item.description), info, button)
-        card.append(photo(item), body)
-        grid.append(card)
+let activeCategory = 'All';
+// Favourite venues
+const favouritesKey = 'venuebook.favourites.v1';
+let favouriteIds = new Set();
+let showOnlyFavourites = false;
+
+function readFavourites() {
+    try {
+        const saved = JSON.parse(localStorage.getItem(favouritesKey) || '[]');
+
+        if (!Array.isArray(saved)) {
+            return new Set();
+        }
+
+        const validIds = new Set(venues.map(venue => venue.id));
+
+        return new Set(
+            saved.filter(id =>
+                Number.isInteger(id) && validIds.has(id)
+            )
+        );
+    } catch {
+        return new Set();
     }
+}
+
+function saveFavourites() {
+    try {
+        localStorage.setItem(
+            favouritesKey,
+            JSON.stringify([...favouriteIds])
+        );
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+favouriteIds = readFavourites();
+
+const locationFilter = byId('location-filter');
+const minPriceInput = byId('min-price');
+const maxPriceInput = byId('max-price');
+const capacityInput = byId('capacity-filter');
+const sortSelect = byId('sort-by');
+const clearCapacityButton = byId('clear-capacity');
+const showAllButton = byId('show-all');
+const showFavouritesButton = byId('show-favourites');
+
+showAllButton.onclick = () => {
+    showOnlyFavourites = false;
+    showAllButton.setAttribute('aria-pressed', 'true');
+    showFavouritesButton.setAttribute('aria-pressed', 'false');
+    renderVenues();
+};
+
+showFavouritesButton.onclick = () => {
+    showOnlyFavourites = true;
+    showAllButton.setAttribute('aria-pressed', 'false');
+    showFavouritesButton.setAttribute('aria-pressed', 'true');
+    renderVenues();
+};
+const locations = [...new Set(venues.map(item => item.location))]
+    .sort((a, b) => a.localeCompare(b));
+
+for (const location of locations) {
+    const option = element('option', location);
+    option.value = location;
+    locationFilter.append(option);
+}
+
+function renderVenues() {
+    const query = byId('venue-search').value.trim().toLowerCase();
+    const activeLocation = locationFilter.value;
+
+    const minPrice = minPriceInput.value === ''
+        ? 0
+        : Number(minPriceInput.value);
+
+    const maxPrice = maxPriceInput.value === ''
+        ? Infinity
+        : Number(maxPriceInput.value);
+
+    const capacityValue = capacityInput.value;
+    const expectedGuests = capacityValue === ''
+        ? null
+        : capacityInput.valueAsNumber;
+
+    if (capacityValue !== '' &&
+        (!Number.isSafeInteger(expectedGuests) || expectedGuests < 1)) {
+        byId('cards').replaceChildren();
+        byId('search-status').textContent =
+            'Enter a positive whole number of guests.';
+        return;
+    }
+
+    if (minPrice > maxPrice) {
+        byId('cards').replaceChildren();
+        byId('search-status').textContent =
+            'Minimum price cannot be greater than maximum price.';
+        return;
+    }
+
+    for (const button of byId('filters').children) {
+        button.setAttribute('aria-pressed', button.textContent === activeCategory);
+    }
+
+    const grid = byId('cards');
+    grid.replaceChildren();
+
+    const filteredVenues = venues.filter(item => {
+        const categoryMatch =
+            activeCategory === 'All' || item.category === activeCategory;
+
+        const nameMatch = item.name.toLowerCase().includes(query);
+
+        const locationMatch =
+            activeLocation === 'All' || item.location === activeLocation;
+
+        const priceMatch =
+            item.dailyPrice >= minPrice && item.dailyPrice <= maxPrice;
+
+        const capacityMatch =
+            expectedGuests === null || item.capacity >= expectedGuests;
+        const favouriteMatch =
+            !showOnlyFavourites || favouriteIds.has(item.id);
+
+        return categoryMatch &&
+            nameMatch &&
+            locationMatch &&
+            priceMatch &&
+            capacityMatch &&
+            favouriteMatch;
+    });
+
+    const sortValue = sortSelect.value;
+
+    const sortFunctions = {
+        'name-asc': (a, b) => a.name.localeCompare(b.name),
+        'name-desc': (a, b) => b.name.localeCompare(a.name),
+        'price-asc': (a, b) => a.dailyPrice - b.dailyPrice,
+        'price-desc': (a, b) => b.dailyPrice - a.dailyPrice,
+        'capacity-asc': (a, b) => a.capacity - b.capacity,
+        'capacity-desc': (a, b) => b.capacity - a.capacity
+    };
+
+    const sortedVenues = sortValue === 'default'
+        ? filteredVenues
+        : [...filteredVenues].sort(sortFunctions[sortValue]);
+
+    const count = sortedVenues.length;
+
+    for (const item of sortedVenues) {
+        const card = element('article');
+        card.className = 'card';
+
+        const body = element('div');
+        const tag = element('span', subtitle(item));
+        tag.className = 'tag';
+
+        const info = element('p', summary(item));
+        info.className = 'price';
+
+        const favouriteButton = element(
+    'button',
+    favouriteIds.has(item.id) ? '★ Remove from favourites' : '☆ Add to favourites'
+);
+
+favouriteButton.type = 'button';
+favouriteButton.className = 'favourite-button';
+favouriteButton.setAttribute(
+    'aria-pressed',
+    String(favouriteIds.has(item.id))
+);
+favouriteButton.setAttribute(
+    'aria-label',
+    (favouriteIds.has(item.id) ? 'Remove from favourites: ' : 'Add to favourites: ') + item.name
+);
+
+favouriteButton.onclick = () => {
+    const wasFavourite = favouriteIds.has(item.id);
+
+    if (wasFavourite) {
+        favouriteIds.delete(item.id);
+    } else {
+        favouriteIds.add(item.id);
+    }
+
+    if (!saveFavourites()) {
+        if (wasFavourite) {
+            favouriteIds.add(item.id);
+        } else {
+            favouriteIds.delete(item.id);
+        }
+
+        byId('search-status').textContent =
+            'Could not save favourites. Check browser storage settings.';
+        return;
+    }
+
+    renderVenues();
+};
+
+        const button = element('button', 'View venue →');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'View venue → · ' + item.name);
+        button.onclick = () => describe(item);
+
+        body.append(
+            tag,
+            element('h3', item.name),
+            element('p', item.description),
+            info,
+            favouriteButton,
+            button
+        );
+        card.append(photo(item), body);
+        grid.append(card);
+    }
+
+    if (count === 0 && showOnlyFavourites && favouriteIds.size === 0) {
+        byId('search-status').textContent =
+            'You have no favourite venues yet. Select "Add to favourites" on a venue to save it here.';
+    } else if (count === 0 && showOnlyFavourites) {
+        byId('search-status').textContent =
+            'No favourite venues match these filters. Try changing your filters or browse All Venues.';
+    } else if (count === 0) {
+        byId('search-status').textContent =
+            'No venues found. Try another name, location, category, price range or guest count.';
+    } else {
+        byId('search-status').textContent = `Showing ${count} venue(s).`;
+    }
+}
+function filter(category) {
+    activeCategory = category;
+    renderVenues();
 }
 for (const category of new Set(['All', ...venues.map(item => item.category)])) {
     const button = element('button', category)
@@ -172,6 +397,32 @@ for (const category of new Set(['All', ...venues.map(item => item.category)])) {
 }
 byId('close').onclick = () => byId('details').close()
 filter('All')
+
+byId('venue-search').addEventListener('input', renderVenues);
+locationFilter.addEventListener('change', renderVenues);
+minPriceInput.addEventListener('input', renderVenues);
+maxPriceInput.addEventListener('input', renderVenues);
+capacityInput.addEventListener('input', renderVenues);
+sortSelect.addEventListener('change', renderVenues);
+
+byId('clear-search').onclick = () => {
+    byId('venue-search').value = '';
+    renderVenues();
+    byId('venue-search').focus();
+};
+
+byId('clear-price').onclick = () => {
+    minPriceInput.value = '';
+    maxPriceInput.value = '';
+    renderVenues();
+    minPriceInput.focus();
+};
+
+clearCapacityButton.onclick = () => {
+    capacityInput.value = '';
+    renderVenues();
+    capacityInput.focus();
+};
 
 byId('open').onclick = () => describe(venues[0])
 plan.onsubmit = e => {
