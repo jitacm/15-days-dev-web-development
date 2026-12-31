@@ -47,3 +47,16 @@
   .stats .card { font-size: 13px; }
   #loaded .tools strong { font-size: 14px; }
 }
+/* Accessible chart instructions */
+.chart-help {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+@media (max-width: 450px) {
+  .chart-help {
+    font-size: 12px;
+  }
+}
