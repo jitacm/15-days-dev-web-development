@@ -10,3 +10,26 @@ tbody tr:hover { background: #eff6ff; }
 tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
 .missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
 .pager { margin-top: 16px; font-size: 14px; gap: 8px; }
+tbody tr.duplicate-row {
+  background: #fff1f2;
+}
+
+tbody tr.duplicate-row:hover {
+  background: #ffe4e6;
+}
+
+tbody tr.duplicate-row th:first-child {
+  color: #be123c;
+  font-weight: 700;
+  border-left: 3px solid #e11d48;
+}
+
+.duplicate-legend {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 3px solid #e11d48;
+  background: #fff1f2;
+  color: #881337;
+  border-radius: 6px;
+  font-size: 13px;
+}

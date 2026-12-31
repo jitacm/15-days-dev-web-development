@@ -1,6 +1,6 @@
 'use strict';
 
-function renderTable(data, offset, limit) {
+function renderTable(data, offset, limit, duplicateRows = new Set()) {
   const table = get('table');
   const head = element('thead');
   const top = element('tr');
@@ -13,6 +13,9 @@ function renderTable(data, offset, limit) {
   const body = element('tbody');
   data.rows.slice(offset, offset + limit).forEach((values, index) => {
     const row = element('tr');
+    if (duplicateRows.has(offset + index)) {
+      row.classList.add('duplicate-row');
+    }
     const number = element('th', format(offset + index + 1));
     number.scope = 'row';
     row.append(number);
@@ -28,12 +31,12 @@ function renderTable(data, offset, limit) {
   table.parentElement.scrollTop = 0;
 }
 
-function paginate(data) {
+function paginate(data, duplicateRows = new Set()) {
   let page = 1;
   const limit = 20;
   const last = Math.ceil(data.rows.length / limit);
   function draw() {
-    renderTable(data, (page - 1) * limit, limit);
+    renderTable(data, (page - 1) * limit, limit, duplicateRows);
     get('page').textContent = 'Page ' + page + ' of ' + last;
     get('prev').disabled = page === 1;
     get('next').disabled = page === last;

@@ -20,7 +20,11 @@ aside nav a:hover, aside nav button:hover { background: #223657; text-decoration
 .empty .actions { justify-content: center; }
 #loaded { margin-top: 24px; }
 #loaded > section + section { margin-top: 24px; }
-.stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
 .stats .card { font-size: 14px; color: #52637a; padding: 16px 24px; }
 .stats strong { display: block; color: var(--navy); font-size: 32px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .stats img { margin-bottom: 8px; }

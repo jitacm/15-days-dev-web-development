@@ -35,7 +35,8 @@ DataCanvas opens comma-separated files locally, reports their structure, present
 ## Objectives and features
 
 - **Import.** Select one local CSV or drop it into the import dialog. The file is read and validated before the active dataset changes. A bundled example uses the same parser.
-- **Inspect.** Four calculated cards show record count, column count, numerical columns and missing cells. The dashboard previews the first five records.
+- **Inspect.** Five calculated cards show record count, column count, numerical columns, missing cells and duplicate records. The dashboard previews the first five records.
+- **Detect duplicates.** Exact repeated rows are identified across all columns. The first occurrence remains unhighlighted, while later occurrences are highlighted in the dashboard preview and paginated explorer. Duplicate records are counted without changing the original data.
 - **Compare.** Select the grouping column and numerical measure. The chart shows one average per displayed category and explains how many incomplete rows were skipped.
 - **Read individual records.** The explorer shows filename, byte size, dimensions, row numbers, sticky headers and 20 records per page. Missing cells have a text badge.
 - **Retain control.** The browser remembers one active file across page loads. Clear dataset removes this browser copy after confirmation.
@@ -57,7 +58,7 @@ In VS Code Explorer, right-click `index.html` and select **Open with Live Server
 
 1. Select **Import dataset** on Home. On a phone, open **Menu** to reach the other pages.
 2. Choose **Browse files** or drop one UTF-8 CSV on the marked area. A successful import replaces the active file and opens Dashboard.
-3. Check the filename and summary cards. Compare the first five records against the source.
+3. Check the filename and summary cards, including the duplicate record count. Compare the first five records against the source. Highlighted rows indicate exact duplicates of an earlier record.
 4. Open **Visualization**. Select an X category such as Region and a Y measure such as Energy_Consumed_kWh. Press **Generate chart** after changing either selector.
 5. Read the axis labels and coverage note. Scroll horizontally to see additional bars on narrow screens.
 6. Select **View complete dataset**. Use Previous and Next to move between pages. Scroll horizontally for wide records. The row number excludes the header.
@@ -143,7 +144,7 @@ DataCanvas/
 | analytics-hero.webp / dataset-upload.webp | Home illustration and import artwork |
 | empty-dataset.webp / renewable-energy.webp | Empty workspace artwork and sample cover |
 | chart.svg / grid.svg / info.svg / local.svg | Visualization, overview, about and local processing icons |
-| missing.svg / number.svg / table.svg / upload.svg | Missing cells, numerical fields, records and file input icons |
+| missing.svg / number.svg / rows.svg / table.svg / upload.svg | Missing cells, numerical fields, duplicate rows, records and file input icons |
 | variables.css | Palette, borders, shadows and radius |
 | style.css | Shared components, home, About and dialogs |
 | dashboard.css | Application shell, sidebar, filters and plot |
@@ -152,9 +153,9 @@ DataCanvas/
 | app.js | Page selection, state, summaries and clear action |
 | csvParser.js | Quoting rules, field boundaries and record validation |
 | fileHandler.js | File checks, FileReader, sample loading and drop events |
-| statistics.js | Numerical classification and counts |
+| statistics.js | Numerical classification, missing-cell and duplicate-record counts |
 | chart.js | Group means, axes, bars and resize handling |
-| table.js | Safe table construction and page offsets |
+| table.js | Safe table construction, pagination and duplicate-row highlighting |
 | storage.js | IndexedDB transactions |
 | utils.js | DOM creation, formatting and error display |
 
@@ -252,7 +253,9 @@ An 8px spacing rhythm separates groups, with tighter spacing for controls. Inter
 | Action | Expected result |
 | --- | --- |
 | Open a fresh Dashboard | Empty state with import and sample controls |
-| Load the sample from Home | 300 records, 10 columns, five numerical columns and 11 missing cells |
+| Load the sample from Home | 300 records, 10 columns, five numerical columns, 11 missing cells and 0 duplicate records; no rows are highlighted |
+| Import a CSV containing repeated complete rows | First occurrence remains unhighlighted; later occurrences are highlighted and counted |
+| Navigate between explorer pages containing duplicates | Correct duplicate rows remain highlighted on each page |
 | Drag one valid CSV onto the import area | Dashboard displays the new file |
 | Drop multiple files | Message requests one CSV |
 | Select an empty or incorrectly named file | Error is shown and stored data remains unchanged |

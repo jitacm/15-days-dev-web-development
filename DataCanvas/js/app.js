@@ -5,9 +5,10 @@ function dashboard(data, stats) {
   get('columns').textContent = format(stats.columns);
   get('numerical').textContent = format(stats.numbers.length);
   get('missing').textContent = format(stats.missing);
+  get('duplicates').textContent = format(stats.duplicateCount);
   get('side-file').textContent = data.name;
   get('side-size').textContent = sizeText(data.size);
-  renderTable(data, 0, 5);
+  renderTable(data, 0, 5, stats.duplicateRows);
   setupChart(data, stats);
   get('clear').onclick = async () => {
     if (!confirm('Remove the active dataset from this browser?')) return;
@@ -62,8 +63,10 @@ async function initialize() {
       if (location.hash === '#visualization') get('visualization').scrollIntoView();
     } else {
       get('meta').textContent = format(stats.records) + ' records · ' +
-        stats.columns + ' columns · ' + sizeText(file.size);
-      paginate(data);
+        stats.columns + ' columns · ' +
+        format(stats.duplicateCount) + ' duplicate records · ' +
+        sizeText(file.size);
+      paginate(data, stats.duplicateRows);
     }
   } catch (error) {
     if (get('chart-link')) get('chart-link').href = '#empty';
