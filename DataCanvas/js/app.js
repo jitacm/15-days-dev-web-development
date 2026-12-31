@@ -61,6 +61,20 @@ async function initialize() {
       dashboard(data, stats);
       if (location.hash === '#visualization') get('visualization').scrollIntoView();
     } else {
+      const downloadButton = get('download-csv');
+      if (downloadButton) {
+        downloadButton.onclick = () => {
+          const blob = new Blob([file.text], { type: 'text/csv;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = file.name;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+      }
       get('meta').textContent = format(stats.records) + ' records · ' +
         stats.columns + ' columns · ' + sizeText(file.size);
       paginate(data);
