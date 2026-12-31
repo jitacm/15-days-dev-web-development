@@ -60,3 +60,31 @@ textarea::selection { background: #284b79; }
 .preview-bar h2 { font: 600 13px system-ui, sans-serif; }
 #refresh { font-size: 12px; min-height: 33px; color: #c2cfdf; }
 iframe { flex: 1; min-height: 0; width: 100%; border: 0; background: white; color-scheme: light; }
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--navigation);
+  border-bottom: 1px solid var(--border);
+}
+
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  color: var(--text);
+  background: var(--editor);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.search-bar button {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+#find-status {
+  color: var(--muted);
+  font-size: 12px;
+}

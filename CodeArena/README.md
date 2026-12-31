@@ -303,3 +303,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+- Search for text in the HTML, CSS, and JS editors.
+- Click Next to find the next matching text.
+- Click Previous to find the previous matching text.
+- Press Enter to find the next match.
+- Press Shift + Enter to find the previous match.
+- Search for unavailable text and verify the "No matches found" message.

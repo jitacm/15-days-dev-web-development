@@ -13,6 +13,7 @@
   <script defer src="js/starterCode.js"></script>
   <script defer src="js/storage.js"></script>
   <script defer src="js/editor.js"></script>
+  <script defer src="js/search.js"></script>
   <script defer src="js/preview.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -37,6 +38,14 @@
     <button data-view="js" aria-controls="js-panel">JS</button>
     <button data-view="output" aria-controls="output-panel">Output</button>
   </nav>
+  <div class="search-bar">
+  <input id="search-query" type="search"
+    placeholder="Find in current editor..."
+    aria-label="Find text">
+  <button id="find-prev" type="button">Previous</button>
+  <button id="find-next" type="button">Next</button>
+  <span id="find-status" role="status"></span>
+</div>
   <main>
     <section class="panel" id="html-panel">
       <h2><img src="assets/icons/html.svg" alt=""/><label for="html">index.html</label></h2>
