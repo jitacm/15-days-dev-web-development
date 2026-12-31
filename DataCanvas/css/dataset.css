@@ -10,3 +10,32 @@ tbody tr:hover { background: #eff6ff; }
 tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
 .missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
 .pager { margin-top: 16px; font-size: 14px; gap: 8px; }
+.column-summary {
+  margin-top: 20px;
+}
+
+.column-summary h2 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.summary-scroll {
+  overflow-x: auto;
+  border: var(--line);
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+#column-summary-table {
+  min-width: 420px;
+}
+
+#column-summary-table th,
+#column-summary-table td {
+  padding: 10px 16px;
+}
+
+#column-summary-table tbody th {
+  font-family: inherit;
+  font-weight: 600;
+}

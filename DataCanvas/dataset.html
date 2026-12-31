@@ -44,6 +44,24 @@
 </section>
   <section class="card" id="loaded" hidden>
     <div class="tools"><strong id="meta"></strong><a href="dashboard.html#visualization">Visualize →</a></div>
+    <section class="column-summary" aria-labelledby="summary-title">
+      <div class="tools">
+        <h2 id="summary-title">Column quality summary</h2>
+        <span id="summary-meta"></span>
+      </div>
+      <div class="summary-scroll">
+        <table id="column-summary-table" aria-label="Missing values and completeness by column">
+          <thead>
+            <tr>
+              <th scope="col">Column</th>
+              <th scope="col">Missing values</th>
+              <th scope="col">Completeness</th>
+            </tr>
+          </thead>
+          <tbody id="column-summary-body"></tbody>
+        </table>
+      </div>
+    </section>
     <div class="scroll" tabindex="0"><table id="table" aria-label="Dataset records"></table></div>
     <div class="pager"><button id="prev">Previous</button><span id="page" role="status"></span><button id="next">Next</button></div>
   </section>

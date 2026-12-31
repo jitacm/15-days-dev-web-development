@@ -1,5 +1,28 @@
 'use strict';
 
+function renderColumnSummary(summary, records) {
+  const body = get('column-summary-body');
+  const meta = get('summary-meta');
+
+  body.replaceChildren();
+
+  meta.textContent = format(summary.length) + ' columns · ' +
+    format(records) + ' records';
+
+  for (const column of summary) {
+    const row = element('tr');
+
+    const name = element('th', column.name);
+    name.scope = 'row';
+
+    row.append(name);
+    row.append(element('td', format(column.missing)));
+    row.append(element('td', column.completeness.toFixed(1) + '%'));
+
+    body.append(row);
+  }
+}
+
 function dashboard(data, stats) {
   get('records').textContent = format(stats.records);
   get('columns').textContent = format(stats.columns);
@@ -63,6 +86,8 @@ async function initialize() {
     } else {
       get('meta').textContent = format(stats.records) + ' records · ' +
         stats.columns + ' columns · ' + sizeText(file.size);
+
+      renderColumnSummary(stats.columnSummary, stats.records);
       paginate(data);
     }
   } catch (error) {
