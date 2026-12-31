@@ -45,7 +45,19 @@
   <section class="card" id="loaded" hidden>
     <div class="tools"><strong id="meta"></strong><a href="dashboard.html#visualization">Visualize →</a></div>
     <div class="scroll" tabindex="0"><table id="table" aria-label="Dataset records"></table></div>
-    <div class="pager"><button id="prev">Previous</button><span id="page" role="status"></span><button id="next">Next</button></div>
+    <div class="pager">
+      <label for="page-size">Rows per page
+        <select id="page-size">
+          <option value="10">10</option>
+          <option value="20" selected>20</option>
+          <option value="50">50</option>
+          <option value="100">100</option>
+        </select>
+      </label>
+      <button id="prev">Previous</button>
+      <span id="page" role="status"></span>
+      <button id="next">Next</button>
+    </div>
   </section>
 </main>
 <footer><div class="wrap">
