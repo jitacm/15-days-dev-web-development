@@ -63,7 +63,7 @@ async function initialize() {
     } else {
       get('meta').textContent = format(stats.records) + ' records · ' +
         stats.columns + ' columns · ' + sizeText(file.size);
-      paginate(data);
+      paginate(data, stats);
     }
   } catch (error) {
     if (get('chart-link')) get('chart-link').href = '#empty';

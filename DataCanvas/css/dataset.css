@@ -10,3 +10,30 @@ tbody tr:hover { background: #eff6ff; }
 tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
 .missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
 .pager { margin-top: 16px; font-size: 14px; gap: 8px; }
+
+.type-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.type-number {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.type-text {
+  color: #1d4ed8;
+  background: #dbeafe;
+}
+
+.type-empty {
+  color: #92400e;
+  background: #fef3c7;
+}
