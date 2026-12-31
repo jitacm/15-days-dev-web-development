@@ -10,3 +10,58 @@ tbody tr:hover { background: #eff6ff; }
 tbody th { font-family: ui-monospace, monospace; font-weight: 400; }
 .missing { color: #92400e; background: #fef3c7; border-radius: 6px; padding: 3px 6px; font: 12px system-ui; }
 .pager { margin-top: 16px; font-size: 14px; gap: 8px; }
+
+/* Column visibility controls */
+.column-visibility {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.column-visibility summary {
+  display: inline-block;
+  cursor: pointer;
+  font-weight: 600;
+  padding: 10px 14px;
+  border: var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.column-visibility summary:hover {
+  background: #eff6ff;
+}
+
+.column-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 14px;
+  margin-top: 10px;
+  border: var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.column-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.column-options input {
+  cursor: pointer;
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 450px) {
+  .column-options {
+    gap: 12px;
+  }
+
+  .column-options label {
+    font-size: 13px;
+  }
+}
