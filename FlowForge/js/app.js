@@ -140,6 +140,35 @@ byId('clear').onclick = () => {
 byId('about').onclick = () => promptUser('About FlowForge',
   'Visual Workflow Builder · JIT ACM 15 Days Dev Challenge 2026. Choose a shape, drag it on the canvas and edit it in Properties. Save replaces the single diagram stored in this browser for this site.', 'Close');
 
+byId('export').onclick = () => {
+  try {
+    const filename = diagram.name
+      .trim()
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]+/gu, '-')
+      .replace(/^-|-$/g, '') || 'flowforge-diagram';
+
+    const blob = new Blob([JSON.stringify(diagram, null, 2)], {
+      type: 'application/json'
+    });
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+
+    link.href = url;
+    link.download = filename + '.json';
+
+    document.body.append(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    byId('local').textContent = 'Exported ' + filename + '.json';
+  } catch {
+    byId('local').textContent = 'Export failed';
+  }
+};
 byId('save').onclick = () => {
   try {
     save(diagram);

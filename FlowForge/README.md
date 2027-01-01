@@ -36,6 +36,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 - Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
+- Export the current diagram as a portable JSON file, preserving its name, elements, labels, colours and coordinates without changing the local saved snapshot.
 
 ## Installation
 
@@ -58,7 +59,8 @@ In VS Code, right-click `index.html` in Explorer and choose **Open with Live Ser
 4. Select a shape and open **Properties**. Change its label or choose a background colour. The inspector displays the upper-left X and Y coordinates in pixels.
 5. Click blank canvas to deselect. To remove an element, select it and use **Delete component**.
 6. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
-7. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
+7. Press **Export JSON** to download the current diagram as a `.json` file. The filename is based on the diagram name. Exporting does not replace or modify the locally saved snapshot.
+8. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
 
 Use the information button for a quick guide. On compact screens, close a drawer with its close button, the shaded backdrop or Escape.
 
@@ -204,6 +206,9 @@ The desktop shell uses a 64px header, 240px library and 280px inspector. The 160
 | Choose a black background | Text switches to white |
 | Delete a selected shape | Count falls by one and selection clears |
 | Rename, save and refresh | Title, labels, positions, fills and count return |
+| Export a named diagram | A JSON file downloads with the diagram name and `.json` extension |
+| Inspect the exported JSON | Name, elements, labels, colours and coordinates are preserved |
+| Export after editing without saving, then refresh | Export contains current edits while the last saved snapshot remains unchanged |
 | Select a saved shape without moving it | Saved indicator stays unchanged |
 | Edit and refresh without saving | The last saved version returns |
 | Cancel Clear, then confirm Clear | First the diagram remains intact, then only the title remains |
