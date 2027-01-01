@@ -1,3 +1,4 @@
+
 import { byId, clamp, board } from './utils.js';
 import { shapes, makeNode, paint } from './elements.js';
 
@@ -19,30 +20,78 @@ export function workspace(select, moved) {
     const node = makeNode(item);
     nodes.set(item.id, node);
     surface.append(node);
+
     node.addEventListener('click', () => select(item));
-    node.addEventListener('pointerdown', event => {
-      if (drag || !event.isPrimary || event.button !== 0) return;
-      const rect = node.getBoundingClientRect();
-      drag = { item, pointer: event.pointerId, dx: event.clientX - rect.left,
-        dy: event.clientY - rect.top };
-      node.setPointerCapture(event.pointerId);
+
+    // Move selected shapes with keyboard arrow keys.
+    node.addEventListener('keydown', event => {
+      const directions = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1]
+      };
+
+      const direction = directions[event.key];
+      if (!direction) return;
+
+      event.preventDefault();
       select(item);
-    });
-    node.addEventListener('pointermove', event => {
-      if (!drag || drag.pointer !== event.pointerId || drag.item !== item) return;
-      // The surface rectangle already includes the scroll offsets.
-      const rect = surface.getBoundingClientRect();
+
+      const step = event.shiftKey ? 1 : 10;
       const beforeX = item.x;
       const beforeY = item.y;
-      place(item, event.clientX - rect.left - drag.dx, event.clientY - rect.top - drag.dy);
+
+      place(
+        item,
+        item.x + direction[0] * step,
+        item.y + direction[1] * step
+      );
+
       if (beforeX !== item.x || beforeY !== item.y) {
-        node.style.transform = 'translate(' + item.x + 'px,' + item.y + 'px)';
+        node.style.transform =
+          'translate(' + item.x + 'px,' + item.y + 'px)';
         moved(item);
       }
     });
+
+    node.addEventListener('pointerdown', event => {
+      if (drag || !event.isPrimary || event.button !== 0) return;
+      const rect = node.getBoundingClientRect();
+      drag = {
+        item,
+        pointer: event.pointerId,
+        dx: event.clientX - rect.left,
+        dy: event.clientY - rect.top
+      };
+      node.setPointerCapture(event.pointerId);
+      select(item);
+    });
+
+    node.addEventListener('pointermove', event => {
+      if (!drag || drag.pointer !== event.pointerId || drag.item !== item) return;
+      const rect = surface.getBoundingClientRect();
+      const beforeX = item.x;
+      const beforeY = item.y;
+      place(
+        item,
+        event.clientX - rect.left - drag.dx,
+        event.clientY - rect.top - drag.dy
+      );
+
+      if (beforeX !== item.x || beforeY !== item.y) {
+        node.style.transform =
+          'translate(' + item.x + 'px,' + item.y + 'px)';
+        moved(item);
+      }
+    });
+
     function stop(event) {
-      if (drag?.pointer === event.pointerId && drag.item === item) drag = null;
+      if (drag?.pointer === event.pointerId && drag.item === item) {
+        drag = null;
+      }
     }
+
     for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       node.addEventListener(name, stop);
     }
@@ -56,24 +105,48 @@ export function workspace(select, moved) {
     const shape = shapes[item.type];
     const x = view.scrollLeft + (view.clientWidth - shape.width) / 2;
     const y = view.scrollTop + (view.clientHeight - shape.height) / 2;
-    // Prefer the nearest free position inside the visible rectangle.
     const available = [];
-    for (let top = view.scrollTop + 10; top + shape.height <= view.scrollTop + view.clientHeight; top += 20) {
-      for (let left = view.scrollLeft + 10; left + shape.width <= view.scrollLeft + view.clientWidth; left += 20) {
-        if (left + shape.width <= board.width && top + shape.height <= board.height) {
-          available.push({ left, top, distance: Math.hypot(left - x, top - y) });
+
+    for (let top = view.scrollTop + 10;
+      top + shape.height <= view.scrollTop + view.clientHeight;
+      top += 20) {
+      for (let left = view.scrollLeft + 10;
+        left + shape.width <= view.scrollLeft + view.clientWidth;
+        left += 20) {
+        if (left + shape.width <= board.width &&
+            top + shape.height <= board.height) {
+          available.push({
+            left,
+            top,
+            distance: Math.hypot(left - x, top - y)
+          });
         }
       }
     }
-    const boxes = Array.from(nodes.values(), node => node.getBoundingClientRect());
+
+    const boxes = Array.from(
+      nodes.values(),
+      node => node.getBoundingClientRect()
+    );
     const rect = surface.getBoundingClientRect();
-    const spot = available.sort((a, b) => a.distance - b.distance).find(({ left, top }) =>
-      boxes.every(box => box.right + 8 <= rect.left + left || box.left >= rect.left + left + shape.width + 8 ||
-        box.bottom + 8 <= rect.top + top || box.top >= rect.top + top + shape.height + 8));
+
+    const spot = available.sort((a, b) => a.distance - b.distance)
+      .find(({ left, top }) =>
+        boxes.every(box =>
+          box.right + 8 <= rect.left + left ||
+          box.left >= rect.left + left + shape.width + 8 ||
+          box.bottom + 8 <= rect.top + top ||
+          box.top >= rect.top + top + shape.height + 8
+        )
+      );
+
     const shift = (nodes.size % 5) * 14;
     place(item, spot ? spot.left : x + shift, spot ? spot.top : y + shift);
     add(item);
-    nodes.get(item.id).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    nodes.get(item.id).scrollIntoView({
+      block: 'nearest',
+      inline: 'nearest'
+    });
   }
 
   function reset(items) {
@@ -82,11 +155,19 @@ export function workspace(select, moved) {
     surface.replaceChildren();
     view.scrollTo(0, 0);
     items.forEach(add);
-    if (items.length) nodes.get(items[0].id).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+    if (items.length) {
+      nodes.get(items[0].id).scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest'
+      });
+    }
   }
 
   function highlight(item) {
-    for (const [id, node] of nodes) node.setAttribute('aria-pressed', id === item?.id);
+    for (const [id, node] of nodes) {
+      node.setAttribute('aria-pressed', id === item?.id);
+    }
   }
 
   function remove(item) {
@@ -95,5 +176,13 @@ export function workspace(select, moved) {
     nodes.delete(item.id);
   }
 
-  return { insert, reset, highlight, remove, update: item => paint(nodes.get(item.id), item) };
+  return {
+    insert,
+    reset,
+    highlight,
+    remove,
+    update: item => paint(nodes.get(item.id), item)
+  };
 }
+
+
