@@ -389,3 +389,9 @@ button {
 .hero {
     background: #f9e7c7
 }
+#search {
+    max-width: 360px;
+    margin: 12px 0 4px;
+    border-radius: 30px;
+    padding: 11px 18px;
+}
