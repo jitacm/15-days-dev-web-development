@@ -1,19 +1,29 @@
 import { byId, board, promptUser } from './utils.js';
 import { shapes, preview, createElement, sampleDiagram } from './elements.js';
 import { workspace } from './workspace.js';
-import { inspect, coordinates, bindProperties } from './properties.js';
+import { inspect, coordinates, bindProperties, bindConnection, inspectConnection, listConnections,
+  nameOf } from './properties.js';
+import { createConnection, joined, touching } from './connections.js';
+import { connectors } from './connectors.js';
 import { load, save } from './storage.js';
 
-const blank = () => ({ name: 'Untitled diagram', elements: [] });
+const blank = () => ({ name: 'Untitled diagram', elements: [], connections: [] });
 const nameInput = byId('name');
 const compact = matchMedia('(max-width: 1020px)');
 let diagram;
 let selected = null;
+let selectedLink = null;
+// The shape an arrow is being drawn from, while the user picks its target.
+let source = null;
 let dirty = false;
-const canvas = workspace(select, item => {
+const canvas = workspace(pick, item => {
   coordinates(item);
+  // Any arrow may need a new path, including those the moved shape now blocks.
+  arrows.render(diagram);
   if (!dirty) changed();
 });
+const arrows = connectors(byId('board'), link => select(null, link));
+const element = id => diagram.elements.find(item => item.id === id);
 
 function status(saved, message) {
   document.body.classList.toggle('saved', saved);
@@ -28,24 +38,67 @@ function changed() {
 
 function summary() {
   const count = diagram.elements.length;
+  const links = diagram.connections.length;
   byId('empty').hidden = count > 0;
-  byId('count').textContent = count + (count === 1 ? ' element' : ' elements');
+  byId('count').textContent = count + (count === 1 ? ' element' : ' elements') +
+    (links ? ' · ' + links + (links === 1 ? ' connection' : ' connections') : '');
   byId('selection').textContent = selected
-    ? shapes[selected.type].name + ' · ' + (selected.label || 'Unlabelled') : 'No selection';
+    ? shapes[selected.type].name + ' · ' + (selected.label || 'Unlabelled')
+    : selectedLink ? 'Connection · ' + nameOf(element(selectedLink.from)) + ' → ' +
+      nameOf(element(selectedLink.to)) : 'No selection';
   byId('clear').disabled = count === 0;
 }
 
-function select(item) {
+function select(item, link = null) {
+  connecting(null);
   selected = item;
+  selectedLink = link;
   canvas.highlight(item);
-  inspect(item);
+  arrows.highlight(link);
+  inspect(item, link);
+  if (link) inspectConnection(link, element(link.from), element(link.to));
+  if (item) {
+    listConnections(touching(diagram.connections, item.id).map(entry => ({
+      link: entry,
+      text: (entry.from === item.id ? 'To ' + nameOf(element(entry.to)) : 'From ' + nameOf(element(entry.from))) +
+        (entry.label ? ' · ' + entry.label : '')
+    })), entry => {
+      select(null, entry);
+      byId('link-label').focus();
+    });
+  }
   summary();
+}
+
+function connecting(item, message = '') {
+  source = item;
+  byId('notice').classList.toggle('on', Boolean(item));
+  byId('notice-text').textContent = message;
+  byId('cancel').hidden = !item;
+}
+
+// Canvas clicks select a shape, or finish the arrow that is being drawn.
+// Returns false when the press was used for an arrow and should not start a drag.
+function pick(item) {
+  if (!source || !item) return select(item);
+  if (item === source) {
+    connecting(source, 'Choose a different shape to connect to ' + nameOf(source) + '.');
+  } else if (joined(diagram.connections, source.id, item.id)) {
+    connecting(source, nameOf(source) + ' already connects to ' + nameOf(item) + '. Choose another shape.');
+  } else {
+    diagram.connections.push(createConnection(source.id, item.id));
+    arrows.render(diagram);
+    select(item);
+    changed();
+  }
+  return false;
 }
 
 function openDiagram(data) {
   diagram = data;
   nameInput.value = data.name;
   canvas.reset(data.elements);
+  arrows.render(data);
   select(null);
 }
 
@@ -75,7 +128,9 @@ byId('library').querySelector('[data-close]').onclick = () => closePanel('left')
 byId('inspector').querySelector('[data-close]').onclick = () => closePanel('right');
 byId('shade').onclick = closeOverlay;
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !byId('dialog').open) closeOverlay();
+  if (event.key !== 'Escape' || byId('dialog').open) return;
+  if (source) cancelConnection();
+  else closeOverlay();
 });
 function layout() {
   panels(!compact.matches, !compact.matches);
@@ -91,6 +146,7 @@ for (const [type, shape] of Object.entries(shapes)) {
     const item = createElement(type, 0, 0);
     diagram.elements.push(item);
     canvas.insert(item);
+    arrows.render(diagram);
     select(item);
     changed();
   };
@@ -106,10 +162,54 @@ bindProperties((field, value) => {
 }, () => {
   if (!selected) return;
   canvas.remove(selected);
+  const removed = touching(diagram.connections, selected.id);
   diagram.elements = diagram.elements.filter(item => item.id !== selected.id);
+  diagram.connections = diagram.connections.filter(link => !removed.includes(link));
+  arrows.render(diagram);
   select(null);
   changed();
   closeOverlay();
+});
+
+function cancelConnection() {
+  const item = source;
+  select(item);
+  canvas.focus(item);
+}
+byId('cancel').onclick = cancelConnection;
+
+bindConnection({
+  start() {
+    const item = selected;
+    closeOverlay();
+    connecting(item, 'Choose the shape that follows ' + nameOf(item) + '.');
+    // Tab then moves on to the other shapes.
+    canvas.focus(item);
+  },
+  label(value) {
+    selectedLink.label = value;
+    arrows.render(diagram);
+    changed();
+  },
+  reverse() {
+    const { from, to } = selectedLink;
+    if (joined(diagram.connections, to, from)) {
+      promptUser('Already connected', 'There is already an arrow in the other direction. Delete one of the two instead.', 'Close');
+      return;
+    }
+    Object.assign(selectedLink, { from: to, to: from });
+    arrows.render(diagram);
+    select(null, selectedLink);
+    changed();
+  },
+  remove() {
+    const item = element(selectedLink.from);
+    diagram.connections = diagram.connections.filter(link => link !== selectedLink);
+    arrows.render(diagram);
+    select(item);
+    changed();
+    byId('connect').focus();
+  }
 });
 
 nameInput.oninput = () => {
@@ -132,13 +232,13 @@ byId('new').onclick = () => replace('Start a new diagram?', 'New diagram', blank
 byId('sample').onclick = byId('try').onclick = () => replace('Load the sample?', 'Load sample', sampleDiagram);
 byId('clear').onclick = () => {
   closeOverlay();
-  promptUser('Clear workspace?', 'Remove every element from this diagram? The diagram name will stay the same.', 'Clear', () => {
-    openDiagram({ name: diagram.name, elements: [] });
+  promptUser('Clear workspace?', 'Remove every element and connection from this diagram? The diagram name will stay the same.', 'Clear', () => {
+    openDiagram({ name: diagram.name, elements: [], connections: [] });
     changed();
   });
 };
 byId('about').onclick = () => promptUser('About FlowForge',
-  'Visual Workflow Builder · JIT ACM 15 Days Dev Challenge 2026. Choose a shape, drag it on the canvas and edit it in Properties. Save replaces the single diagram stored in this browser for this site.', 'Close');
+  'Visual Workflow Builder · JIT ACM 15 Days Dev Challenge 2026. Choose a shape, drag it on the canvas and edit it in Properties, where you can also connect it to another shape. Save replaces the single diagram stored in this browser for this site.', 'Close');
 
 byId('save').onclick = () => {
   try {
