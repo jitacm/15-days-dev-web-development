@@ -1,0 +1,14 @@
+:root {
+  --bg: #F5F7FB;
+  --paper: #FFFFFF;
+  --primary: #4F46E5;
+  --secondary: #14B8A6;
+  --text: #172033;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --danger: #DC2626;
+  --selection: #818CF8;
+  --line: 1px solid var(--border);
+  --tint: #eef2ff;
+  --radius: 9px;
+}

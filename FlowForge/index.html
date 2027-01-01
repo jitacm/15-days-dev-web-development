@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlowForge · Visual Workflow Builder</title>
+  <link rel="icon" href="assets/favicon.svg">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/workspace.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="assets/logo.svg" alt="">FlowForge</div>
+    <div class="name">
+      <input id="name" aria-label="Diagram name" maxlength="60" placeholder="Untitled diagram">
+      <img src="assets/icons/edit.svg" alt="">
+    </div>
+    <span id="state"></span>
+    <div class="actions">
+      <button id="new"><img src="assets/icons/plus.svg" alt="">New</button>
+      <button id="clear"><img src="assets/icons/trash.svg" alt="">Clear</button>
+      <button id="about" aria-label="About FlowForge" title="About FlowForge"><img src="assets/icons/info.svg" alt=""></button>
+      <button class="primary" id="save"><img src="assets/icons/save.svg" alt="">Save</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="shade" hidden></div>
+    <aside id="library" aria-label="Component library">
+      <div class="heading"><h2>Components</h2><button aria-label="Close components" data-close><img src="assets/icons/close.svg" alt=""></button></div>
+      <h3>Basic shapes</h3>
+      <div id="tiles"></div>
+      <p>Choose a shape to add it, then drag it into place.</p>
+      <div class="example">
+        <h3>Example</h3>
+        <button id="sample"><img src="assets/icons/sample.svg" alt="">Load sample</button>
+      </div>
+    </aside>
+
+    <section class="center" aria-label="Diagram editor">
+      <div class="bar">
+        <button aria-controls="library" id="left"><img src="assets/icons/panel.svg" alt="">Shapes</button>
+        <span>Canvas</span>
+        <button aria-controls="inspector" id="right">Properties<img src="assets/icons/panel.svg" alt=""></button>
+      </div>
+      <div class="stage">
+        <div id="viewport" tabindex="0" aria-label="Scrollable workspace">
+          <div id="board"></div>
+        </div>
+        <div id="empty">
+          <svg viewBox="0 0 170 92" width="170" height="92" aria-hidden="true">
+            <path d="M40 50h95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+            <rect x="4" y="34" width="44" height="32" rx="6" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+            <path d="M85 20l29 30-29 30-29-30z" fill="#ede9fe" stroke="#4f46e5" stroke-width="2"/>
+            <rect x="122" y="36" width="44" height="28" rx="14" fill="#ccfbf1" stroke="#14b8a6" stroke-width="2"/>
+            <path d="M119 6v14m-7-7h14" stroke="#818cf8" stroke-width="2"/>
+          </svg>
+          <h1>Start your workflow</h1>
+          <p>Add a component from Shapes or explore a sample diagram.</p>
+          <button id="try" class="primary">Load sample</button>
+        </div>
+      </div>
+    </section>
+
+    <aside id="inspector" aria-label="Element properties">
+      <div class="heading"><h2>Properties</h2><button data-close aria-label="Close properties"><img src="assets/icons/close.svg" alt=""></button></div>
+      <div id="hint">
+        <img src="assets/icons/cursor.svg" alt="">
+        <strong>No selection</strong>
+        <p>Select a shape on the canvas to edit its properties.</p>
+      </div>
+      <div id="fields" hidden>
+        <h3>Component type</h3>
+        <strong id="type"></strong>
+        <label for="label">Label</label>
+        <input id="label" maxlength="32" autocomplete="off">
+        <label for="color">Background</label>
+        <div class="color-row"><input type="color" id="color"><output for="color" id="hex"></output></div>
+        <h3>Position · px</h3>
+        <div class="coords"><span>X <output id="x"></output></span><span>Y <output id="y"></output></span></div>
+        <button id="delete"><img src="assets/icons/trash.svg" alt="">Delete component</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <span id="count"></span><span id="selection"></span>
+    <span id="size"></span><span id="local" role="status"></span>
+  </footer>
+  <dialog id="dialog" aria-labelledby="prompt">
+    <h2 id="prompt"></h2><p id="message"></p>
+    <form method="dialog"><button value="cancel" autofocus>Cancel</button><button id="confirm" class="primary" value="confirm">OK</button></form>
+  </dialog>
+</body>
+</html>
