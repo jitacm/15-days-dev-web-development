@@ -1,7 +1,7 @@
 import { byId, clamp, board } from './utils.js';
 import { shapes, makeNode, paint } from './elements.js';
 
-export function workspace(select, moved) {
+export function workspace(select, moved, getSelected) {
   const surface = byId('board');
   const view = byId('viewport');
   const nodes = new Map();
@@ -19,29 +19,75 @@ export function workspace(select, moved) {
     const node = makeNode(item);
     nodes.set(item.id, node);
     surface.append(node);
-    node.addEventListener('click', () => select(item));
+    node.addEventListener('click', event => {
+      if (event.detail === 0) select(item);
+    });
     node.addEventListener('pointerdown', event => {
       if (drag || !event.isPrimary || event.button !== 0) return;
+
+      if (event.ctrlKey || event.metaKey) {
+        select({ item, toggle: true });
+        return;
+      }
+
+      const currentSelection = getSelected();
+
+      if (!currentSelection.some(selectedItem => selectedItem.id === item.id)) {
+        select(item);
+      }
+
+      const group = getSelected();
       const rect = node.getBoundingClientRect();
-      drag = { item, pointer: event.pointerId, dx: event.clientX - rect.left,
-        dy: event.clientY - rect.top };
+
+      drag = {
+        items: group.map(selectedItem => ({
+          item: selectedItem,
+          x: selectedItem.x,
+          y: selectedItem.y
+        })),
+        pointer: event.pointerId,
+        dx: event.clientX - rect.left,
+        dy: event.clientY - rect.top,
+        startX: item.x,
+        startY: item.y
+      };
+
       node.setPointerCapture(event.pointerId);
-      select(item);
     });
     node.addEventListener('pointermove', event => {
-      if (!drag || drag.pointer !== event.pointerId || drag.item !== item) return;
-      // The surface rectangle already includes the scroll offsets.
+      if (!drag || drag.pointer !== event.pointerId) return;
+
       const rect = surface.getBoundingClientRect();
-      const beforeX = item.x;
-      const beforeY = item.y;
-      place(item, event.clientX - rect.left - drag.dx, event.clientY - rect.top - drag.dy);
-      if (beforeX !== item.x || beforeY !== item.y) {
-        node.style.transform = 'translate(' + item.x + 'px,' + item.y + 'px)';
-        moved(item);
+      const deltaX = event.clientX - rect.left - drag.dx - drag.startX;
+      const deltaY = event.clientY - rect.top - drag.dy - drag.startY;
+
+      const minX = Math.max(...drag.items.map(({ x, item }) => -x));
+      const minY = Math.max(...drag.items.map(({ y, item }) => -y));
+      const maxX = Math.min(...drag.items.map(({ x, item }) =>
+        board.width - shapes[item.type].width - x));
+      const maxY = Math.min(...drag.items.map(({ y, item }) =>
+        board.height - shapes[item.type].height - y));
+
+      const moveX = Math.max(minX, Math.min(deltaX, maxX));
+      const moveY = Math.max(minY, Math.min(deltaY, maxY));
+
+      for (const entry of drag.items) {
+        entry.item.x = entry.x + moveX;
+        entry.item.y = entry.y + moveY;
+
+        const element = nodes.get(entry.item.id);
+        element.style.transform =
+          'translate(' + entry.item.x + 'px,' + entry.item.y + 'px)';
+      }
+
+      if (moveX !== 0 || moveY !== 0) {
+        drag.items.forEach(({ item }) => moved(item));
       }
     });
     function stop(event) {
-      if (drag?.pointer === event.pointerId && drag.item === item) drag = null;
+      if (drag?.pointer === event.pointerId) {
+        drag = null;
+      }
     }
     for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) {
       node.addEventListener(name, stop);
@@ -85,8 +131,12 @@ export function workspace(select, moved) {
     if (items.length) nodes.get(items[0].id).scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
 
-  function highlight(item) {
-    for (const [id, node] of nodes) node.setAttribute('aria-pressed', id === item?.id);
+  function highlight(items) {
+    const selectedIds = new Set(items.map(item => item.id));
+
+    for (const [id, node] of nodes) {
+      node.setAttribute('aria-pressed', selectedIds.has(id));
+    }
   }
 
   function remove(item) {

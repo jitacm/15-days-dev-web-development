@@ -8,12 +8,12 @@ const blank = () => ({ name: 'Untitled diagram', elements: [] });
 const nameInput = byId('name');
 const compact = matchMedia('(max-width: 1020px)');
 let diagram;
-let selected = null;
+let selected = [];
 let dirty = false;
 const canvas = workspace(select, item => {
-  coordinates(item);
+  if (selected.length === 1) coordinates(item);
   if (!dirty) changed();
-});
+}, () => selected);
 
 function status(saved, message) {
   document.body.classList.toggle('saved', saved);
@@ -30,15 +30,27 @@ function summary() {
   const count = diagram.elements.length;
   byId('empty').hidden = count > 0;
   byId('count').textContent = count + (count === 1 ? ' element' : ' elements');
-  byId('selection').textContent = selected
-    ? shapes[selected.type].name + ' · ' + (selected.label || 'Unlabelled') : 'No selection';
+  byId('selection').textContent = selected.length
+  ? selected.length === 1
+    ? shapes[selected[0].type].name + ' · ' + (selected[0].label || 'Unlabelled')
+    : selected.length + ' elements selected'
+  : 'No selection';
   byId('clear').disabled = count === 0;
 }
 
-function select(item) {
-  selected = item;
-  canvas.highlight(item);
-  inspect(item);
+function select(value) {
+  if (value?.toggle) {
+    const exists = selected.some(item => item.id === value.item.id);
+
+    selected = exists
+      ? selected.filter(item => item.id !== value.item.id)
+      : [...selected, value.item];
+  } else {
+    selected = Array.isArray(value) ? value : value ? [value] : [];
+  }
+
+  canvas.highlight(selected);
+  inspect(selected.length === 1 ? selected[0] : null);
   summary();
 }
 
@@ -98,15 +110,19 @@ for (const [type, shape] of Object.entries(shapes)) {
 }
 
 bindProperties((field, value) => {
-  if (!selected) return;
-  selected[field] = value;
-  canvas.update(selected);
+  if (selected.length !== 1) return;
+
+  const item = selected[0];
+  item[field] = value;
+  canvas.update(item);
   summary();
   changed();
 }, () => {
-  if (!selected) return;
-  canvas.remove(selected);
-  diagram.elements = diagram.elements.filter(item => item.id !== selected.id);
+  if (selected.length !== 1) return;
+
+  const item = selected[0];
+  canvas.remove(item);
+  diagram.elements = diagram.elements.filter(element => element.id !== item.id);
   select(null);
   changed();
   closeOverlay();
