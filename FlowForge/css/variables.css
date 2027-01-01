@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #F5F7FB;
   --paper: #FFFFFF;
   --primary: #4F46E5;
@@ -11,4 +12,26 @@
   --line: 1px solid var(--border);
   --tint: #eef2ff;
   --radius: 9px;
+  --primary-hover: #4338ca;
+  --danger-tint: #fef2f2;
+  --grid-dot: #d6ddeb;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #111827;
+    --paper: #1F2937;
+    --primary: #4F46E5;
+    --secondary: #2DD4BF;
+    --text: #F1F5F9;
+    --muted: #A3B1C6;
+    --border: #374151;
+    --danger: #F87171;
+    --selection: #A5B4FC;
+    --tint: #312E5C;
+    --primary-hover: #6366f1;
+    --danger-tint: #3f2428;
+    --grid-dot: #4B5563;
+  }
 }

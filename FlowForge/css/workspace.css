@@ -9,7 +9,7 @@
 #board {
   position: relative;
   overflow: hidden;
-  background: radial-gradient(circle, #d6ddeb 1px, transparent 1.25px) 0 0 / 20px 20px var(--paper);
+  background: radial-gradient(circle, var(--grid-dot) 1px, transparent 1.25px) 0 0 / 20px 20px var(--paper);
   user-select: none;
   -webkit-user-select: none;
 }

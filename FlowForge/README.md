@@ -36,6 +36,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 - Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
+- Automatically adapt the editor's colour theme to the system's light or dark appearance preference.
 
 ## Installation
 
@@ -187,12 +188,14 @@ Loading checks the name, element array, unique IDs, supported types, coordinate 
 | Danger | `#DC2626` |
 | Selection | `#818CF8` |
 
+The editor automatically follows the operating system's light or dark appearance preference. Diagram element fill colours remain unchanged.
 The desktop shell uses a 64px header, 240px library and 280px inspector. The 1600 × 1100px canvas keeps a fixed coordinate system. Panels become drawers at 1020px and below. The toolbar wraps into two rows at 780px and below. System fonts, compact property labels and 20px grid spacing keep the workspace readable.
 
 ## Manual tests
 
 | Action | Expected result |
 | --- | --- |
+| Change system appearance to light or dark | Editor theme updates automatically; diagram shape fill colours remain unchanged |
 | Open in a fresh browser profile | Blank workspace, zero elements and visible instructions |
 | Add all four tile types | Four distinct selectable shapes and an accurate count |
 | Click blank canvas | Outline disappears and inspector shows no selection |
