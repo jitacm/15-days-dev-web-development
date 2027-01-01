@@ -34,6 +34,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 - Start a blank diagram, rename it or load the library checkout example.
 - Represent actions with process rectangles, conditions with diamonds, boundaries with rounded terminals and notes with text blocks.
 - Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
+- Move selected shapes with arrow keys (1px) or Shift + Arrow keys (10px), while keeping them within canvas boundaries.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
 
@@ -197,6 +198,10 @@ The desktop shell uses a 64px header, 240px library and 280px inspector. The 160
 | Add all four tile types | Four distinct selectable shapes and an accurate count |
 | Click blank canvas | Outline disappears and inspector shows no selection |
 | Drag a shape from its corner | The grabbed point stays under the pointer |
+| Focus a shape and press an arrow key | Shape moves by 1px in the selected direction |
+| Hold Shift and press an arrow key | Shape moves by 10px in the selected direction |
+| Move a shape against each canvas edge | Shape remains within canvas boundaries |
+| Move a focused shape with the keyboard | Inspector coordinates update and save state becomes Unsaved |
 | Scroll both axes and drag again | No jump caused by scrolling |
 | Drag a process past all edges | X stays within 0–1436 and Y within 0–1024 |
 | Cancel a drag or release outside the shape | Subsequent pointer movement leaves the item in place |

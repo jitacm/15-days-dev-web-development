@@ -20,6 +20,36 @@ export function workspace(select, moved) {
     nodes.set(item.id, node);
     surface.append(node);
     node.addEventListener('click', () => select(item));
+    node.addEventListener('focus', () => select(item));
+    node.addEventListener('keydown', event => {
+      const directions = {
+        ArrowLeft: [-1, 0],
+        ArrowRight: [1, 0],
+        ArrowUp: [0, -1],
+        ArrowDown: [0, 1]
+      };
+
+      const direction = directions[event.key];
+      if (!direction) return;
+
+      event.preventDefault();
+      select(item);
+
+      const step = event.shiftKey ? 10 : 1;
+      const beforeX = item.x;
+      const beforeY = item.y;
+
+      place(
+        item,
+        item.x + direction[0] * step,
+        item.y + direction[1] * step
+      );
+
+      if (beforeX !== item.x || beforeY !== item.y) {
+        node.style.transform = 'translate(' + item.x + 'px,' + item.y + 'px)';
+        moved(item);
+      }
+    });
     node.addEventListener('pointerdown', event => {
       if (drag || !event.isPrimary || event.button !== 0) return;
       const rect = node.getBoundingClientRect();
