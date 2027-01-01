@@ -68,8 +68,10 @@ byId('save').onclick = () => {
 };
 
 function runCode() {
-  renderPreview(snapshot());
+  const code = snapshot();
+  renderPreview(code);
   switchPanel('output');
+  setSaveStatus(false, 'Preview updated · Save to keep changes');
 }
 byId('run').onclick = runCode;
 byId('refresh').onclick = runCode;

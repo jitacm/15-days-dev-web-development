@@ -12,6 +12,9 @@ function clock(minutes) {
 function updateTrip() {
   const { departure, stops } = currentRoute;
   const index = pickup.selectedIndex;
+  if (index < 0 || index >= stops.length - 1) {
+  return;
+  }
   const offset = stops[index][1];
   const lastOffset = stops[stops.length - 1][1];
 

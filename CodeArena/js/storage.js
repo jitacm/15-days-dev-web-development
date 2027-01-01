@@ -17,3 +17,12 @@ function restorePlayground() {
 function savePlayground(data) {
   localStorage.setItem(storageKey, JSON.stringify(data));
 }
+function savePlayground(data) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.error('Unable to save playground:', error);
+    return false;
+  }
+}
