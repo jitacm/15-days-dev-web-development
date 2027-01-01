@@ -33,6 +33,7 @@ function bindUploads() {
     busy = true;
     message('');
     get('problem').textContent = '';
+    get('problem').textContent = 'Importing CSV...';
     try {
       const file = await load();
       parseCSV(file.text);
@@ -43,8 +44,9 @@ function bindUploads() {
       if (dialog.open) get('problem').textContent = reason;
       else message(reason);
     } finally {
-      busy = false;
-    }
+  busy = false;
+  get('problem').textContent = '';
+}
   }
 
   document.querySelectorAll('[data-import]').forEach(button => {
