@@ -91,11 +91,13 @@ function setupChart(data, stats) {
   const canvas = get('chart');
   const note = get('note');
   const generate = get('generate');
+  const download = get('download-chart');
   let redraw = null;
 
   function empty(text) {
     redraw = null;
     canvas.hidden = true;
+    download.disabled = true;
     note.textContent = text;
   }
   data.headers.forEach((name, index) => {
@@ -120,6 +122,7 @@ function setupChart(data, stats) {
     const range = Math.max(0, ...values) - Math.min(0, ...values);
     if (!Number.isFinite(range)) return empty('These numbers exceed the chart range. Select another measure.');
     canvas.hidden = false;
+    download.disabled = false;
     canvas.parentElement.scrollLeft = 0;
     note.textContent = 'Mean by category · ' + visible.length + ' of ' + bars.length +
       ' groups in file order · ' + skipped + ' incomplete rows skipped';
@@ -131,6 +134,14 @@ function setupChart(data, stats) {
 
   x.onchange = y.onchange = () => empty('Press Generate chart to display these columns.');
   generate.onclick = render;
+  download.onclick = () => {
+    if (canvas.hidden) return;
+
+    const link = document.createElement('a');
+    link.download = 'datacanvas-chart.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  };
   new ResizeObserver(() => { if (redraw) redraw(); }).observe(canvas.parentElement);
   render();
 }

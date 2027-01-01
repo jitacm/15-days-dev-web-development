@@ -30,5 +30,14 @@ aside nav a:hover, aside nav button:hover { background: #223657; text-decoration
 select { display: block; width: 100%; margin-top: 8px; text-overflow: ellipsis; }
 #note { font-size: 14px; margin-top: 16px; }
 .plot { overflow-x: auto; }
+.chart-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+#download-chart:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
 canvas { display: block; }
 #visualization { scroll-margin-top: 16px; }
