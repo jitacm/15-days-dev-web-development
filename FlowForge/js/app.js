@@ -26,6 +26,13 @@ function changed() {
   status(false);
 }
 
+window.addEventListener('beforeunload', event => {
+  if (!dirty) return;
+
+  event.preventDefault();
+  event.returnValue = '';
+});
+
 function summary() {
   const count = diagram.elements.length;
   byId('empty').hidden = count > 0;
