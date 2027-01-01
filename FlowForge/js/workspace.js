@@ -22,11 +22,12 @@ export function workspace(select, moved) {
     node.addEventListener('click', () => select(item));
     node.addEventListener('pointerdown', event => {
       if (drag || !event.isPrimary || event.button !== 0) return;
+      // Picking the target of a connection must not move it.
+      if (select(item) === false) return;
       const rect = node.getBoundingClientRect();
       drag = { item, pointer: event.pointerId, dx: event.clientX - rect.left,
         dy: event.clientY - rect.top };
       node.setPointerCapture(event.pointerId);
-      select(item);
     });
     node.addEventListener('pointermove', event => {
       if (!drag || drag.pointer !== event.pointerId || drag.item !== item) return;
@@ -95,5 +96,5 @@ export function workspace(select, moved) {
     nodes.delete(item.id);
   }
 
-  return { insert, reset, highlight, remove, update: item => paint(nodes.get(item.id), item) };
+  return { insert, reset, highlight, remove, focus: item => nodes.get(item.id).focus(), update: item => paint(nodes.get(item.id), item) };
 }

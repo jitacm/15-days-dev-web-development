@@ -50,6 +50,7 @@
         <div id="viewport" tabindex="0" aria-label="Scrollable workspace">
           <div id="board"></div>
         </div>
+        <div id="notice" role="status"><span id="notice-text"></span><button id="cancel" hidden>Cancel</button></div>
         <div id="empty">
           <svg viewBox="0 0 170 92" width="170" height="92" aria-hidden="true">
             <path d="M40 50h95" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
@@ -70,7 +71,7 @@
       <div id="hint">
         <img src="assets/icons/cursor.svg" alt="">
         <strong>No selection</strong>
-        <p>Select a shape on the canvas to edit its properties.</p>
+        <p>Select a shape or an arrow on the canvas to edit its properties.</p>
       </div>
       <div id="fields" hidden>
         <h3>Component type</h3>
@@ -81,7 +82,18 @@
         <div class="color-row"><input type="color" id="color"><output for="color" id="hex"></output></div>
         <h3>Position · px</h3>
         <div class="coords"><span>X <output id="x"></output></span><span>Y <output id="y"></output></span></div>
+        <h3>Connections</h3>
+        <ul id="links"></ul>
+        <button id="connect"><img src="assets/icons/connect.svg" alt="">Connect to another shape</button>
         <button id="delete"><img src="assets/icons/trash.svg" alt="">Delete component</button>
+      </div>
+      <div id="link-fields" hidden>
+        <h3>Connection</h3>
+        <strong id="ends"></strong>
+        <label for="link-label">Label</label>
+        <input id="link-label" maxlength="24" autocomplete="off" placeholder="For example, Yes">
+        <button id="reverse">Reverse direction</button>
+        <button id="unlink"><img src="assets/icons/trash.svg" alt="">Delete connection</button>
       </div>
     </aside>
   </main>

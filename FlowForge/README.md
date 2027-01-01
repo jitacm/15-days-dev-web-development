@@ -18,6 +18,7 @@ FlowForge is a browser-based workspace for sketching a process with labelled sha
 - [Rendering lifecycle](#rendering-lifecycle)
 - [Local storage](#local-storage)
 - [Design system](#design-system)
+- [Automated tests](#automated-tests)
 - [Manual tests](#manual-tests)
 - [Troubleshooting](#troubleshooting)
 - [Git and GitHub workflow](#git-and-github-workflow)
@@ -34,6 +35,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 - Start a blank diagram, rename it or load the library checkout example.
 - Represent actions with process rectangles, conditions with diamonds, boundaries with rounded terminals and notes with text blocks.
 - Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
+- Connect shapes with arrows that follow them. Label an arrow, reverse it or delete it.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
 
@@ -57,14 +59,16 @@ In VS Code, right-click `index.html` in Explorer and choose **Open with Live Ser
 3. Press a shape and drag from the point you grabbed. On a touchscreen, swipe on the blank canvas to scroll instead.
 4. Select a shape and open **Properties**. Change its label or choose a background colour. The inspector displays the upper-left X and Y coordinates in pixels.
 5. Click blank canvas to deselect. To remove an element, select it and use **Delete component**.
-6. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
-7. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
+6. To show what follows a shape, select it and choose **Connect to another shape**, then pick the target. With a keyboard, press Tab to reach the target and Enter to pick it. Escape, **Cancel** or a click on blank canvas stops without connecting.
+7. Select an arrow, or its entry under **Connections**, to add a label such as “Yes”, reverse it or delete it. Deleting a shape also deletes its arrows.
+8. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
+9. **Clear** removes the elements and connections after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens an example with seven elements and five connections. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
 
 Use the information button for a quick guide. On compact screens, close a drawer with its close button, the shaded backdrop or Escape.
 
 ## Example workflow
 
-Create a diagram called **Lab handover**. Arrange a Start / End block labelled “Start”, a Process called “Check equipment” and a Decision called “All present?” in a column. Put “Yes · Sign log” underneath and “No · Report item” to the right as two processes. Place a text annotation “Lab A” above the column. Give the reporting step a distinct fill and save. The footer should show six elements. Reload and check both outcomes.
+Create a diagram called **Lab handover**. Arrange a Start / End block labelled “Start”, a Process called “Check equipment” and a Decision called “All present?” in a column. Put “Yes · Sign log” underneath and “No · Report item” to the right as two processes. Place a text annotation “Lab A” above the column. Connect Start to “Check equipment”, that step to “All present?”, and the decision to both outcomes. Give the reporting step a distinct fill and save. The footer should show six elements and four connections. Reload and check both outcomes.
 
 ## Technology and architecture
 
@@ -91,6 +95,7 @@ FlowForge/
 │   ├── favicon.svg
 │   └── icons/
 │       ├── close.svg
+│       ├── connect.svg
 │       ├── cursor.svg
 │       ├── edit.svg
 │       ├── info.svg
@@ -104,13 +109,17 @@ FlowForge/
 │   ├── workspace.css
 │   ├── style.css
 │   └── responsive.css
-└── js/
-    ├── app.js
-    ├── workspace.js
-    ├── elements.js
-    ├── properties.js
-    ├── storage.js
-    └── utils.js
+├── js/
+│   ├── app.js
+│   ├── workspace.js
+│   ├── connections.js
+│   ├── connectors.js
+│   ├── elements.js
+│   ├── properties.js
+│   ├── storage.js
+│   └── utils.js
+└── tests/
+    └── connections.test.mjs
 ```
 
 | File | Responsibility |
@@ -119,6 +128,7 @@ FlowForge/
 | README.md / CONTRIBUTING.md | Operation and architecture / collaboration and review |
 | logo.svg / favicon.svg | Header mark / browser tab icon |
 | close.svg / cursor.svg / edit.svg | Panel dismissal / empty selection / title editing cue |
+| connect.svg | Connect command |
 | info.svg / panel.svg / plus.svg | About dialog / drawer toggles / new diagram |
 | sample.svg / save.svg / trash.svg | Sample loading / local save / clear and delete |
 | variables.css | Palette, borders and radius |
@@ -127,9 +137,12 @@ FlowForge/
 | responsive.css | Compact header, drawers and short-screen rules |
 | app.js | Startup, state, commands, panel visibility and status |
 | workspace.js | Placement, node lookup, pointer capture and movement |
+| connections.js | Connection rules, validation and arrow paths, without DOM access |
+| connectors.js | SVG arrow layer and arrow selection |
 | elements.js | Shape metadata, sample content, SVG creation and label painting |
 | properties.js | Inspector values and edit callbacks |
 | storage.js | Snapshot validation, serialization and restoration |
+| connections.test.mjs | Node tests for the connection rules and paths |
 | utils.js | Board dimensions, IDs, bounds, foreground contrast and dialogs |
 
 ## Diagram data
@@ -143,9 +156,15 @@ A valid saved document looks like this. Coordinates refer to each element's boun
     {"id":"306e478d102b402187a35702546ce56b","type":"terminal","x":46,"y":30,"label":"Start","color":"#ccfbf1"},
     {"id":"09e1713c5bf9450c8c6654a58b382ba1","type":"process","x":44,"y":145,"label":"Scan book","color":"#e0e7ff"},
     {"id":"6dc7c20edcfd488e822a097ba642acf1","type":"decision","x":32,"y":265,"label":"Available?","color":"#fef3c7"}
+  ],
+  "connections": [
+    {"id":"5b1f0a86c2b94d0f8a3f1d2c7e604b95","from":"306e478d102b402187a35702546ce56b","to":"09e1713c5bf9450c8c6654a58b382ba1","label":""},
+    {"id":"c07d9e3415aa4f6bb1d8e2f09a5c7d43","from":"09e1713c5bf9450c8c6654a58b382ba1","to":"6dc7c20edcfd488e822a097ba642acf1","label":"Found"}
   ]
 }
 ```
+
+A connection stores the IDs of its two shapes and a label of up to 24 characters. Arrow paths are worked out from the shape positions and are never saved. Two shapes can have one arrow in each direction, and a shape cannot connect to itself. `connections` is optional when loading, so diagrams saved before it existed still open.
 
 The four type keys are `process`, `decision`, `terminal` and `text`. Geometry is determined by type. Names allow 60 characters and labels allow 32. Fills use six-digit hex colours. Labels are rendered as text.
 
@@ -165,13 +184,14 @@ For example, if the board starts at viewport X = −80, the pointer is at X = 22
 1. Startup restores a validated diagram or creates a blank model. Shape tiles reuse the SVG geometry used by the canvas.
 2. Insertion creates a unique ID and searches the visible area for a free position near its centre. On a crowded surface the new shape can overlap another. Drag it to separate them.
 3. Selection highlights the button and updates the inspector and footer. Moving updates a CSS transform and coordinate readouts without rebuilding the canvas.
-4. Label and fill edits repaint the selected button. Deletion removes the corresponding model entry and DOM node. Replacing a diagram rebuilds the map and clears selection.
+4. Arrows are drawn on one SVG layer under the shapes and recalculated whenever a shape moves. Each arrow takes the first simple right-angled path that avoids the other shapes. On a crowded canvas with no clear path it takes the direct one and can pass behind a shape.
+5. Label and fill edits repaint the selected button. Deletion removes the corresponding model entry and DOM node. Replacing a diagram rebuilds the map and clears selection.
 
 ## Local storage
 
 **Save replaces the previous snapshot** at `flowforge.diagram.v1` using JSON. Changes stay in memory until Save succeeds. Refreshing discards unsaved edits. Selection alone leaves the save state unchanged.
 
-Loading checks the name, element array, unique IDs, supported types, coordinate bounds, label lengths and colours. An unreadable snapshot opens a warning and a blank workspace without automatically overwriting the stored data. A failed write keeps the diagram open. Clearing browser site data removes the snapshot. Avoid storing sensitive information on shared devices.
+Loading checks the name, element array, unique IDs, supported types, coordinate bounds, label lengths, colours and connections. An unreadable snapshot opens a warning and a blank workspace without automatically overwriting the stored data. A failed write keeps the diagram open. Clearing browser site data removes the snapshot. Avoid storing sensitive information on shared devices.
 
 ## Design system
 
@@ -188,6 +208,14 @@ Loading checks the name, element array, unique IDs, supported types, coordinate 
 | Selection | `#818CF8` |
 
 The desktop shell uses a 64px header, 240px library and 280px inspector. The 1600 × 1100px canvas keeps a fixed coordinate system. Panels become drawers at 1020px and below. The toolbar wraps into two rows at 780px and below. System fonts, compact property labels and 20px grid spacing keep the workspace readable.
+
+## Automated tests
+
+The connection rules and arrow paths have tests that use the runner built into Node.js 22.7 or later. Run them from the FlowForge directory. The app itself does not need Node.js.
+
+```bash
+node --test tests/connections.test.mjs
+```
 
 ## Manual tests
 
@@ -207,7 +235,12 @@ The desktop shell uses a 64px header, 240px library and 280px inspector. The 160
 | Select a saved shape without moving it | Saved indicator stays unchanged |
 | Edit and refresh without saving | The last saved version returns |
 | Cancel Clear, then confirm Clear | First the diagram remains intact, then only the title remains |
-| Load the sample | Library checkout opens with seven elements |
+| Connect two shapes, then drag each one | The arrow stays attached and goes around shapes in its way |
+| Choose **Connect to another shape** and press Escape | No arrow is added and the first shape stays selected |
+| Connect the same two shapes again | A message says they are already connected |
+| Label an arrow, save and refresh | The arrow, its direction and its label return |
+| Delete a shape that has arrows | Its arrows disappear and the others stay |
+| Load the sample | Library checkout opens with seven elements and five connections |
 | Edit the sample and cancel New | The sample and edit remain |
 | Confirm New | Untitled workspace with zero elements |
 | Open at 360px and 768px | Drawers open separately and can be dismissed |

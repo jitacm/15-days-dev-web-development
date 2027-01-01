@@ -73,7 +73,13 @@ aside { flex: none; overflow: auto; padding: 14px 18px 22px; background: white; 
 #tiles button:hover,#tiles button:active { border-color: var(--selection); background: var(--tint); color: var(--primary); }
 #tiles svg { width: 62px; height: 42px; }
 .example { border-top: var(--line); margin-top: 26px; }
-#sample,#delete { width: 100%; }
+#sample,#delete,#connect,#reverse,#unlink,#links button { width: 100%; }
+#links { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+#links:empty { display: none; }
+#links button { justify-content: flex-start; text-align: left; background: var(--bg); overflow-wrap: anywhere; }
+#links button:hover { border-color: var(--selection); background: var(--tint); }
+#ends { overflow-wrap: anywhere; }
+#reverse { margin-top: 20px; }
 #hint { text-align: center; padding: 56px 8px 0; }
 #hint img { display: block; margin: 0 auto 14px; width: 48px; background: var(--bg); padding: 12px; border-radius: 14px; }
 #hint p { margin-top: 6px; }
@@ -83,8 +89,9 @@ label { display: block; font-size: 13px; font-weight: 550; margin: 20px 0 6px; }
 output { font: 13px ui-monospace, monospace; color: var(--text); }
 .coords span { flex: 1; background: var(--bg); color: var(--muted); }
 .coords output { margin-left: 10px; }
-#delete { color: var(--danger); border-color: #fecaca; margin-top: 28px; }
-#delete:hover { background: #fef2f2; }
+#delete,#unlink { color: var(--danger); border-color: #fecaca; margin-top: 28px; }
+#unlink { margin-top: 10px; }
+#delete:hover,#unlink:hover { background: #fef2f2; }
 footer { gap: 20px; border-top: var(--line); min-height: 34px; padding: 6px 18px; font-variant-numeric: tabular-nums; }
 #size { margin-left: auto; }
 #selection { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }

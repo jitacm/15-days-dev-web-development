@@ -1,4 +1,5 @@
 import { ink, uniqueId } from './utils.js';
+import { createConnection } from './connections.js';
 
 export const shapes = {
   process: { name: 'Process', width: 164, height: 76, fill: '#e0e7ff', stroke: '#6366f1' },
@@ -12,17 +13,21 @@ export function createElement(type, x, y, label = shapes[type].name) {
 }
 
 export function sampleDiagram() {
+  const elements = [
+    createElement('text', 40, 30, 'Library desk'),
+    createElement('terminal', 46, 135, 'Start'),
+    createElement('process', 44, 243, 'Scan book'),
+    createElement('decision', 32, 355, 'Available?'),
+    createElement('process', 44, 534, 'Yes · Issue book'),
+    createElement('terminal', 46, 650, 'End'),
+    createElement('process', 276, 387, 'No · Reserve')
+  ];
+  const [, start, scan, available, issue, end, reserve] = elements.map(item => item.id);
   return {
     name: 'Library checkout',
-    elements: [
-      createElement('text', 40, 30, 'Library desk'),
-      createElement('terminal', 46, 135, 'Start'),
-      createElement('process', 44, 243, 'Scan book'),
-      createElement('decision', 32, 355, 'Available?'),
-      createElement('process', 44, 534, 'Yes · Issue book'),
-      createElement('terminal', 46, 650, 'End'),
-      createElement('process', 276, 387, 'No · Reserve')
-    ]
+    elements,
+    connections: [[start, scan], [scan, available], [available, issue], [issue, end], [available, reserve]]
+      .map(([from, to]) => createConnection(from, to))
   };
 }
 
