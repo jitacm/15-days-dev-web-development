@@ -23,7 +23,7 @@ function bindEditor(id, activate, edited) {
   }
 
   function updateNumbers() {
-    const total = field.value.split('\n').length;
+    const total = field.value.split('\n').length || 1;
     if (previousLines !== total) {
       numbers.textContent = Array.from({ length: total }, (_, i) => i + 1).join('\n');
       previousLines = total;

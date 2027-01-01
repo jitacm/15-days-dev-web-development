@@ -32,3 +32,56 @@ select { display: block; width: 100%; margin-top: 8px; text-overflow: ellipsis; 
 .plot { overflow-x: auto; }
 canvas { display: block; }
 #visualization { scroll-margin-top: 16px; }
+
+/* Mobile responsive dashboard */
+@media (max-width: 768px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  aside {
+    position: relative;
+    height: auto;
+    padding: 16px;
+  }
+
+  aside nav {
+    flex-direction: row;
+    gap: 8px;
+    padding-block: 16px;
+    overflow-x: auto;
+  }
+
+  aside nav a,
+  aside nav button {
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .current {
+    display: none;
+  }
+
+  .workspace {
+    padding: 20px 16px;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace {
+    padding: 16px 12px;
+  }
+}
+
