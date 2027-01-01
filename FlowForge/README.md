@@ -18,6 +18,7 @@ FlowForge is a browser-based workspace for sketching a process with labelled sha
 - [Rendering lifecycle](#rendering-lifecycle)
 - [Local storage](#local-storage)
 - [Design system](#design-system)
+- [Automated tests](#automated-tests)
 - [Manual tests](#manual-tests)
 - [Troubleshooting](#troubleshooting)
 - [Git and GitHub workflow](#git-and-github-workflow)
@@ -34,6 +35,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 - Start a blank diagram, rename it or load the library checkout example.
 - Represent actions with process rectangles, conditions with diamonds, boundaries with rounded terminals and notes with text blocks.
 - Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
+- Zoom the canvas from 20% to 200% or fit the whole diagram on screen.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
 
@@ -57,8 +59,9 @@ In VS Code, right-click `index.html` in Explorer and choose **Open with Live Ser
 3. Press a shape and drag from the point you grabbed. On a touchscreen, swipe on the blank canvas to scroll instead.
 4. Select a shape and open **Properties**. Change its label or choose a background colour. The inspector displays the upper-left X and Y coordinates in pixels.
 5. Click blank canvas to deselect. To remove an element, select it and use **Delete component**.
-6. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
-7. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
+6. Use the controls at the bottom right of the canvas to zoom out or in. **Fit** shows every shape at once and the percentage button returns to 100%. You can also hold Ctrl (or Command) and turn the mouse wheel, or pinch on a trackpad, to zoom around the pointer.
+7. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
+8. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
 
 Use the information button for a quick guide. On compact screens, close a drawer with its close button, the shaded backdrop or Escape.
 
@@ -94,6 +97,7 @@ FlowForge/
 │       ├── cursor.svg
 │       ├── edit.svg
 │       ├── info.svg
+│       ├── minus.svg
 │       ├── panel.svg
 │       ├── plus.svg
 │       ├── sample.svg
@@ -104,13 +108,16 @@ FlowForge/
 │   ├── workspace.css
 │   ├── style.css
 │   └── responsive.css
-└── js/
-    ├── app.js
-    ├── workspace.js
-    ├── elements.js
-    ├── properties.js
-    ├── storage.js
-    └── utils.js
+├── js/
+│   ├── app.js
+│   ├── workspace.js
+│   ├── zoom.js
+│   ├── elements.js
+│   ├── properties.js
+│   ├── storage.js
+│   └── utils.js
+└── tests/
+    └── zoom.test.mjs
 ```
 
 | File | Responsibility |
@@ -119,7 +126,8 @@ FlowForge/
 | README.md / CONTRIBUTING.md | Operation and architecture / collaboration and review |
 | logo.svg / favicon.svg | Header mark / browser tab icon |
 | close.svg / cursor.svg / edit.svg | Panel dismissal / empty selection / title editing cue |
-| info.svg / panel.svg / plus.svg | About dialog / drawer toggles / new diagram |
+| info.svg / panel.svg | About dialog / drawer toggles |
+| plus.svg / minus.svg | New diagram and zoom in / zoom out |
 | sample.svg / save.svg / trash.svg | Sample loading / local save / clear and delete |
 | variables.css | Palette, borders and radius |
 | style.css | Application shell, buttons, inspector and dialog |
@@ -127,6 +135,8 @@ FlowForge/
 | responsive.css | Compact header, drawers and short-screen rules |
 | app.js | Startup, state, commands, panel visibility and status |
 | workspace.js | Placement, node lookup, pointer capture and movement |
+| zoom.js | Canvas scale, fitting, wheel zoom and screen to canvas conversion |
+| zoom.test.mjs | Node tests for zoom steps, limits and fitting |
 | elements.js | Shape metadata, sample content, SVG creation and label painting |
 | properties.js | Inspector values and edit callbacks |
 | storage.js | Snapshot validation, serialization and restoration |
@@ -151,14 +161,18 @@ The four type keys are `process`, `decision`, `terminal` and `text`. Geometry is
 
 ## Pointer handling and coordinates
 
-On primary pointer down, the workspace records the pointer ID and the offset inside the element. Pointer capture keeps move events directed to that button when the pointer leaves its bounds. Each move uses the current canvas rectangle from `getBoundingClientRect()`.
+On primary pointer down, the workspace records the pointer ID and the offset inside the element, in canvas pixels. Pointer capture keeps move events directed to that button when the pointer leaves its bounds. Each move uses the current canvas rectangle from `getBoundingClientRect()`.
 
 ```text
-x = clamp(round(clientX - boardLeft - grabX), 0, boardWidth - elementWidth)
-y = clamp(round(clientY - boardTop  - grabY), 0, boardHeight - elementHeight)
+x = clamp(round((clientX - boardLeft) / scale - grabX), 0, boardWidth - elementWidth)
+y = clamp(round((clientY - boardTop)  / scale - grabY), 0, boardHeight - elementHeight)
 ```
 
-For example, if the board starts at viewport X = −80, the pointer is at X = 220 and the grab offset is 20, the new X is 280. The rectangle already reflects scrolling. Adding the scroll offset again would shift the shape. Pointer up, cancellation or loss of capture ends the drag at the last valid position.
+At 100% the scale is 1. For example, if the board starts at viewport X = −80, the pointer is at X = 220 and the grab offset is 20, the new X is 280. The rectangle already reflects scrolling. Adding the scroll offset again would shift the shape. At 50%, moving the pointer 60 screen pixels moves the shape 120 canvas pixels, so it stays under the pointer.
+
+Zoom is a CSS transform on the board. Shape coordinates always stay in the 1600 × 1100 system, so zooming never changes a diagram, its save state or its saved data. A reload starts at 100%.
+
+Pointer up, cancellation or loss of capture ends the drag at the last valid position.
 
 ## Rendering lifecycle
 
@@ -189,6 +203,14 @@ Loading checks the name, element array, unique IDs, supported types, coordinate 
 
 The desktop shell uses a 64px header, 240px library and 280px inspector. The 1600 × 1100px canvas keeps a fixed coordinate system. Panels become drawers at 1020px and below. The toolbar wraps into two rows at 780px and below. System fonts, compact property labels and 20px grid spacing keep the workspace readable.
 
+## Automated tests
+
+The zoom steps, limits and fitting have tests that use the runner built into Node.js 22.7 or later. Run them from the FlowForge directory. The app itself does not need Node.js.
+
+```bash
+node --test tests/zoom.test.mjs
+```
+
 ## Manual tests
 
 | Action | Expected result |
@@ -198,6 +220,10 @@ The desktop shell uses a 64px header, 240px library and 280px inspector. The 160
 | Click blank canvas | Outline disappears and inspector shows no selection |
 | Drag a shape from its corner | The grabbed point stays under the pointer |
 | Scroll both axes and drag again | No jump caused by scrolling |
+| Zoom to 50% and 150% and drag at each | The grabbed point stays under the pointer |
+| Load the sample on a phone-sized screen and press **Fit** | All seven shapes are visible |
+| Hold Ctrl and turn the wheel over a shape | The canvas zooms and that shape stays under the pointer |
+| Save, then zoom | The saved indicator stays unchanged |
 | Drag a process past all edges | X stays within 0–1436 and Y within 0–1024 |
 | Cancel a drag or release outside the shape | Subsequent pointer movement leaves the item in place |
 | Enter a label such as `<b>Test</b>` | Literal characters appear without HTML formatting |

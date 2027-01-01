@@ -6,8 +6,23 @@
 .stage { position: relative; flex: 1; min-height: 0; background: var(--bg); }
 #viewport { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; }
 #viewport:focus-visible { outline-offset: -3px; }
+/* The bottom margin lets the lowest shapes scroll clear of the zoom controls. */
+#sheet { margin: 0 auto 84px; overflow: hidden; }
+#zoom {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  display: flex;
+  background: white;
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 8px #17203318;
+}
+#zoom button { border-color: transparent; padding: 6px 10px; }
+#zoom-reset { min-width: 58px; font-variant-numeric: tabular-nums; }
 #board {
   position: relative;
+  transform-origin: 0 0;
   overflow: hidden;
   background: radial-gradient(circle, #d6ddeb 1px, transparent 1.25px) 0 0 / 20px 20px var(--paper);
   user-select: none;
