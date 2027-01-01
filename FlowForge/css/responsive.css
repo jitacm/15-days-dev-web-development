@@ -1,0 +1,36 @@
+@media (max-width: 1020px) {
+  aside { position: absolute; inset-block: 0; z-index: 3; max-width: 90%; }
+  #library { left: 0; }
+  #inspector { right: 0; }
+  #shade { position: absolute; inset: 0; z-index: 2; }
+  button,.bar button { min-height: 44px; }
+  input { font-size: 16px; }
+  header { gap: 8px; padding: 8px 12px; }
+  .brand { padding-right: 12px; }
+}
+@media (max-width: 780px) {
+  header { display: grid; grid-template-columns: minmax(0,1fr) auto; }
+  .name { grid-column: 1 / -1; grid-row: 1; margin-left: 142px; }
+  #state { grid-column: 1; grid-row: 2; }
+  .actions { grid-column: 2; grid-row: 2; }
+  .brand { grid-column: 1; grid-row: 1; width: max-content; font-size: 16px; gap: 6px; padding-right: 8px; }
+  .brand img { width: 28px; }
+  .actions { gap: 4px; width: max-content; justify-self: end; }
+  .actions button { flex-shrink: 0; padding: 6px 10px; }
+  .actions #clear img,.actions #new img { display: none; }
+  footer { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; font-size: 11px; padding: 5px 10px; }
+  #size { margin: 0; }
+  footer span:nth-child(even) { text-align: right; }
+  .bar span { display: none; }
+}
+@media (max-width: 380px) {
+  .actions button { padding-inline: 7px; font-size: 12px; }
+  #save img { display: none; }
+  header { padding-inline: 8px; }
+}
+@media (max-height: 480px) {
+  #empty svg,#empty p { display: none; }
+  #empty h1 { font-size: 18px; margin-bottom: 8px; }
+  header { padding-block: 2px; min-height: 44px; }
+  .bar { padding-block: 2px; }
+}
