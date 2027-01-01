@@ -25,7 +25,7 @@ aside nav a:hover, aside nav button:hover { background: #223657; text-decoration
 .stats strong { display: block; color: var(--navy); font-size: 32px; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .stats img { margin-bottom: 8px; }
 .stats div:last-child img { filter: hue-rotate(172deg); }
-.filters { display: grid; gap: 16px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; align-items: end; margin-top: 24px; }
+.filters { display: grid; gap: 16px; grid-template-columns: repeat(3, minmax(0,1fr)) auto; align-items: end; margin-top: 24px; }
 .filters label { min-width: 0; font-size: 13px; color: #475569; font-weight: 600; }
 select { display: block; width: 100%; margin-top: 8px; text-overflow: ellipsis; }
 #note { font-size: 14px; margin-top: 16px; }

@@ -89,6 +89,7 @@ function setupChart(data, stats) {
   const x = get('x');
   const y = get('y');
   const canvas = get('chart');
+  const sort = get('chart-sort');
   const note = get('note');
   const generate = get('generate');
   let redraw = null;
@@ -103,7 +104,7 @@ function setupChart(data, stats) {
     if (stats.numbers.includes(index)) y.add(new Option(name, index));
   });
   if (!stats.numbers.length) {
-    x.disabled = y.disabled = generate.disabled = true;
+    x.disabled = y.disabled = sort.disabled = generate.disabled = true;
     empty('No numerical columns. Use a column containing only numbers and blank cells.');
     return;
   }
@@ -115,14 +116,28 @@ function setupChart(data, stats) {
     const a = Number(x.value), b = Number(y.value);
     const { bars, skipped } = summarize(data.rows, a, b);
     if (!bars.length) return empty('No complete pairs for these columns.');
-    const visible = bars.slice(0, 24);
+    const sorted = [...bars];
+
+    if (sort.value === 'descending') {
+      sorted.sort((a, b) => b.value - a.value);
+    } else if (sort.value === 'ascending') {
+      sorted.sort((a, b) => a.value - b.value);
+    }
+
+    const visible = sorted.slice(0, 24);
     const values = visible.map(bar => bar.value);
     const range = Math.max(0, ...values) - Math.min(0, ...values);
     if (!Number.isFinite(range)) return empty('These numbers exceed the chart range. Select another measure.');
     canvas.hidden = false;
     canvas.parentElement.scrollLeft = 0;
+    const sortLabel = sort.value === 'descending'
+      ? 'highest to lowest'
+      : sort.value === 'ascending'
+        ? 'lowest to highest'
+        : 'original file order';
+
     note.textContent = 'Mean by category · ' + visible.length + ' of ' + bars.length +
-      ' groups in file order · ' + skipped + ' incomplete rows skipped';
+      ' groups · ' + sortLabel + ' · ' + skipped + ' incomplete rows skipped';
     canvas.setAttribute('aria-label', 'Mean ' + data.headers[b] + ' by ' + data.headers[a] +
       '. ' + visible.map(bar => bar.label + ' ' + axisNumber(bar.value)).join(', '));
     redraw = () => drawBars(canvas, visible, data.headers[a], data.headers[b]);
@@ -131,6 +146,7 @@ function setupChart(data, stats) {
 
   x.onchange = y.onchange = () => empty('Press Generate chart to display these columns.');
   generate.onclick = render;
+  sort.onchange = render;
   new ResizeObserver(() => { if (redraw) redraw(); }).observe(canvas.parentElement);
   render();
 }

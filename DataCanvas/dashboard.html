@@ -54,6 +54,13 @@
       <div class="filters">
         <label>X axis · Category<select id="x"></select></label>
         <label>Y axis · Measure<select id="y"></select></label>
+        <label>Sort categories
+          <select id="chart-sort">
+            <option value="original">Original order</option>
+            <option value="descending">Highest to lowest</option>
+            <option value="ascending">Lowest to highest</option>
+          </select>
+        </label>
         <button class="button" id="generate">Generate chart</button>
       </div>
       <p id="note" role="status"></p>
