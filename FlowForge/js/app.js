@@ -161,3 +161,14 @@ try {
   status(false, 'Could not restore');
   promptUser('Could not restore', 'The saved data is unreadable or unavailable. A blank diagram is open. Saving will replace any existing copy.', 'Close');
 }
+document.addEventListener('keydown', event => {
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'd' && selected) {
+    event.preventDefault();
+    const copy = createElement(selected.type, selected.x + 24, selected.y + 24);
+    Object.assign(copy, selected, { id: copy.id, x: copy.x, y: copy.y });
+    diagram.elements.push(copy);
+    canvas.insert(copy);
+    select(copy);
+    changed();
+  }
+});
