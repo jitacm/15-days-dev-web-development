@@ -79,6 +79,15 @@
         <input id="label" maxlength="32" autocomplete="off">
         <label for="color">Background</label>
         <div class="color-row"><input type="color" id="color"><output for="color" id="hex"></output></div>
+        <h3>Size · px</h3>
+        <div class="coords">
+          <label for="width">Width
+            <input id="width" type="number" min="100" max="600" step="1">
+          </label>
+          <label for="height">Height
+            <input id="height" type="number" min="48" max="400" step="1">
+          </label>
+        </div>
         <h3>Position · px</h3>
         <div class="coords"><span>X <output id="x"></output></span><span>Y <output id="y"></output></span></div>
         <button id="delete"><img src="assets/icons/trash.svg" alt="">Delete component</button>

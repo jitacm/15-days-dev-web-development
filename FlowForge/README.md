@@ -33,7 +33,8 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 
 - Start a blank diagram, rename it or load the library checkout example.
 - Represent actions with process rectangles, conditions with diamonds, boundaries with rounded terminals and notes with text blocks.
-- Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
+- Select and drag elements, resize them using a mouse handle or keyboard arrows, and set exact width and height in Properties.
+- Inspect element coordinates, edit labels and fills, and delete elements.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
 
@@ -55,10 +56,11 @@ In VS Code, right-click `index.html` in Explorer and choose **Open with Live Ser
 1. Click the title in the top bar and enter a diagram name. A blank title becomes **Untitled diagram** when the field loses focus.
 2. Open **Shapes** if the library is closed. Click or tap a tile to place its shape near the centre of the visible canvas.
 3. Press a shape and drag from the point you grabbed. On a touchscreen, swipe on the blank canvas to scroll instead.
-4. Select a shape and open **Properties**. Change its label or choose a background colour. The inspector displays the upper-left X and Y coordinates in pixels.
-5. Click blank canvas to deselect. To remove an element, select it and use **Delete component**.
-6. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
-7. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
+4. Select a shape and open **Properties**. Change its label, background colour, width or height. The inspector displays the upper-left X and Y coordinates in pixels.
+5. Resize a selected shape by dragging its bottom-right handle. You can also focus the handle and use arrow keys (5 px per press; hold Shift for 20 px), or enter dimensions directly in Properties. Minimum sizes and canvas boundaries are enforced.
+6. Click blank canvas to deselect. To remove an element, select it and use **Delete component**.
+7. Press **Save** and check for **Saved locally**. Refresh to reopen that snapshot.
+8. **Clear** removes the elements after confirmation and retains the name. **New** opens an untitled diagram. **Load sample** opens a seven-element example. New and sample ask before discarding edits. The previous local snapshot remains until you save again.
 
 Use the information button for a quick guide. On compact screens, close a drawer with its close button, the shaded backdrop or Escape.
 
