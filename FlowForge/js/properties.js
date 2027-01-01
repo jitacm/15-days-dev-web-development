@@ -16,12 +16,12 @@ export function inspect(item) {
   byId('hex').textContent = item.color.toUpperCase();
   coordinates(item);
 }
-
-export function bindProperties(change, remove) {
+export function bindProperties(change, remove, duplicate) {
   byId('label').addEventListener('input', event => change('label', event.target.value));
   byId('color').addEventListener('input', event => {
     byId('hex').textContent = event.target.value.toUpperCase();
     change('color', event.target.value);
   });
   byId('delete').addEventListener('click', remove);
+  byId('duplicate').addEventListener('click', duplicate);
 }

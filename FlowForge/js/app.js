@@ -96,7 +96,6 @@ for (const [type, shape] of Object.entries(shapes)) {
   };
   byId('tiles').append(button);
 }
-
 bindProperties((field, value) => {
   if (!selected) return;
   selected[field] = value;
@@ -108,6 +107,24 @@ bindProperties((field, value) => {
   canvas.remove(selected);
   diagram.elements = diagram.elements.filter(item => item.id !== selected.id);
   select(null);
+  changed();
+  closeOverlay();
+}, () => {
+  if (!selected) return;
+  const original = selected;
+  const duplicate = createElement(
+    original.type,
+    original.x + 20,
+    original.y + 20,
+    original.label
+  );
+  duplicate.color = original.color;
+  diagram.elements.push(duplicate);
+  canvas.insert(duplicate, {
+  x: original.x + 20,
+  y: original.y + 20
+});
+  select(duplicate);
   changed();
   closeOverlay();
 });

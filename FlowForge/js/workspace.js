@@ -52,10 +52,10 @@ export function workspace(select, moved) {
     if (!drag && event.target === surface) select(null);
   });
 
-  function insert(item) {
+  function insert(item, preferred = null) {
     const shape = shapes[item.type];
-    const x = view.scrollLeft + (view.clientWidth - shape.width) / 2;
-    const y = view.scrollTop + (view.clientHeight - shape.height) / 2;
+    const x = preferred ? preferred.x : view.scrollLeft + (view.clientWidth - shape.width) / 2;
+const y = preferred ? preferred.y : view.scrollTop + (view.clientHeight - shape.height) / 2;
     // Prefer the nearest free position inside the visible rectangle.
     const available = [];
     for (let top = view.scrollTop + 10; top + shape.height <= view.scrollTop + view.clientHeight; top += 20) {
