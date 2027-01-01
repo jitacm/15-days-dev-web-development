@@ -151,6 +151,10 @@ byId('save').onclick = () => {
   }
 };
 
+byId('print').onclick = () => {
+  window.print();
+};
+
 byId('size').textContent = board.width + ' × ' + board.height + ' px';
 try {
   const saved = load();

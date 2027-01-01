@@ -36,6 +36,7 @@ FlowForge lets a student arrange steps on a shared visual surface, place alterna
 - Select an element, drag it within the canvas, inspect its coordinates, edit its label or fill and delete it.
 - Track the element count, current selection, canvas size and save state. Clear the canvas through a confirmation dialog.
 - Save a snapshot locally and restore it by reopening the same site in the same browser profile.
+- Print the current diagram using the browser's print dialog or save it as a PDF, with a clean landscape layout.
 
 ## Installation
 
