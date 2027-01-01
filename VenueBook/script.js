@@ -93,8 +93,20 @@ function readRecords() {
 function positive(value) {
     return Number.isSafeInteger(value) && value > 0
 }
+function clearHistory() {
+    if (!confirm('Are you sure you want to clear all booking history?')) return;
+
+    localStorage.removeItem(key);
+    display([]);
+    byId('warning').textContent = '';
+    byId('result').textContent = 'Booking history cleared.';
+}
 
 function display(records) {
+    const clearButton = element('button', 'Clear Booking History');
+clearButton.type = 'button';
+clearButton.onclick = clearHistory;
+byId('history').append(clearButton);
     const saved = byId('saved')
     saved.replaceChildren()
     if (!records) return
