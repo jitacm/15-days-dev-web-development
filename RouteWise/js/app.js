@@ -1,7 +1,22 @@
 const routeList = document.querySelector('#routes');
 const pickup = document.querySelector('#pickup');
 const stopList = document.querySelector('#stops');
+const favToggle = document.querySelector('#fav-toggle');
+const favFilter = document.querySelector('#fav-filter');
+
 let currentRoute = routes[0];
+let favRoutes = JSON.parse(localStorage.getItem('routewise_favs')) || [];
+let showFavOnly = false;
+
+function saveFavs() {
+  localStorage.setItem('routewise_favs', JSON.stringify(favRoutes));
+}
+
+function updateFavButton() {
+  const isFav = favRoutes.includes(currentRoute.code);
+  favToggle.setAttribute('aria-pressed', isFav);
+  favToggle.textContent = isFav ? '★ Saved' : '☆ Save';
+}
 
 // This timetable contains morning services only.
 function clock(minutes) {
@@ -28,10 +43,13 @@ function updateTrip() {
 function selectRoute(route) {
   currentRoute = route;
   for (const button of routeList.children) {
-    button.setAttribute('aria-pressed', button.value === route.code);
+    if (button.tagName === 'BUTTON') {
+      button.setAttribute('aria-pressed', button.value === route.code);
+    }
   }
   document.querySelector('#code').textContent = route.code;
   document.querySelector('#title').textContent = route.name + ' → Campus Gate';
+  updateFavButton();
   pickup.replaceChildren();
   stopList.replaceChildren();
 
@@ -51,21 +69,63 @@ function selectRoute(route) {
 }
 
 function buildRouteList() {
-  for (const route of routes) {
+  routeList.replaceChildren();
+
+  const sortedRoutes = [...routes].sort((a, b) => {
+    return favRoutes.includes(b.code) - favRoutes.includes(a.code);
+  });
+
+  const visibleRoutes = showFavOnly
+    ? sortedRoutes.filter((route) => favRoutes.includes(route.code))
+    : sortedRoutes;
+
+  if (visibleRoutes.length === 0) {
+    const emptyMsg = document.createElement('p');
+    emptyMsg.className = 'fav-empty';
+    emptyMsg.textContent = 'No favourite routes saved yet.';
+    routeList.append(emptyMsg);
+    return;
+  }
+
+  for (const route of visibleRoutes) {
+    const isFav = favRoutes.includes(route.code);
     const button = document.createElement('button');
     button.value = route.code;
+    button.setAttribute('aria-pressed', route.code === currentRoute.code);
+
     const badge = document.createElement('span');
     badge.className = 'badge';
     badge.textContent = route.code;
+
     const name = document.createElement('strong');
-    name.textContent = route.name;
+    name.textContent = isFav ? route.name + ' ★' : route.name;
+
     const summary = document.createElement('span');
     summary.textContent = route.stops.length + ' stops · ' + clock(route.departure) + ' AM';
+
     button.append(badge, name, summary);
     button.addEventListener('click', () => selectRoute(route));
     routeList.append(button);
   }
 }
+
+favToggle.addEventListener('click', () => {
+  const code = currentRoute.code;
+  if (favRoutes.includes(code)) {
+    favRoutes = favRoutes.filter((item) => item !== code);
+  } else {
+    favRoutes.push(code);
+  }
+  saveFavs();
+  updateFavButton();
+  buildRouteList();
+});
+
+favFilter.addEventListener('click', () => {
+  showFavOnly = !showFavOnly;
+  favFilter.setAttribute('aria-pressed', showFavOnly);
+  buildRouteList();
+});
 
 buildRouteList();
 pickup.addEventListener('change', updateTrip);

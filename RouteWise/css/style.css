@@ -99,3 +99,30 @@ footer { border-top: 1px solid var(--line); padding: 22px 0; }
   dt { font-size: 12px; }
   dd { font-size: 17px; }
 }
+.routes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+#fav-filter,
+#fav-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+#fav-toggle {
+  margin-left: auto;
+}
+
+.fav-empty {
+  color: #526876;
+  font-size: 14px;
+  padding: 12px 0;
+}
