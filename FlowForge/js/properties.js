@@ -1,5 +1,6 @@
 import { byId } from './utils.js';
 import { shapes } from './elements.js';
+let currentItem = null;
 
 export function coordinates(item) {
   byId('x').textContent = item.x;
@@ -9,7 +10,10 @@ export function coordinates(item) {
 export function inspect(item) {
   byId('hint').hidden = Boolean(item);
   byId('fields').hidden = !item;
+  currentItem = item;
   if (!item) return;
+  byId('lock').textContent = item.locked ? 'Unlock shape' : 'Lock shape';
+  byId('lock').setAttribute('aria-pressed', String(Boolean(item.locked)));
   byId('type').textContent = shapes[item.type].name;
   byId('label').value = item.label;
   byId('color').value = item.color;
@@ -24,4 +28,9 @@ export function bindProperties(change, remove) {
     change('color', event.target.value);
   });
   byId('delete').addEventListener('click', remove);
+  byId('lock').addEventListener('click', () => {
+    if (!currentItem) return;
+    change('locked', !currentItem.locked);
+    inspect(currentItem);
+  });
 }

@@ -21,7 +21,10 @@ export function workspace(select, moved) {
     surface.append(node);
     node.addEventListener('click', () => select(item));
     node.addEventListener('pointerdown', event => {
-      if (drag || !event.isPrimary || event.button !== 0) return;
+      if (drag || item.locked || !event.isPrimary || event.button !== 0) {
+        if (item.locked) select(item);
+        return;
+      }
       const rect = node.getBoundingClientRect();
       drag = { item, pointer: event.pointerId, dx: event.clientX - rect.left,
         dy: event.clientY - rect.top };

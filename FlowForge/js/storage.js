@@ -15,7 +15,8 @@ export function validDiagram(data) {
     return Number.isInteger(item.x) && item.x >= 0 && item.x <= board.width - width &&
       Number.isInteger(item.y) && item.y >= 0 && item.y <= board.height - height &&
       typeof item.label === 'string' && item.label.length <= 32 &&
-      typeof item.color === 'string' && /^#[0-9a-f]{6}$/i.test(item.color);
+      typeof item.color === 'string' && /^#[0-9a-f]{6}$/i.test(item.color) &&
+      (item.locked === undefined || typeof item.locked === 'boolean');
   });
 }
 
@@ -24,6 +25,9 @@ export function load() {
   if (raw === null) return null;
   const diagram = JSON.parse(raw);
   if (!validDiagram(diagram)) throw new Error('Invalid diagram');
+  diagram.elements.forEach(item => {
+    item.locked ??= false;
+  });
   return diagram;
 }
 

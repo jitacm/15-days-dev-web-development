@@ -8,7 +8,7 @@ export const shapes = {
 };
 
 export function createElement(type, x, y, label = shapes[type].name) {
-  return { id: uniqueId(), type, x, y, label, color: shapes[type].fill };
+  return { id: uniqueId(), type, x, y, label, color: shapes[type].fill, locked: false };
 }
 
 export function sampleDiagram() {
@@ -59,7 +59,8 @@ export function paint(node, item) {
   label.textContent = item.label;
   label.style.fontSize = item.label.length > 20 ? '11px' : '14px';
   label.style.lineHeight = item.label.length > 20 ? '13px' : '17px';
-  node.setAttribute('aria-label', shapes[item.type].name + ' ' + item.label);
+  node.classList.toggle('locked', Boolean(item.locked));
+  node.setAttribute('aria-label', shapes[item.type].name + ' ' + item.label + (item.locked ? ' (Locked)' : ''));
 }
 
 export function makeNode(item) {
