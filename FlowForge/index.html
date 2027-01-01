@@ -48,7 +48,13 @@
       </div>
       <div class="stage">
         <div id="viewport" tabindex="0" aria-label="Scrollable workspace">
-          <div id="board"></div>
+          <div id="sheet"><div id="board"></div></div>
+        </div>
+        <div id="zoom" role="group" aria-label="Canvas zoom">
+          <button id="zoom-out" aria-label="Zoom out" title="Zoom out"><img src="assets/icons/minus.svg" alt=""></button>
+          <button id="zoom-reset" title="Return to 100%"></button>
+          <button id="zoom-in" aria-label="Zoom in" title="Zoom in"><img src="assets/icons/plus.svg" alt=""></button>
+          <button id="zoom-fit" title="Show the whole diagram">Fit</button>
         </div>
         <div id="empty">
           <svg viewBox="0 0 170 92" width="170" height="92" aria-hidden="true">
