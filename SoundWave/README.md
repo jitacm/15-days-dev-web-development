@@ -37,6 +37,7 @@ SoundWave connects a visual overview of the recording to playback. A higher sect
 | Inspect a local file | Choose a file or drop it into the window. Read the filename, format, byte count, duration, decoded rate, channel count and decoder status. |
 | Locate a passage | Follow the time divisions, hover for a timestamp and click or tap to seek. |
 | Control playback | Play, pause, restart from zero or stop and return to the start. |
+| Adjust playback speed | Choose 0.5×, 0.75×, 1×, 1.25×, 1.5× or 2× while preserving the current playback position. |
 | Monitor progress | Compare the elapsed and total clocks with the playhead and darker played region. |
 | Control listening level | Adjust the output slider or toggle mute without changing the stored samples. |
 | End the session | Remove the recording to clear the transport, metadata and waveform. |
@@ -234,6 +235,9 @@ Use locally owned recordings at a comfortable volume. These cases describe expec
 | 16 | Collapse the sidebar and resize the window | Ruler and sample envelope fit the new width |
 | 17 | Focus the timeline and use arrows, Home and End | Time stays between zero and duration |
 | 18 | Rotate a phone and tap the timeline | Controls remain reachable and the tapped position is selected |
+| 19 | Change playback speed while playing | Playback continues from the same timeline position |
+| 20 | Pause playback, change speed, and play again | Selected speed is applied when playback resumes |
+| 21 | Check all six speed options and remove recording | All speed options work and selector is disabled without a recording |
 
 ## Troubleshooting
 

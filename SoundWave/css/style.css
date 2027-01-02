@@ -277,6 +277,31 @@ footer strong:before {
     gap: 8px
 }
 
+.speed-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    font-family: inherit;
+}
+
+.speed-control select {
+    min-height: 36px;
+    padding: 0 10px;
+    border: var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.speed-control select:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
 #elapsed {
     font-size: clamp(18px, 1.6vw, 26px);
     color: var(--accent);

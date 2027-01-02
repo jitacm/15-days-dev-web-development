@@ -121,9 +121,8 @@
         gap: 6px
     }
 
-    .buttons,
-    .volume {
-        justify-content: center
+    .buttons, .volume, .speed-control {
+        justify-content: center;
     }
 
     #volume {

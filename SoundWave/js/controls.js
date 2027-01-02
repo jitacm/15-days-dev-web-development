@@ -23,6 +23,8 @@
         const active = ['Playing', 'Starting'].includes(audio.state);
         el('state').textContent = audio.state;
         for (const id of ['play', 'restart', 'stop', 'mute', 'volume', 'remove']) el(id).disabled = !audio.buffer;
+        el('speed').disabled = !audio.buffer;
+        el('speed').value = String(audio.playbackRate);
         action('play', active ? 'pause' : 'play', active ? 'Pause' : 'Play');
         const duration = audio.buffer?.duration || 0;
         el('total').textContent = clock(duration);
@@ -44,5 +46,8 @@
     el('mute').onclick = () => {
         audio.muted = !audio.muted;
         showVolume()
+    };
+    el('speed').onchange = () => {
+        audio.setPlaybackRate(Number(el('speed').value));
     };
 })();

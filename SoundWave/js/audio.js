@@ -3,6 +3,7 @@ Studio.audio = (() => {
     let context, gain, source, buffer = null,
         offset = 0,
         started = 0,
+        playbackRate = 1,
         muted = false;
     let state = 'Idle',
         version = 0;
@@ -24,7 +25,10 @@ Studio.audio = (() => {
 
     function position() {
         if (!source) return offset;
-        return Math.min(buffer.duration, offset + context.currentTime - started);
+        return Math.min(
+            buffer.duration,
+            offset + (context.currentTime - started) * playbackRate
+        );
     }
     // A source can only be started once. Detach its callback before replacing it.
     function detach() {
@@ -55,6 +59,7 @@ Studio.audio = (() => {
             if (ticket !== version) return;
             source = context.createBufferSource();
             source.buffer = buffer;
+            source.playbackRate.value = playbackRate;
             source.connect(gain);
             source.onended = () => {
                 if (ticket !== version || !source) return;
@@ -73,6 +78,29 @@ Studio.audio = (() => {
             state = 'Paused';
             message('Playback could not start. Check your audio output and browser permissions.');
         }
+        Studio.refresh();
+    }
+
+    function setPlaybackRate(rate) {
+        const supportedRates = [0.5, 0.75, 1, 1.25, 1.5, 2];
+
+        if (!supportedRates.includes(rate) || rate === playbackRate) return;
+
+        const wasPlaying = state === 'Playing' || state === 'Starting';
+        const current = position();
+
+        playbackRate = rate;
+
+        if (wasPlaying && current < buffer.duration) {
+            return play(current);
+        }
+
+        if (wasPlaying) {
+            detach();
+            offset = buffer.duration;
+            state = 'Ended';
+        }
+
         Studio.refresh();
     }
 
@@ -110,6 +138,7 @@ Studio.audio = (() => {
         prepare,
         load,
         play,
+        setPlaybackRate,
         pause,
         stop,
         seek,
@@ -118,6 +147,9 @@ Studio.audio = (() => {
         volume,
         get buffer() {
             return buffer
+        },
+        get playbackRate() {
+            return playbackRate
         },
         get state() {
             return state
