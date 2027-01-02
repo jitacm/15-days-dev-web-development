@@ -16,10 +16,12 @@ SoundWave is a single-recording workspace for examining audio in the browser. Im
 - [Directory structure](#directory-structure)
 - [Decoding and metadata](#decoding-and-metadata)
 - [Waveform rendering](#waveform-rendering)
+- [Quiet gap detection](#quiet-gap-detection)
 - [Playback synchronization](#playback-synchronization)
 - [Privacy and resource management](#privacy-and-resource-management)
 - [Design system](#design-system)
 - [Manual testing](#manual-testing)
+- [Automated tests](#automated-tests)
 - [Troubleshooting](#troubleshooting)
 - [Git workflow](#git-workflow)
 - [Acknowledgements](#acknowledgements)
@@ -37,6 +39,7 @@ SoundWave connects a visual overview of the recording to playback. A higher sect
 | Inspect a local file | Choose a file or drop it into the window. Read the filename, format, byte count, duration, decoded rate, channel count and decoder status. |
 | Locate a passage | Follow the time divisions, hover for a timestamp and click or tap to seek. |
 | Control playback | Play, pause, restart from zero or stop and return to the start. |
+| Find quiet gaps | List and mark stretches below a chosen level, jump between them or skip them during playback. |
 | Monitor progress | Compare the elapsed and total clocks with the playhead and darker played region. |
 | Control listening level | Adjust the output slider or toggle mute without changing the stored samples. |
 | End the session | Remove the recording to clear the transport, metadata and waveform. |
@@ -73,7 +76,8 @@ For Live Server, open Extensions in VS Code, find **Live Server** by Ritwick Dey
 5. Press **Play**. The circular button changes to **Pause**. Pausing preserves the current position. Seeking during playback continues from the selected point. Seeking while paused holds the new position.
 6. Use **Restart playback** to play immediately from zero. **Stop** returns to zero and stays stopped. At a natural end, the clock remains at the duration until you play or seek again.
 7. Use **Mute** to silence output while the clock continues. Unmuting restores the slider setting. Moving the slider also clears mute. A zero setting still produces silence.
-8. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
+8. Read **Quiet gaps** under the transport. Each gap is listed and shaded on the waveform, and the summary shows when sound begins. Select a gap, or use **Previous gap** and **Next gap**, to move to just before sound returns. Raise **Quieter than** if background noise hides a pause. Raise **For at least** to ignore short breaths. **Skip gaps while playing** jumps over them.
+9. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
 
 **Keyboard use.** Tab through controls. Use Enter or Space on buttons and the arrow keys on the volume slider. With the timeline focused, Left and Right seek by one second. Home moves to zero and End moves to the recording duration.
 
@@ -105,7 +109,7 @@ The extension filter is an initial check. The browser makes the final decision b
 | Visualization | Two high-resolution Canvas 2D layers, CSS clipping and ResizeObserver |
 | Timing | AudioContext.currentTime for playback position and requestAnimationFrame for presentation |
 
-The six deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
+The eight deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
 
 ## Directory structure
 
@@ -134,14 +138,19 @@ SoundWave/
 │   ├── variables.css
 │   ├── style.css
 │   ├── waveform.css
-│   └── responsive.css
-└── js/
-    ├── app.js
-    ├── audio.js
-    ├── waveform.js
-    ├── controls.js
-    ├── fileHandler.js
-    └── utils.js
+│   ├── responsive.css
+│   └── gaps.css
+├── js/
+│   ├── app.js
+│   ├── audio.js
+│   ├── waveform.js
+│   ├── controls.js
+│   ├── gaps.js
+│   ├── gapPanel.js
+│   ├── fileHandler.js
+│   └── utils.js
+└── tests/
+    └── gaps.test.cjs
 ```
 
 | File | Responsibility |
@@ -159,10 +168,14 @@ SoundWave/
 | `style.css` | Main layout, control states and typography |
 | `waveform.css` | Canvas layers, pointer, ruler area and drop styles |
 | `responsive.css` | Compact controls and landscape layouts |
+| `gaps.css` | Quiet gap panel and shaded bands |
 | `utils.js` | Shared namespace, element lookup, time formatting and messages |
 | `audio.js` | Context, gain, playback sources, position and cleanup |
 | `waveform.js` | Per-column sample bounds, ruler, resize, pointer and key input |
 | `controls.js` | Transport actions, volume and clock animation |
+| `gaps.js` | Level measurement, gap search and skip rules, without page access |
+| `gapPanel.js` | Gap list, bands, settings and skipping |
+| `gaps.test.cjs` | Node tests for `gaps.js` |
 | `fileHandler.js` | File checks, decoding, metadata and import failures |
 | `app.js` | Picker, drop events, panel visibility and page lifecycle |
 
@@ -179,6 +192,19 @@ The top strip contains the time ruler. A horizontal reference line marks zero am
 For a buffer of N sample frames and W columns, column x begins at `floor(x × N / W)` and ends just before `floor((x + 1) × N / W)`. Each column reads at least one frame, even for very short recordings. The renderer finds the smallest and largest values across all channels within this interval. This preserves short transients and opposite-polarity stereo signals. Drawing positive samples above the center and negative samples below it produces a combined amplitude envelope.
 
 Rendering runs in batches to allow browser updates between groups of columns. Resizing starts a new drawing revision. Older batches stop when their revision becomes stale. The teal and darker cyan layers share identical sample bounds. During playback the application adjusts the visible width of the darker layer without rescanning the recording.
+
+## Quiet gap detection
+
+After decoding, the recording is measured once in 10 ms blocks. For each channel the block level is the RMS of the samples around their own average, so a constant microphone offset does not count as sound. The loudest channel decides, so sound in one channel is never reported as quiet.
+
+```text
+level = max over channels of sqrt(mean(sample²) − mean(sample)²)
+quiet = level < 10^(threshold / 20)
+```
+
+A run of quiet blocks at least as long as the chosen minimum is a gap. Measuring runs in batches, like the waveform. Moving a slider searches the stored levels again without reading the samples. Gap edges are accurate to one block. The threshold is relative to digital full scale and does not measure perceived loudness. A quiet voice can fall below it, so listen before treating a gap as empty.
+
+Skipping leaves 150 ms of quiet on each side so that the sounds around the gap are not cut. Gaps with less than 450 ms are played in full.
 
 ## Playback synchronization
 
@@ -234,6 +260,19 @@ Use locally owned recordings at a comfortable volume. These cases describe expec
 | 16 | Collapse the sidebar and resize the window | Ruler and sample envelope fit the new width |
 | 17 | Focus the timeline and use arrows, Home and End | Time stays between zero and duration |
 | 18 | Rotate a phone and tap the timeline | Controls remain reachable and the tapped position is selected |
+| 19 | Import speech with a pause of about one second | The pause is listed and shaded, and the summary shows when sound begins |
+| 20 | Lower and raise Quieter than | The number of gaps changes as more or fewer passages count as quiet |
+| 21 | Press Next gap repeatedly while paused | The playhead stops shortly before each return of sound |
+| 22 | Turn on Skip gaps while playing | Long pauses are jumped and the sounds around them stay complete |
+| 23 | Remove the recording | The list and shading disappear |
+
+## Automated tests
+
+The gap detection has tests that use the runner built into Node.js 20 or later. Run them from the SoundWave directory. The application itself does not need Node.js.
+
+```bash
+node --test tests/gaps.test.cjs
+```
 
 ## Troubleshooting
 

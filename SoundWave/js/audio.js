@@ -42,6 +42,7 @@ Studio.audio = (() => {
         offset = 0;
         state = buffer ? 'Ready' : 'Idle';
         Studio.refresh();
+        window.dispatchEvent(new Event('recordingchange'));
     }
     async function play(start = offset) {
         if (!buffer) return;
