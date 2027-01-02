@@ -40,6 +40,7 @@ SoundWave connects a visual overview of the recording to playback. A higher sect
 | Monitor progress | Compare the elapsed and total clocks with the playhead and darker played region. |
 | Control listening level | Adjust the output slider or toggle mute without changing the stored samples. |
 | End the session | Remove the recording to clear the transport, metadata and waveform. |
+| Detect DC offset | Calculate the average sample offset for each channel and flag potential offsets of 1% or more. |
 
 ## Installation
 

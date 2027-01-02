@@ -22,10 +22,45 @@ Studio.files = (() => {
         el('timeline').hidden = !data;
     }
 
+    function analyseDC(buffer) {
+        const values = el('dc-values');
+        values.replaceChildren();
+
+        let detected = false;
+
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+            const samples = buffer.getChannelData(channel);
+            let sum = 0;
+
+            for (let i = 0; i < samples.length; i++) {
+                sum += samples[i];
+            }
+
+            const offset = sum / samples.length;
+            const percent = offset * 100;
+
+            if (Math.abs(offset) >= 0.01) detected = true;
+
+            const label = document.createElement('dt');
+            label.textContent = `Channel ${channel + 1}`;
+
+            const result = document.createElement('dd');
+            result.textContent = `${percent >= 0 ? '+' : ''}${percent.toFixed(3)}%`;
+
+            values.append(label, result);
+        }
+
+        el('dc-summary').textContent = detected
+            ? 'Potential DC offset detected (1% threshold).'
+            : 'No significant DC offset detected.';
+    }
+
     function remove() {
         Studio.wave.clear();
         audio.release();
         metadata(null, null);
+        el('dc-values').replaceChildren();
+        el('dc-summary').textContent = 'Import audio to analyse DC offset.';
         message();
         setStatus('Idle');
     }
@@ -50,6 +85,7 @@ Studio.files = (() => {
             const buffer = await context.decodeAudioData(bytes);
             if (!buffer.length) throw Error();
             metadata(file, buffer);
+            analyseDC(buffer);
             audio.load(buffer);
             Studio.wave.draw();
             setStatus('Decoded');

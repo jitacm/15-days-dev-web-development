@@ -330,3 +330,37 @@ footer strong:before {
     color: var(--wave);
     white-space: nowrap
 }
+
+#dc-analysis {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: var(--line);
+}
+
+#dc-analysis h2 {
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+#dc-summary {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+#dc-values {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin: 0;
+    font-size: 12px;
+}
+
+#dc-values dt {
+    color: var(--muted);
+}
+
+#dc-values dd {
+    text-align: right;
+    font-size: 12px;
+}
