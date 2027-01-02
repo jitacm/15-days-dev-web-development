@@ -102,7 +102,7 @@ The extension filter is an initial check. The browser makes the final decision b
 | Interface | Semantic HTML5 controls, CSS custom properties, Grid, Flexbox and media queries |
 | Input | File API, file picker and drag-and-drop events |
 | Audio | Web Audio API with AudioContext, AudioBuffer, AudioBufferSourceNode and GainNode |
-| Visualization | Two high-resolution Canvas 2D layers, CSS clipping and ResizeObserver |
+| Visualization | Per-channel high-resolution Canvas 2D waveform and playback layers, a Canvas 2D time ruler, CSS clipping and ResizeObserver |
 | Timing | AudioContext.currentTime for playback position and requestAnimationFrame for presentation |
 
 The six deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
@@ -174,11 +174,13 @@ The picker and drop handler both call `Studio.files.open`. It checks the file co
 
 ## Waveform rendering
 
-The top strip contains the time ruler. A horizontal reference line marks zero amplitude. The drawing uses the actual canvas width in device pixels to determine how many sample ranges to inspect.
+The top strip contains the time ruler. A horizontal reference line marks zero amplitude. The renderer uses high-resolution Canvas 2D layers to display the decoded audio samples.
 
-For a buffer of N sample frames and W columns, column x begins at `floor(x × N / W)` and ends just before `floor((x + 1) × N / W)`. Each column reads at least one frame, even for very short recordings. The renderer finds the smallest and largest values across all channels within this interval. This preserves short transients and opposite-polarity stereo signals. Drawing positive samples above the center and negative samples below it produces a combined amplitude envelope.
+For stereo audio, the left and right channels are displayed as separate waveforms, labelled L and R. This makes it possible to inspect differences between the two channels independently. For mono audio, a single waveform is displayed with a MONO label. For audio with more than two channels, the first two channels are displayed as CH 1 and CH 2.
 
-Rendering runs in batches to allow browser updates between groups of columns. Resizing starts a new drawing revision. Older batches stop when their revision becomes stale. The teal and darker cyan layers share identical sample bounds. During playback the application adjusts the visible width of the darker layer without rescanning the recording.
+For a buffer of N sample frames and W columns, column x begins at `floor(x × N / W)` and ends just before `floor((x + 1) × N / W)`. Each column reads at least one frame, even for very short recordings. The renderer finds the smallest and largest sample values in each channel independently within that interval. This preserves short transients without combining separate channel signals.
+
+Rendering runs in batches to allow browser updates between groups of columns. Resizing starts a new drawing revision. Older batches stop when their revision becomes stale. The teal and darker cyan layers share identical sample bounds. During playback, both channel playhead layers advance together without rescanning the recording.
 
 ## Playback synchronization
 
@@ -234,6 +236,8 @@ Use locally owned recordings at a comfortable volume. These cases describe expec
 | 16 | Collapse the sidebar and resize the window | Ruler and sample envelope fit the new width |
 | 17 | Focus the timeline and use arrows, Home and End | Time stays between zero and duration |
 | 18 | Rotate a phone and tap the timeline | Controls remain reachable and the tapped position is selected |
+| 19 | Import stereo audio | Separate L and R waveforms appear and both playhead layers stay synchronized |
+| 20 | Import mono audio | One waveform appears with a MONO label and playback remains functional |
 
 ## Troubleshooting
 

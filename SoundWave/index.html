@@ -52,11 +52,22 @@
             <p class="privacy">Processed locally in your browser</p>
           </div>
           <div id="timeline" hidden tabindex="0" role="slider" aria-label="Playback position in seconds" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
-            <canvas id="wave"></canvas>
-            <canvas id="played"></canvas>
+            <canvas id="ruler" aria-hidden="true"></canvas>
+            <div id="waveforms">
+                <div class="channel" id="left-channel">
+                    <span class="channel-label">L</span>
+                    <canvas id="wave-left"></canvas>
+                    <canvas id="played-left"></canvas>
+                </div>
+                <div class="channel" id="right-channel">
+                    <span class="channel-label">R</span>
+                    <canvas id="wave-right"></canvas>
+                    <canvas id="played-right"></canvas>
+                </div>
+            </div>
             <div id="cursor"><span></span></div>
             <div id="hover" hidden><output id="tip"></output></div>
-          </div>
+        </div>
         </div>
       </div>
       <div class="transport">
