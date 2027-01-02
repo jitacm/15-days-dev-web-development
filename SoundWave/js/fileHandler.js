@@ -1,7 +1,8 @@
 "use strict";
 Studio.files = (() => {
     const audio = Studio.audio;
-    let busy = false;
+    let busy = false,
+        key = '';
 
     function metadata(file, data) {
         const format = file ? file.name.split('.').pop().toUpperCase() : '—';
@@ -45,6 +46,8 @@ Studio.files = (() => {
         try {
             const context = audio.prepare();
             const bytes = await file.arrayBuffer();
+            // Decoding takes ownership of the bytes, so identify the recording first.
+            key = Studio.notes.fingerprint(bytes);
             setStatus('Decoding…');
             el('decoder').textContent = 'Decoding';
             const buffer = await context.decodeAudioData(bytes);
@@ -66,6 +69,9 @@ Studio.files = (() => {
     }
     return {
         open,
-        remove
+        remove,
+        get key() {
+            return key
+        }
     };
 })();

@@ -16,10 +16,12 @@ SoundWave is a single-recording workspace for examining audio in the browser. Im
 - [Directory structure](#directory-structure)
 - [Decoding and metadata](#decoding-and-metadata)
 - [Waveform rendering](#waveform-rendering)
+- [Saved notes](#saved-notes)
 - [Playback synchronization](#playback-synchronization)
 - [Privacy and resource management](#privacy-and-resource-management)
 - [Design system](#design-system)
 - [Manual testing](#manual-testing)
+- [Automated tests](#automated-tests)
 - [Troubleshooting](#troubleshooting)
 - [Git workflow](#git-workflow)
 - [Acknowledgements](#acknowledgements)
@@ -37,6 +39,7 @@ SoundWave connects a visual overview of the recording to playback. A higher sect
 | Inspect a local file | Choose a file or drop it into the window. Read the filename, format, byte count, duration, decoded rate, channel count and decoder status. |
 | Locate a passage | Follow the time divisions, hover for a timestamp and click or tap to seek. |
 | Control playback | Play, pause, restart from zero or stop and return to the start. |
+| Keep notes | Write notes at exact times, return to them later and export them as an Audacity label track. |
 | Monitor progress | Compare the elapsed and total clocks with the playhead and darker played region. |
 | Control listening level | Adjust the output slider or toggle mute without changing the stored samples. |
 | End the session | Remove the recording to clear the transport, metadata and waveform. |
@@ -73,9 +76,10 @@ For Live Server, open Extensions in VS Code, find **Live Server** by Ritwick Dey
 5. Press **Play**. The circular button changes to **Pause**. Pausing preserves the current position. Seeking during playback continues from the selected point. Seeking while paused holds the new position.
 6. Use **Restart playback** to play immediately from zero. **Stop** returns to zero and stays stopped. At a natural end, the clock remains at the duration until you play or seek again.
 7. Use **Mute** to silence output while the clock continues. Unmuting restores the slider setting. Moving the slider also clears mute. A zero setting still produces silence.
-8. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
+8. Type in **Write a note** and press Enter to mark a moment. The note gets the time at which you began typing, so playback can continue. Select a time to return to it, edit the text in place, or delete it. **Undo** restores the last deletion. **Export** saves a label track, which Audacity opens with **File → Import → Labels**.
+9. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
 
-**Keyboard use.** Tab through controls. Use Enter or Space on buttons and the arrow keys on the volume slider. With the timeline focused, Left and Right seek by one second. Home moves to zero and End moves to the recording duration.
+**Keyboard use.** Tab through controls. Use Enter or Space on buttons and the arrow keys on the volume slider. With the timeline focused, Left and Right seek by one second. Home moves to zero and End moves to the recording duration. M starts a note at the playhead. Escape cancels it and returns to the timeline.
 
 ## Example inspection
 
@@ -105,7 +109,7 @@ The extension filter is an initial check. The browser makes the final decision b
 | Visualization | Two high-resolution Canvas 2D layers, CSS clipping and ResizeObserver |
 | Timing | AudioContext.currentTime for playback position and requestAnimationFrame for presentation |
 
-The six deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
+The eight deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
 
 ## Directory structure
 
@@ -133,15 +137,20 @@ SoundWave/
 ├── css/
 │   ├── variables.css
 │   ├── style.css
+│   ├── notes.css
 │   ├── waveform.css
 │   └── responsive.css
-└── js/
-    ├── app.js
-    ├── audio.js
-    ├── waveform.js
-    ├── controls.js
-    ├── fileHandler.js
-    └── utils.js
+├── js/
+│   ├── app.js
+│   ├── audio.js
+│   ├── waveform.js
+│   ├── controls.js
+│   ├── fileHandler.js
+│   ├── notes.js
+│   ├── notesPanel.js
+│   └── utils.js
+└── tests/
+    └── notes.test.cjs
 ```
 
 | File | Responsibility |
@@ -157,6 +166,7 @@ SoundWave/
 | `speaker.svg`, `muted.svg` | Current sound control icons |
 | `variables.css` | Shared colors, border and timer font |
 | `style.css` | Main layout, control states and typography |
+| `notes.css` | Notes panel and timeline flags |
 | `waveform.css` | Canvas layers, pointer, ruler area and drop styles |
 | `responsive.css` | Compact controls and landscape layouts |
 | `utils.js` | Shared namespace, element lookup, time formatting and messages |
@@ -164,6 +174,9 @@ SoundWave/
 | `waveform.js` | Per-column sample bounds, ruler, resize, pointer and key input |
 | `controls.js` | Transport actions, volume and clock animation |
 | `fileHandler.js` | File checks, decoding, metadata and import failures |
+| `notes.js` | Recording fingerprint, note list, storage format and label export, without page access |
+| `notesPanel.js` | Notes form, list, flags, saving and undo |
+| `notes.test.cjs` | Node tests for `notes.js` |
 | `app.js` | Picker, drop events, panel visibility and page lifecycle |
 
 ## Decoding and metadata
@@ -180,6 +193,14 @@ For a buffer of N sample frames and W columns, column x begins at `floor(x × N 
 
 Rendering runs in batches to allow browser updates between groups of columns. Resizing starts a new drawing revision. Older batches stop when their revision becomes stale. The teal and darker cyan layers share identical sample bounds. During playback the application adjusts the visible width of the darker layer without rescanning the recording.
 
+## Saved notes
+
+Notes are kept in the browser's `localStorage`, one entry for each recording. The entry's name is `soundwave-notes:` followed by a 32-bit FNV-1a hash of the file's bytes and the file size. Notes therefore return when the same file is imported again, even after renaming. An edited or re-encoded file counts as a different recording.
+
+Only note times and texts are saved. The audio and the file name are not. Deleting every note removes the entry. Stored data is checked when it is read, and entries that are not usable notes are left out. If the browser refuses to save, a message asks you to export instead. Clearing site data, or closing a private window, deletes saved notes, so export the ones you need.
+
+A recording can have up to 500 notes of up to 300 characters each.
+
 ## Playback synchronization
 
 A buffer source plays through the gain node into the context destination. Each source starts once. Resuming, restarting and seeking during playback create fresh sources from the same decoded buffer.
@@ -194,7 +215,7 @@ Pause stores the current position before disconnecting the source. Stop clears t
 
 ## Privacy and resource management
 
-The app reads only the selected local file. It sends no audio requests, stores no recording in browser storage and creates no object URLs. The original recording remains on disk. Removing a file stops playback, disconnects nodes, closes the context, clears the buffer reference and shrinks the canvas backing stores. Garbage collection timing belongs to the browser.
+The app reads only the selected local file. It sends no audio requests and stores no recording in browser storage. Notes are stored on this device until you delete them, as described in [Saved notes](#saved-notes). Anyone using the same browser profile can read them. Exporting notes creates a temporary object URL for the download and releases it 10 seconds later. The original recording remains on disk. Removing a file stops playback, disconnects nodes, closes the context, clears the buffer reference and shrinks the canvas backing stores. Garbage collection timing belongs to the browser.
 
 Decoded sample storage alone is approximately `duration × sampleRate × channels × 4` bytes. A minute of 48 kHz stereo needs about 23 MB before encoded bytes and canvas memory. Available device memory affects the practical recording length. Use recordings you have permission to inspect and keep private filenames out of public bug reports.
 
@@ -234,6 +255,19 @@ Use locally owned recordings at a comfortable volume. These cases describe expec
 | 16 | Collapse the sidebar and resize the window | Ruler and sample envelope fit the new width |
 | 17 | Focus the timeline and use arrows, Home and End | Time stays between zero and duration |
 | 18 | Rotate a phone and tap the timeline | Controls remain reachable and the tapped position is selected |
+| 19 | Press M on the timeline during playback, type a note and press Enter | The note has the time at which M was pressed |
+| 20 | Reload, then import a renamed copy of the recording | The notes and flags return |
+| 21 | Import a different recording | The first recording's notes are not shown |
+| 22 | Delete a note, then press Undo | The note returns in its place |
+| 23 | Export notes and import the file in Audacity | Each label appears at its time |
+
+## Automated tests
+
+The note functions have tests that use the runner built into Node.js 20 or later. Run them from the SoundWave directory. The application itself does not need Node.js.
+
+```bash
+node --test tests/notes.test.cjs
+```
 
 ## Troubleshooting
 

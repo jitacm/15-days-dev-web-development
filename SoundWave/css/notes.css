@@ -1,0 +1,151 @@
+.notes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 300px;
+    flex-shrink: 0;
+    border-right: 0;
+    border-left: var(--line);
+    --note: #FBBF24
+}
+
+.notes h2 {
+    display: flex;
+    gap: 8px;
+    font-size: 15px;
+    letter-spacing: normal
+}
+
+#noteCount {
+    color: var(--note)
+}
+
+#noteForm {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 8px
+}
+
+.notes input,
+.notes textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    font: 14px/1.5 system-ui, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    border: var(--line);
+    border-radius: 9px
+}
+
+.notes textarea {
+    resize: none;
+    overflow-wrap: anywhere;
+    field-sizing: content
+}
+
+.notes p,
+#noteTime {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted)
+}
+
+#noteTime {
+    grid-column: 1/-1
+}
+
+#noteList {
+    display: grid;
+    gap: 10px;
+    max-height: max(240px, calc(100vh - 440px));
+    margin: 0 -4px;
+    padding: 4px;
+    overflow: auto;
+    list-style: none
+}
+
+#noteList:empty {
+    display: none
+}
+
+#noteList li {
+    display: grid;
+    grid-template-columns: 1fr 44px;
+    gap: 4px 6px
+}
+
+#noteList li button:first-child {
+    justify-content: flex-start;
+    font: 13px var(--mono);
+    color: var(--note)
+}
+
+#noteList textarea {
+    grid-row: 2;
+    grid-column: 1/-1
+}
+
+.noteDelete {
+    font-size: 20px;
+    color: var(--muted)
+}
+
+.noteActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px
+}
+
+#noteStatus:empty {
+    display: none
+}
+
+#noteFlags i {
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    width: 2px;
+    background: #FBBF24;
+    pointer-events: none
+}
+
+#noteFlags i:before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 9px;
+    height: 9px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    content: ""
+}
+
+@media(max-width:1130px) {
+    main {
+        flex-wrap: wrap
+    }
+
+    .notes {
+        width: 100%;
+        border-left: 0;
+        border-top: var(--line)
+    }
+
+    #noteList {
+        grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+        align-items: start;
+        max-height: 320px
+    }
+}
+
+@media(max-width:850px) {
+    main {
+        flex-wrap: nowrap
+    }
+
+    .notes {
+        padding: 14px
+    }
+}
