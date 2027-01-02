@@ -254,6 +254,45 @@ footer strong:before {
     padding: 20px 24px
 }
 
+.loop-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 24px;
+    background: var(--panel);
+    border: var(--line);
+    border-radius: 14px;
+}
+
+.loop-points,
+.loop-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.loop-points {
+    color: var(--muted);
+    font: 12px var(--mono);
+}
+
+.loop-points output {
+    color: var(--accent);
+}
+
+.loop-buttons button {
+    padding: 8px 14px;
+    font-size: 12px;
+}
+
+.loop-buttons button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
 .buttons {
     justify-content: center
 }

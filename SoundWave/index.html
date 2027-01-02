@@ -55,21 +55,48 @@
             <canvas id="wave"></canvas>
             <canvas id="played"></canvas>
             <div id="cursor"><span></span></div>
+            <div id="loop-region" aria-hidden="true" hidden></div>
+            <div id="marker-a" class="loop-marker" aria-hidden="true" hidden>A</div>
+            <div id="marker-b" class="loop-marker" aria-hidden="true" hidden>B</div>
             <div id="hover" hidden><output id="tip"></output></div>
           </div>
         </div>
       </div>
       <div class="transport">
-        <div class="clock"><output id="elapsed">00:00.000</output><span>/</span><span id="total">00:00.000</span></div>
+        <div class="clock">
+          <output id="elapsed">00:00.000</output>
+          <span>/</span>
+          <span id="total">00:00.000</span>
+        </div>
         <div class="buttons">
-          <button id="restart" title="Restart playback" aria-label="Restart playback" disabled><img src="assets/icons/restart.svg" alt=""></button>
-          <button id="play" title="Play" aria-label="Play" disabled><img id="playIcon" src="assets/icons/play.svg" alt=""></button>
-          <button id="stop" title="Stop" aria-label="Stop" disabled><img src="assets/icons/stop.svg" alt=""></button>
+          <button id="restart" title="Restart playback" aria-label="Restart playback" disabled>
+            <img src="assets/icons/restart.svg" alt="">
+          </button>
+          <button id="play" title="Play" aria-label="Play" disabled>
+            <img id="playIcon" src="assets/icons/play.svg" alt="">
+          </button>
+          <button id="stop" title="Stop" aria-label="Stop" disabled>
+            <img src="assets/icons/stop.svg" alt="">
+          </button>
         </div>
         <div class="volume">
-          <button id="mute" aria-label="Mute" title="Mute" disabled><img id="speaker" src="assets/icons/speaker.svg" alt=""></button>
+          <button id="mute" aria-label="Mute" title="Mute" disabled>
+            <img id="speaker" src="assets/icons/speaker.svg" alt="">
+          </button>
           <input id="volume" aria-label="Volume" type="range" min="0" max="100" value="75" disabled>
           <output id="level" for="volume">75%</output>
+        </div>
+      </div>
+      <div class="loop-controls" aria-label="A-B loop controls">
+        <div class="loop-points">
+          <span>Point A: <output id="loop-a-time">--:--.---</output></span>
+          <span>Point B: <output id="loop-b-time">--:--.---</output></span>
+        </div>
+        <div class="loop-buttons">
+          <button id="set-a" type="button" disabled>Set A</button>
+          <button id="set-b" type="button" disabled>Set B</button>
+          <button id="loop-toggle" type="button" aria-pressed="false" disabled>Enable Loop</button>
+          <button id="loop-clear" type="button" disabled>Clear</button>
         </div>
       </div>
     </section>

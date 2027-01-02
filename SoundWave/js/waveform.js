@@ -89,6 +89,41 @@ Studio.wave = (() => {
         el('cursor').style.left = percent + '%';
     }
 
+    function loopMarkers(a, b, duration) {
+        const markerA = el('marker-a');
+        const markerB = el('marker-b');
+        const region = el('loop-region');
+
+        const hasDuration = duration > 0;
+        const hasA = hasDuration && a !== null;
+        const hasB = hasDuration && b !== null;
+
+        markerA.hidden = !hasA;
+        markerB.hidden = !hasB;
+        region.hidden = !(hasA && hasB && b > a);
+
+        if (!hasDuration) return;
+
+        if (hasA) {
+            markerA.style.left = (a / duration * 100) + '%';
+            markerA.style.transform = a === 0
+                ? 'translateX(0)'
+                : 'translateX(-50%)';
+        }
+
+        if (hasB) {
+            markerB.style.left = (b / duration * 100) + '%';
+            markerB.style.transform = b === duration
+                ? 'translateX(-100%)'
+                : 'translateX(-50%)';
+        }
+
+        if (hasA && hasB && b > a) {
+            region.style.left = (a / duration * 100) + '%';
+            region.style.width = ((b - a) / duration * 100) + '%';
+        }
+    }
+
     function fraction(event) {
         const rect = timeline.getBoundingClientRect();
         return Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
@@ -122,6 +157,7 @@ Studio.wave = (() => {
     return {
         draw,
         clear,
-        progress
+        progress,
+        loopMarkers
     };
 })();
