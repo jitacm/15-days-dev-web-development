@@ -42,6 +42,29 @@
       </section>
     </div>
   </main>
+  <section>
+  <h2>Next Bus Finder</h2>
+  <p>Select time to check your next bus.</p>
+  <select id="busTime">
+    <option value="08:00">8:00 AM</option>
+    <option value="09:00">9:00 AM</option>
+    <option value="16:00">4:00 PM</option>
+    <option value="17:00">5:00 PM</option>
+  </select>
+  <button onclick="checkBus()">Check</button>
+  <p id="busResult"></p>
+</section>
+<script>
+function checkBus(){
+  let t=document.getElementById("busTime").value;
+  let now=new Date(), bus=new Date();
+  let p=t.split(":");
+  bus.setHours(p[0],p[1],0);
+  let diff=Math.floor((bus-now)/60000);
+  document.getElementById("busResult").innerText =
+    diff>0 ? "Next bus in "+diff+" minutes" : "This bus has already left";
+}
+</script>
   <footer>RouteWise · JIT ACM 15 Days Dev Challenge 2026<br>All locations and times are fictional. This demo shows scheduled times only.</footer>
 </body>
 </html>
