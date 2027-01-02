@@ -253,3 +253,17 @@ Use a fork of the domain repository. Create a descriptive branch from the curren
 ## Acknowledgements
 
 Prepared for the JIT ACM 15 Days Dev Challenge 2026. The studio uses native browser APIs and original SVG artwork. The distribution contains no recordings, sample music or third-party audio assets.
+
+## Keyboard shortcuts
+
+Use these shortcuts when the audio workspace is active:
+
+| Key | Action |
+|---|---|
+| Space | Play or pause audio |
+| M | Toggle mute and unmute |
+| R | Restart playback from the beginning |
+| S | Stop playback |
+
+Keyboard shortcuts are disabled while typing in input fields or using buttons and other form controls.
+
