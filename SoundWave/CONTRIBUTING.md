@@ -134,3 +134,13 @@ Use your own understanding to direct and verify your work. Read every submitted 
 ## Community conduct
 
 Treat participants and reviewers with respect. Discuss the behavior and code, acknowledge prior work and give constructive feedback. Protect the privacy of people whose voices, names or devices may appear in testing evidence.
+## Keyboard shortcuts contribution
+
+The transport controls support the following keyboard shortcuts when focus is not inside an interactive form control:
+
+- Space: Play or pause audio.
+- M: Toggle mute and unmute.
+- R: Restart playback from the beginning.
+- S: Stop playback.
+
+These shortcuts require an audio file to be loaded. Existing button controls remain available for mouse and touch users.
