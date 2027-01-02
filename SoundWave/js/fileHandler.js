@@ -14,12 +14,42 @@ Studio.files = (() => {
             rate: data ? data.sampleRate.toLocaleString('en-US') + ' Hz' : '—',
             channels: data ? String(data.numberOfChannels) : '—',
             decoder: data ? 'Decoded' : 'Waiting',
+            peak: '—',
+            rms: '—',
             info: data ? format + '  ·  ' + data.sampleRate + ' Hz  ·  ' + data.numberOfChannels + ' ch' : 'No audio loaded',
             hint: data ? 'Click or tap to seek' : 'No audio'
         };
         for (const [id, value] of Object.entries(values)) el(id).textContent = value;
         el('empty').hidden = !!data;
         el('timeline').hidden = !data;
+    }
+
+    function toDbfs(value) {
+        return value > 0
+            ? (20 * Math.log10(value)).toFixed(1) + ' dBFS'
+            : '-∞ dBFS';
+    }
+
+    function analyze(buffer) {
+        let peak = 0;
+        let sumSquares = 0;
+        let sampleCount = 0;
+
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+            const samples = buffer.getChannelData(channel);
+
+            for (let i = 0; i < samples.length; i++) {
+                const value = Math.abs(samples[i]);
+                peak = Math.max(peak, value);
+                sumSquares += samples[i] * samples[i];
+                sampleCount++;
+            }
+        }
+
+        const rms = Math.sqrt(sumSquares / sampleCount);
+
+        el('peak').textContent = toDbfs(peak);
+        el('rms').textContent = toDbfs(rms);
     }
 
     function remove() {
@@ -51,6 +81,7 @@ Studio.files = (() => {
             if (!buffer.length) throw Error();
             metadata(file, buffer);
             audio.load(buffer);
+            analyze(buffer);
             Studio.wave.draw();
             setStatus('Decoded');
         } catch {

@@ -172,6 +172,8 @@ The picker and drop handler both call `Studio.files.open`. It checks the file co
 
 `File.arrayBuffer()` reads the encoded bytes. `decodeAudioData()` resolves to an AudioBuffer containing floating-point samples. The filename and byte count come from the File. Format is the uppercase filename extension. Duration, channel count and sample rate come from the decoded buffer. The browser may resample to the audio context rate, so **Decoded rate** can differ from the source file header.
 
+After decoding, Signal Analysis scans the audio samples once to calculate the **Peak Amplitude** and **RMS Level**. Both values are displayed in dBFS (decibels relative to full scale). The analysis includes all decoded channels and does not modify the original samples or playback volume.
+
 ## Waveform rendering
 
 The top strip contains the time ruler. A horizontal reference line marks zero amplitude. The drawing uses the actual canvas width in device pixels to determine how many sample ranges to inspect.

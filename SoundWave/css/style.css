@@ -195,6 +195,21 @@ dd {
     overflow-wrap: anywhere
 }
 
+.analysis {
+    border-top: 1px solid var(--line);
+    padding-top: 16px
+}
+
+.analysis h2 {
+    font-size: 13px;
+    margin-bottom: 12px
+}
+
+.analysis dl {
+    margin: 0;
+    gap: 12px 8px
+}
+
 #decoder {
     color: var(--wave)
 }
