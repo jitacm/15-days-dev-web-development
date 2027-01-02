@@ -209,7 +209,7 @@ playedFraction = position / duration
 seekTime = clampedPointerFraction × duration
 ```
 
-Pause stores the current position before disconnecting the source. Stop clears the offset. A version number prevents stale asynchronous resume operations from starting an obsolete source. `playbackEnd` is the recording's duration, or the end of the passage during **Play clip**. A natural end sets the position to the full duration. The end of a clip leaves the recording paused there. The visual loop uses the audio clock on each frame, so a delayed frame does not accumulate timing drift. Device output latency and display refresh can still produce a small audible or visual delay.
+Pause stores the current position before disconnecting the source. Stop clears the offset. A version number prevents stale asynchronous resume operations from starting an obsolete source. `playbackEnd` is the recording's duration, or the end of the passage during **Play clip**. A natural end sets the position to the full duration. The end of a clip leaves the recording paused there. Seeking ahead inside a playing clip keeps its end, and seeking anywhere else continues to the end of the recording. The visual loop uses the audio clock on each frame, so a delayed frame does not accumulate timing drift. Device output latency and display refresh can still produce a small audible or visual delay.
 
 ## Privacy and resource management
 

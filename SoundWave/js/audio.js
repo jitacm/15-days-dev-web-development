@@ -97,7 +97,10 @@ Studio.audio = (() => {
     function seek(seconds) {
         if (!buffer) return;
         const next = Math.max(0, Math.min(buffer.duration, seconds));
-        if ((source || state === 'Starting') && next < buffer.duration) return play(next);
+        if ((source || state === 'Starting') && next < buffer.duration) {
+            // Moving ahead inside a passage still stops at its end. Any other move plays on.
+            return play(next, next >= position() && next < limit ? limit : Infinity);
+        }
         detach();
         offset = next;
         state = offset === buffer.duration ? 'Ended' : 'Paused';
