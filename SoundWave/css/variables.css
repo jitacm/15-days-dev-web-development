@@ -1,0 +1,16 @@
+:root {
+    color-scheme: dark;
+    --bg: #0B0F14;
+    --side: #101620;
+    --panel: #121821;
+    --raised: #1B2430;
+    --accent: #22D3EE;
+    --violet: #A78BFA;
+    --wave: #2DD4BF;
+    --played: #0891B2;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --border: #293443;
+    --line: 1px solid var(--border);
+    --mono: ui-monospace, Consolas, monospace
+}
