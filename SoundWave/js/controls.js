@@ -45,4 +45,43 @@
         audio.muted = !audio.muted;
         showVolume()
     };
+    
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (event) => {
+        const target = event.target;
+
+        // Avoid shortcuts while typing or using form controls
+        if (
+            target.isContentEditable ||
+            ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON'].includes(target.tagName)
+        ) return;
+
+        if (event.ctrlKey || event.altKey || event.metaKey) return;
+
+        const key = event.key.toLowerCase();
+
+        if (key === ' ' && audio.buffer) {
+            event.preventDefault();
+
+            if (['Playing', 'Starting'].includes(audio.state)) {
+                audio.pause();
+            } else {
+                audio.play();
+            }
+        }
+
+        if (key === 'm' && audio.buffer) {
+            audio.muted = !audio.muted;
+            showVolume();
+        }
+
+        if (key === 'r' && audio.buffer) {
+            audio.play(0);
+        }
+
+        if (key === 's' && audio.buffer) {
+            audio.stop();
+        }
+    });
+
 })();
