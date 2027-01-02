@@ -18,6 +18,7 @@
         el(id).title = label;
         el(id).querySelector('img').src = 'assets/icons/' + icon + '.svg';
     }
+
     Studio.refresh = () => {
         cancelAnimationFrame(frame);
         const active = ['Playing', 'Starting'].includes(audio.state);
@@ -29,6 +30,7 @@
         el('timeline').setAttribute('aria-valuemax', String(duration));
         tick();
     };
+
     el('play').onclick = () => ['Playing', 'Starting'].includes(audio.state) ? audio.pause() : audio.play();
     el('restart').onclick = () => audio.play(0);
     el('stop').onclick = audio.stop;
@@ -37,12 +39,26 @@
         action('mute', audio.muted ? 'muted' : 'speaker', audio.muted ? 'Unmute' : 'Mute');
         el('level').textContent = audio.muted ? 'Muted' : el('volume').value + '%';
     }
+
+    const savedVolume = localStorage.getItem('soundwave-volume');
+
+    if (savedVolume !== null && Number.isFinite(Number(savedVolume))) {
+        const value = Math.min(100, Math.max(0, Number(savedVolume)));
+        el('volume').value = value;
+        audio.volume();
+    }
+
+    showVolume();
+
     el('volume').oninput = () => {
         audio.muted = false;
-        showVolume()
+        localStorage.setItem('soundwave-volume', el('volume').value);
+        audio.volume();
+        showVolume();
     };
+
     el('mute').onclick = () => {
         audio.muted = !audio.muted;
-        showVolume()
+        showVolume();
     };
 })();
