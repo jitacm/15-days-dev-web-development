@@ -234,6 +234,7 @@ Use locally owned recordings at a comfortable volume. These cases describe expec
 | 16 | Collapse the sidebar and resize the window | Ruler and sample envelope fit the new width |
 | 17 | Focus the timeline and use arrows, Home and End | Time stays between zero and duration |
 | 18 | Rotate a phone and tap the timeline | Controls remain reachable and the tapped position is selected |
+| 19 | Import recordings with and without samples at or above the near-full-scale threshold | Clipping status and total sample count update correctly for each import and reset on removal |
 
 ## Troubleshooting
 

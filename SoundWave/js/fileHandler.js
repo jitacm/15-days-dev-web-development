@@ -3,8 +3,36 @@ Studio.files = (() => {
     const audio = Studio.audio;
     let busy = false;
 
+    function analyzeClipping(buffer) {
+        const threshold = 0.999;
+        const channelCounts = [];
+        let total = 0;
+
+        for (let channel = 0; channel < buffer.numberOfChannels; channel++) {
+            const samples = buffer.getChannelData(channel);
+            let count = 0;
+
+            for (let i = 0; i < samples.length; i++) {
+                if (Math.abs(samples[i]) >= threshold) {
+                    count++;
+                }
+            }
+
+            channelCounts.push(count);
+            total += count;
+        }
+
+        return { total, channelCounts };
+    }
+
     function metadata(file, data) {
         const format = file ? file.name.split('.').pop().toUpperCase() : '—';
+        const clipping = data ? analyzeClipping(data) : null;
+        const clippingDetails = clipping
+            ? clipping.channelCounts.map((count, index) =>
+                `Ch ${index + 1}: ${count.toLocaleString('en-US')}`
+              ).join(' · ')
+            : '—';
         const values = {
             current: file?.name || 'No recording loaded',
             name: file?.name || 'No file selected',
@@ -13,11 +41,21 @@ Studio.files = (() => {
             duration: data ? clock(data.duration) : '—',
             rate: data ? data.sampleRate.toLocaleString('en-US') + ' Hz' : '—',
             channels: data ? String(data.numberOfChannels) : '—',
+            'clipping-status': clipping
+                ? (clipping.total > 0 ? 'Potential clipping detected' : 'No potential clipping detected')
+                : 'Waiting',
+            'clipping-count': clipping
+                ? `Total: ${clipping.total.toLocaleString('en-US')} · ${clippingDetails}`
+                : '—',
             decoder: data ? 'Decoded' : 'Waiting',
             info: data ? format + '  ·  ' + data.sampleRate + ' Hz  ·  ' + data.numberOfChannels + ' ch' : 'No audio loaded',
             hint: data ? 'Click or tap to seek' : 'No audio'
         };
         for (const [id, value] of Object.entries(values)) el(id).textContent = value;
+        el('clipping-status').classList.toggle(
+            'warning',
+            !!clipping && clipping.total > 0
+        );
         el('empty').hidden = !!data;
         el('timeline').hidden = !data;
     }

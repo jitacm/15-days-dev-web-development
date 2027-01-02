@@ -330,3 +330,15 @@ footer strong:before {
     color: var(--wave);
     white-space: nowrap
 }
+
+#clipping-status {
+    color: var(--wave);
+}
+
+#clipping-count {
+    color: var(--muted);
+}
+
+#clipping-status.warning {
+    color: var(--violet);
+}
