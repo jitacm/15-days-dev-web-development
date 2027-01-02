@@ -16,10 +16,12 @@ SoundWave is a single-recording workspace for examining audio in the browser. Im
 - [Directory structure](#directory-structure)
 - [Decoding and metadata](#decoding-and-metadata)
 - [Waveform rendering](#waveform-rendering)
+- [Clip export](#clip-export)
 - [Playback synchronization](#playback-synchronization)
 - [Privacy and resource management](#privacy-and-resource-management)
 - [Design system](#design-system)
 - [Manual testing](#manual-testing)
+- [Automated tests](#automated-tests)
 - [Troubleshooting](#troubleshooting)
 - [Git workflow](#git-workflow)
 - [Acknowledgements](#acknowledgements)
@@ -37,6 +39,7 @@ SoundWave connects a visual overview of the recording to playback. A higher sect
 | Inspect a local file | Choose a file or drop it into the window. Read the filename, format, byte count, duration, decoded rate, channel count and decoder status. |
 | Locate a passage | Follow the time divisions, hover for a timestamp and click or tap to seek. |
 | Control playback | Play, pause, restart from zero or stop and return to the start. |
+| Save a passage | Drag across the waveform or enter times, play only that part and export it as a WAV file. |
 | Monitor progress | Compare the elapsed and total clocks with the playhead and darker played region. |
 | Control listening level | Adjust the output slider or toggle mute without changing the stored samples. |
 | End the session | Remove the recording to clear the transport, metadata and waveform. |
@@ -73,7 +76,8 @@ For Live Server, open Extensions in VS Code, find **Live Server** by Ritwick Dey
 5. Press **Play**. The circular button changes to **Pause**. Pausing preserves the current position. Seeking during playback continues from the selected point. Seeking while paused holds the new position.
 6. Use **Restart playback** to play immediately from zero. **Stop** returns to zero and stays stopped. At a natural end, the clock remains at the duration until you play or seek again.
 7. Use **Mute** to silence output while the clock continues. Unmuting restores the slider setting. Moving the slider also clears mute. A zero setting still produces silence.
-8. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
+8. To save a passage, drag across the waveform. You can also type **Clip start** and **Clip end**, such as `1:05.250` or `65.25`, or move the playhead and press **Use playhead**. **Play clip** stops at the end of the passage. **Export WAV** downloads it. **Soften edges** fades the first and last 10 ms so the cut does not click.
+9. Select **Remove audio** to release the recording. Importing another file with an accepted extension and nonzero size releases the previous recording before decoding the replacement.
 
 **Keyboard use.** Tab through controls. Use Enter or Space on buttons and the arrow keys on the volume slider. With the timeline focused, Left and Right seek by one second. Home moves to zero and End moves to the recording duration.
 
@@ -105,7 +109,7 @@ The extension filter is an initial check. The browser makes the final decision b
 | Visualization | Two high-resolution Canvas 2D layers, CSS clipping and ResizeObserver |
 | Timing | AudioContext.currentTime for playback position and requestAnimationFrame for presentation |
 
-The six deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
+The eight deferred scripts share the `Studio` object. They load in the order listed in the HTML. The file handler passes decoded audio to the engine. The waveform reads the same buffer. Transport events change the engine's state, and the controls read the engine clock to update the view. The canvas never determines playback time.
 
 ## Directory structure
 
@@ -134,14 +138,19 @@ SoundWave/
 │   ├── variables.css
 │   ├── style.css
 │   ├── waveform.css
+│   ├── clip.css
 │   └── responsive.css
-└── js/
-    ├── app.js
-    ├── audio.js
-    ├── waveform.js
-    ├── controls.js
-    ├── fileHandler.js
-    └── utils.js
+├── js/
+│   ├── app.js
+│   ├── audio.js
+│   ├── waveform.js
+│   ├── wav.js
+│   ├── clip.js
+│   ├── controls.js
+│   ├── fileHandler.js
+│   └── utils.js
+└── tests/
+    └── wav.test.cjs
 ```
 
 | File | Responsibility |
@@ -158,10 +167,14 @@ SoundWave/
 | `variables.css` | Shared colors, border and timer font |
 | `style.css` | Main layout, control states and typography |
 | `waveform.css` | Canvas layers, pointer, ruler area and drop styles |
+| `clip.css` | Clip controls and the selected region |
 | `responsive.css` | Compact controls and landscape layouts |
 | `utils.js` | Shared namespace, element lookup, time formatting and messages |
 | `audio.js` | Context, gain, playback sources, position and cleanup |
 | `waveform.js` | Per-column sample bounds, ruler, resize, pointer and key input |
+| `wav.js` | Time parsing, clip ranges, sample copying and WAV encoding, without page access |
+| `clip.js` | Waveform selection, clip controls and download |
+| `wav.test.cjs` | Node tests for `wav.js` |
 | `controls.js` | Transport actions, volume and clock animation |
 | `fileHandler.js` | File checks, decoding, metadata and import failures |
 | `app.js` | Picker, drop events, panel visibility and page lifecycle |
@@ -180,21 +193,27 @@ For a buffer of N sample frames and W columns, column x begins at `floor(x × N 
 
 Rendering runs in batches to allow browser updates between groups of columns. Resizing starts a new drawing revision. Older batches stop when their revision becomes stale. The teal and darker cyan layers share identical sample bounds. During playback the application adjusts the visible width of the darker layer without rescanning the recording.
 
+## Clip export
+
+A selection is a start and end time in seconds. Export rounds each to the nearest sample frame, `round(time × sampleRate)`, and copies frames from the start up to but not including the end. Two clips that meet at the same time therefore join without a missing or repeated frame.
+
+The file is 16-bit PCM WAV at the decoded rate with every channel of the recording. Its size is `44 + frames × channels × 2` bytes. Samples outside −1 to 1 are limited to full scale. The volume slider and mute do not affect the exported samples. An MP3 or other compressed source becomes larger as WAV, and exporting does not restore detail lost to compression.
+
 ## Playback synchronization
 
 A buffer source plays through the gain node into the context destination. Each source starts once. Resuming, restarting and seeking during playback create fresh sources from the same decoded buffer.
 
 ```text
-position = min(duration, savedOffset + context.currentTime - started)
+position = min(playbackEnd, savedOffset + context.currentTime - started)
 playedFraction = position / duration
 seekTime = clampedPointerFraction × duration
 ```
 
-Pause stores the current position before disconnecting the source. Stop clears the offset. A version number prevents stale asynchronous resume operations from starting an obsolete source. A natural end sets the position to the full duration. The visual loop uses the audio clock on each frame, so a delayed frame does not accumulate timing drift. Device output latency and display refresh can still produce a small audible or visual delay.
+Pause stores the current position before disconnecting the source. Stop clears the offset. A version number prevents stale asynchronous resume operations from starting an obsolete source. `playbackEnd` is the recording's duration, or the end of the passage during **Play clip**. A natural end sets the position to the full duration. The end of a clip leaves the recording paused there. Seeking ahead inside a playing clip keeps its end, and seeking anywhere else continues to the end of the recording. The visual loop uses the audio clock on each frame, so a delayed frame does not accumulate timing drift. Device output latency and display refresh can still produce a small audible or visual delay.
 
 ## Privacy and resource management
 
-The app reads only the selected local file. It sends no audio requests, stores no recording in browser storage and creates no object URLs. The original recording remains on disk. Removing a file stops playback, disconnects nodes, closes the context, clears the buffer reference and shrinks the canvas backing stores. Garbage collection timing belongs to the browser.
+The app reads only the selected local file. It sends no audio requests and stores no recording in browser storage. Exporting a clip creates a temporary object URL for the download and releases it 10 seconds later. The original recording remains on disk. Removing a file stops playback, disconnects nodes, closes the context, clears the buffer reference and shrinks the canvas backing stores. Garbage collection timing belongs to the browser.
 
 Decoded sample storage alone is approximately `duration × sampleRate × channels × 4` bytes. A minute of 48 kHz stereo needs about 23 MB before encoded bytes and canvas memory. Available device memory affects the practical recording length. Use recordings you have permission to inspect and keep private filenames out of public bug reports.
 
@@ -234,6 +253,19 @@ Use locally owned recordings at a comfortable volume. These cases describe expec
 | 16 | Collapse the sidebar and resize the window | Ruler and sample envelope fit the new width |
 | 17 | Focus the timeline and use arrows, Home and End | Time stays between zero and duration |
 | 18 | Rotate a phone and tap the timeline | Controls remain reachable and the tapped position is selected |
+| 19 | Drag across the waveform in either direction | The passage is highlighted and the playhead stays where it was |
+| 20 | Press Play clip | Playback starts at the clip start and pauses at its end |
+| 21 | Enter a clip end before the start | A message appears and the previous selection returns |
+| 22 | Export a clip and import the file | Its duration matches the selection and it sounds the same |
+| 23 | Import another recording | The selection is cleared |
+
+## Automated tests
+
+The clip calculations have tests that use the runner built into Node.js 20 or later. Run them from the SoundWave directory. The application itself does not need Node.js.
+
+```bash
+node --test tests/wav.test.cjs
+```
 
 ## Troubleshooting
 

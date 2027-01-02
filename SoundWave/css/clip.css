@@ -1,0 +1,107 @@
+.clip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 12px;
+    padding: 14px 18px;
+    border-top: var(--line)
+}
+
+.clip label {
+    display: grid;
+    gap: 4px;
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.clip input[type=text] {
+    width: 12ch;
+    min-height: 44px;
+    padding: 0 10px;
+    font: 13px var(--mono);
+    color: var(--text);
+    background: var(--bg);
+    border: var(--line);
+    border-radius: 9px
+}
+
+.clip .edge {
+    display: flex;
+    align-items: end;
+    gap: 6px
+}
+
+.clip .check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    font-size: 13px
+}
+
+.clip .check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent)
+}
+
+.clip button {
+    font-size: 13px
+}
+
+.clip .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-left: auto
+}
+
+#clipInfo {
+    flex: 1 0 100%;
+    font: 12px var(--mono);
+    color: var(--muted);
+    overflow-wrap: anywhere
+}
+
+#region {
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    background: #a78bfa33;
+    border-inline: 1px solid var(--violet);
+    pointer-events: none
+}
+
+@media(max-width:540px) {
+    .clip {
+        padding: 12px
+    }
+
+    .clip .edge,
+    .clip .edge label,
+    .clip .actions,
+    .clip .actions button {
+        flex: 1 0 auto
+    }
+
+    .clip .edge {
+        flex-basis: 100%
+    }
+
+    .clip input[type=text] {
+        width: 100%
+    }
+
+    .clip .actions {
+        margin: 0
+    }
+}
+
+.sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap
+}

@@ -15,7 +15,7 @@ Studio.files = (() => {
             channels: data ? String(data.numberOfChannels) : '—',
             decoder: data ? 'Decoded' : 'Waiting',
             info: data ? format + '  ·  ' + data.sampleRate + ' Hz  ·  ' + data.numberOfChannels + ' ch' : 'No audio loaded',
-            hint: data ? 'Click or tap to seek' : 'No audio'
+            hint: data ? 'Click to seek, drag to select' : 'No audio'
         };
         for (const [id, value] of Object.entries(values)) el(id).textContent = value;
         el('empty').hidden = !!data;

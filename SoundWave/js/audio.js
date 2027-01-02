@@ -3,6 +3,7 @@ Studio.audio = (() => {
     let context, gain, source, buffer = null,
         offset = 0,
         started = 0,
+        limit = 0,
         muted = false;
     let state = 'Idle',
         version = 0;
@@ -24,7 +25,7 @@ Studio.audio = (() => {
 
     function position() {
         if (!source) return offset;
-        return Math.min(buffer.duration, offset + context.currentTime - started);
+        return Math.min(limit, offset + context.currentTime - started);
     }
     // A source can only be started once. Detach its callback before replacing it.
     function detach() {
@@ -42,11 +43,14 @@ Studio.audio = (() => {
         offset = 0;
         state = buffer ? 'Ready' : 'Idle';
         Studio.refresh();
+        window.dispatchEvent(new Event('recordingchange'));
     }
-    async function play(start = offset) {
+    // Plays to the end of the recording unless an earlier end is given.
+    async function play(start = offset, end = Infinity) {
         if (!buffer) return;
         detach();
         offset = start >= buffer.duration ? 0 : start;
+        limit = Math.min(end, buffer.duration);
         const ticket = version;
         state = 'Starting';
         Studio.refresh();
@@ -60,12 +64,12 @@ Studio.audio = (() => {
                 if (ticket !== version || !source) return;
                 source.disconnect();
                 source = null;
-                offset = buffer.duration;
-                state = 'Ended';
+                offset = limit;
+                state = limit < buffer.duration ? 'Paused' : 'Ended';
                 Studio.refresh();
             };
             started = context.currentTime;
-            source.start(started, offset);
+            source.start(started, offset, limit - offset);
             state = 'Playing';
         } catch {
             if (ticket !== version) return;
@@ -93,7 +97,10 @@ Studio.audio = (() => {
     function seek(seconds) {
         if (!buffer) return;
         const next = Math.max(0, Math.min(buffer.duration, seconds));
-        if ((source || state === 'Starting') && next < buffer.duration) return play(next);
+        if ((source || state === 'Starting') && next < buffer.duration) {
+            // Moving ahead inside a passage still stops at its end. Any other move plays on.
+            return play(next, next >= position() && next < limit ? limit : Infinity);
+        }
         detach();
         offset = next;
         state = offset === buffer.duration ? 'Ended' : 'Paused';
