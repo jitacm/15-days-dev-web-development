@@ -32,6 +32,13 @@
     el('play').onclick = () => ['Playing', 'Starting'].includes(audio.state) ? audio.pause() : audio.play();
     el('restart').onclick = () => audio.play(0);
     el('stop').onclick = audio.stop;
+    // Keyboard shortcut: Space = Play/Pause
+  document.addEventListener('keydown', (e) => {
+    if (e.code !== 'Space' || !audio.buffer) return;
+    if (e.target.closest('button, input, select, textarea')) return;
+    e.preventDefault();
+    ['Playing', 'Starting'].includes(audio.state) ? audio.pause() : audio.play();
+  });
 
     function showVolume() {
         action('mute', audio.muted ? 'muted' : 'speaker', audio.muted ? 'Unmute' : 'Mute');
