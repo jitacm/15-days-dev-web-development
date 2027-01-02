@@ -1,0 +1,136 @@
+.gaps {
+    background: var(--panel);
+    border: var(--line);
+    border-radius: 14px;
+    padding: 0 22px
+}
+
+.gaps summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 16px;
+    min-height: 52px;
+    padding: 8px 0;
+    cursor: pointer
+}
+
+.gaps summary:before {
+    content: "+";
+    width: 1ch;
+    font: 18px var(--mono);
+    color: var(--accent)
+}
+
+.gaps[open] summary:before {
+    content: "−"
+}
+
+.gaps h2 {
+    font-size: 15px;
+    letter-spacing: normal
+}
+
+#gapSummary {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.gapControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    padding: 14px 0;
+    border-top: var(--line);
+    font-size: 13px;
+    color: var(--muted)
+}
+
+.gapControls label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px
+}
+
+.gapControls input {
+    accent-color: var(--accent)
+}
+
+.gapControls input[type=range] {
+    width: 120px
+}
+
+.gapControls input[type=checkbox] {
+    width: 18px;
+    height: 18px
+}
+
+.gapControls output {
+    width: 7ch;
+    font: 13px var(--mono);
+    color: var(--text)
+}
+
+.gapControls button {
+    color: var(--text)
+}
+
+.gapControls div {
+    display: flex;
+    gap: 8px;
+    margin-left: auto
+}
+
+#gapList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+    gap: 8px;
+    max-height: 212px;
+    margin: 0;
+    padding: 2px 2px 18px;
+    overflow: auto;
+    list-style: none
+}
+
+#gapList:empty {
+    display: none
+}
+
+#gapList button {
+    width: 100%;
+    justify-content: space-between;
+    font: 13px var(--mono)
+}
+
+#gapList span + span {
+    color: var(--violet)
+}
+
+#gapBands div {
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    background: repeating-linear-gradient(135deg, #a78bfa30 0 5px, transparent 5px 10px);
+    border-inline: 1px solid #a78bfa80;
+    pointer-events: none
+}
+
+@media(max-width:540px) {
+    .gaps {
+        padding: 0 12px
+    }
+
+    .gapControls label:has([type=range]) {
+        flex: 1 0 100%
+    }
+
+    .gapControls input[type=range] {
+        flex: 1
+    }
+
+    .gapControls div {
+        margin: 0
+    }
+}

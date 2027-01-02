@@ -9,10 +9,13 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/waveform.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/gaps.css">
   <script defer src="js/utils.js"></script>
   <script defer src="js/audio.js"></script>
   <script defer src="js/waveform.js"></script>
   <script defer src="js/controls.js"></script>
+  <script defer src="js/gaps.js"></script>
+  <script defer src="js/gapPanel.js"></script>
   <script defer src="js/fileHandler.js"></script>
   <script defer src="js/app.js"></script>
 </head>
@@ -54,6 +57,7 @@
           <div id="timeline" hidden tabindex="0" role="slider" aria-label="Playback position in seconds" aria-valuemin="0" aria-valuemax="0" aria-valuenow="0">
             <canvas id="wave"></canvas>
             <canvas id="played"></canvas>
+            <div id="gapBands"></div>
             <div id="cursor"><span></span></div>
             <div id="hover" hidden><output id="tip"></output></div>
           </div>
@@ -72,6 +76,19 @@
           <output id="level" for="volume">75%</output>
         </div>
       </div>
+      <details class="gaps" open>
+        <summary><h2>Quiet gaps</h2><span id="gapSummary" role="status"></span></summary>
+        <div class="gapControls">
+          <label title="Raise this if background noise hides the gaps">Quieter than<input id="gapLevel" type="range" min="-70" max="-20" value="-45" disabled><output id="gapLevelValue" for="gapLevel"></output></label>
+          <label>For at least<input id="gapLength" type="range" min="0.2" max="5" step="0.1" value="0.5" disabled><output id="gapLengthValue" for="gapLength"></output></label>
+          <label><input id="gapSkip" type="checkbox" disabled>Skip gaps while playing</label>
+          <div>
+            <button id="gapPrevious" disabled>Previous gap</button>
+            <button id="gapNext" disabled>Next gap</button>
+          </div>
+        </div>
+        <ol id="gapList" aria-label="Quiet gaps"></ol>
+      </details>
     </section>
   </main>
   <footer><strong id="state">Idle</strong><span id="info">No audio loaded</span><span id="status">Local processing</span></footer>
